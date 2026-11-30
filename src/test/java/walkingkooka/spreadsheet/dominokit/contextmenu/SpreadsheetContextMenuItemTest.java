@@ -159,7 +159,7 @@ public class SpreadsheetContextMenuItemTest implements PublicClassTesting<Spread
         this.toStringAndCheck(
             SpreadsheetContextMenuItem.with("id4-MenuItem", "text4")
                 .enabled(false),
-            "id4-MenuItem \"text4\" disabled=true"
+            "id4-MenuItem \"text4\" disabled"
         );
     }
 
@@ -177,7 +177,7 @@ public class SpreadsheetContextMenuItemTest implements PublicClassTesting<Spread
                         )
                     )
                 ),
-            "id5-MenuItem \"text5\" SpreadsheetCellDeleteHistoryToken \"/1/SpreadsheetName2/cell/A1/delete\" disabled=true"
+            "id5-MenuItem \"text5\" SpreadsheetCellDeleteHistoryToken \"/1/SpreadsheetName2/cell/A1/delete\" disabled"
         );
     }
 
