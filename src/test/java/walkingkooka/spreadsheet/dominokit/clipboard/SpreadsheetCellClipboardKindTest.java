@@ -265,7 +265,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.CURRENCY,
             CELL,
-            CELL.currency()
+            CURRENCY
         );
     }
 
@@ -274,7 +274,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.CURRENCY_EXCHANGE_RATER,
             CELL,
-            CELL.currencyExchangeRater()
+            CURRENCY_EXCHANGE_RATER_SELECTOR
         );
     }
 
@@ -283,7 +283,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.DATE_TIME_SYMBOLS,
             CELL,
-            CELL.dateTimeSymbols()
+            DATE_TIME_SYMBOLS
         );
     }
 
@@ -313,6 +313,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
             SpreadsheetCellClipboardKind.FORMATTER,
             CELL,
             CELL.formatter()
+                .orElse(null)
         );
     }
 
@@ -323,7 +324,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.FORMATTER,
             cell,
-            cell.formatter()
+            null
         );
     }
 
@@ -332,7 +333,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.LOCALE,
             CELL,
-            CELL.locale()
+            LOCALE
         );
     }
 
@@ -342,6 +343,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
             SpreadsheetCellClipboardKind.PARSER,
             CELL,
             CELL.parser()
+                .orElse(null)
         );
     }
 
@@ -352,7 +354,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.PARSER,
             cell,
-            cell.parser()
+            null
         );
     }
 
@@ -382,6 +384,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
             SpreadsheetCellClipboardKind.VALIDATOR,
             CELL,
             CELL.validator()
+                .orElse(null)
         );
     }
 
@@ -392,7 +395,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.VALIDATOR,
             cell,
-            cell.validator()
+            null
         );
     }
 
@@ -401,7 +404,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.VALUE,
             CELL,
-            VALUE
+            VALUE.orElse(null)
         );
     }
 
@@ -415,7 +418,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
                         Optional.empty()
                     )
             ),
-            Optional.empty()
+            null
         );
     }
 
@@ -424,7 +427,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.VALUE,
             CELL,
-            VALUE
+            VALUE.orElse(null)
         );
     }
 
@@ -438,7 +441,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.VALUE_TYPE,
             cell,
-            SpreadsheetFormula.NO_VALUE_TYPE
+            null
         );
     }
 
@@ -448,6 +451,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
             SpreadsheetCellClipboardKind.OUTPUT,
             CELL,
             CELL.output()
+                .orElse(null)
         );
     }
 
@@ -458,14 +462,28 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.OUTPUT,
             cell,
-            cell.output()
+            null
         );
     }
 
     private void cellValueAndCheck(final SpreadsheetCellClipboardKind kind,
                                    final SpreadsheetCell cell,
                                    final Object expected) {
+        this.checkNotEquals(
+            Optional.class,
+            null != expected ?
+                expected.getClass() :
+                null
+        );
+
         final Object value = kind.cellValue(cell);
+
+        this.checkNotEquals(
+            Optional.class,
+            null != value ?
+                value.getClass() :
+                null
+        );
 
         this.checkEquals(
             expected,
