@@ -46,7 +46,7 @@ public final class SpreadsheetSelectionMenuValuesCurrencyExchangeRaterSelectorTe
             Lists.empty(), // recentCurrencyExchangeRaterSelector
             Optional.empty(), // summary
             "\"Cell A1 Menu\" id=Cell-MenuId\n" +
-                "  \"CurrencyExchangeRater\" id=test-CurrencyExchangeRater-SubMenu\n" +
+                "  \"Currency Exchange Rater\" id=test-CurrencyExchangeRater-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/currencyExchangeRater/save/] id=test-CurrencyExchangeRater-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/currencyExchangeRater] id=test-CurrencyExchangeRater-edit-MenuItem\n"
@@ -65,7 +65,7 @@ public final class SpreadsheetSelectionMenuValuesCurrencyExchangeRaterSelectorTe
             Lists.empty(), // recentCurrencyExchangeRaterSelector
             Optional.empty(), // summary
             "\"Cell A1 Menu\" id=Cell-MenuId\n" +
-                "  \"CurrencyExchangeRater\" id=test-CurrencyExchangeRater-SubMenu\n" +
+                "  \"Currency Exchange Rater\" id=test-CurrencyExchangeRater-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/currency/save/] id=test-CurrencyExchangeRater-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/currency] id=test-CurrencyExchangeRater-edit-MenuItem\n"
@@ -86,7 +86,7 @@ public final class SpreadsheetSelectionMenuValuesCurrencyExchangeRaterSelectorTe
                     .setCurrencyExchangeRater(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR)
             ),
             "\"Cell A1 Menu\" id=Cell-MenuId\n" +
-                "  \"CurrencyExchangeRater\" id=test-CurrencyExchangeRater-SubMenu\n" +
+                "  \"Currency Exchange Rater\" id=test-CurrencyExchangeRater-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/currencyExchangeRater/save/] id=test-CurrencyExchangeRater-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/currencyExchangeRater] id=test-CurrencyExchangeRater-edit-MenuItem\n"
@@ -107,7 +107,7 @@ public final class SpreadsheetSelectionMenuValuesCurrencyExchangeRaterSelectorTe
             ), // recentCurrencyExchangeRaterSelector
             Optional.empty(),
             "\"Cell A1 Menu\" id=Cell-MenuId\n" +
-                "  \"CurrencyExchangeRater\" id=test-CurrencyExchangeRater-SubMenu\n" +
+                "  \"Currency Exchange Rater\" id=test-CurrencyExchangeRater-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/currencyExchangeRater/save/] id=test-CurrencyExchangeRater-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/currencyExchangeRater] id=test-CurrencyExchangeRater-edit-MenuItem\n" +

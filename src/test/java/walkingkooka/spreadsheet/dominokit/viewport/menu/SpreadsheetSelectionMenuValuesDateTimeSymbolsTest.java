@@ -46,7 +46,7 @@ public final class SpreadsheetSelectionMenuValuesDateTimeSymbolsTest extends Spr
             Lists.empty(), // recentDateTimeSymbols
             Optional.empty(), // summary
             "\"Cell A1 Menu\" id=Cell-MenuId\n" +
-                "  \"DateTimeSymbols\" id=test-DateTimeSymbols-SubMenu\n" +
+                "  \"Date Time Symbols\" id=test-DateTimeSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/] id=test-DateTimeSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/dateTimeSymbols] id=test-DateTimeSymbols-edit-MenuItem\n"
@@ -65,7 +65,7 @@ public final class SpreadsheetSelectionMenuValuesDateTimeSymbolsTest extends Spr
             Lists.empty(), // recentDateTimeSymbols
             Optional.empty(), // summary
             "\"Cell A1 Menu\" id=Cell-MenuId\n" +
-                "  \"DateTimeSymbols\" id=test-DateTimeSymbols-SubMenu\n" +
+                "  \"Date Time Symbols\" id=test-DateTimeSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/] id=test-DateTimeSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/dateTimeSymbols] id=test-DateTimeSymbols-edit-MenuItem\n"
@@ -88,7 +88,7 @@ public final class SpreadsheetSelectionMenuValuesDateTimeSymbolsTest extends Spr
                     )
             ),
             "\"Cell A1 Menu\" id=Cell-MenuId\n" +
-                "  \"DateTimeSymbols\" id=test-DateTimeSymbols-SubMenu\n" +
+                "  \"Date Time Symbols\" id=test-DateTimeSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/] id=test-DateTimeSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/dateTimeSymbols] id=test-DateTimeSymbols-edit-MenuItem\n"
@@ -109,7 +109,7 @@ public final class SpreadsheetSelectionMenuValuesDateTimeSymbolsTest extends Spr
             ), // recentDateTimeSymbols
             Optional.empty(),
             "\"Cell A1 Menu\" id=Cell-MenuId\n" +
-                "  \"DateTimeSymbols\" id=test-DateTimeSymbols-SubMenu\n" +
+                "  \"Date Time Symbols\" id=test-DateTimeSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/] id=test-DateTimeSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/dateTimeSymbols] id=test-DateTimeSymbols-edit-MenuItem\n" +
