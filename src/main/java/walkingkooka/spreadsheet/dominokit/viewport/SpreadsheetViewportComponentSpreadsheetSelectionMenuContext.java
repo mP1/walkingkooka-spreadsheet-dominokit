@@ -20,6 +20,7 @@ package walkingkooka.spreadsheet.dominokit.viewport;
 import walkingkooka.collect.set.Sets;
 import walkingkooka.currency.CurrencyLocaleContext;
 import walkingkooka.currency.CurrencyLocaleContextDelegator;
+import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetComparatorAlias;
@@ -67,6 +68,7 @@ final class SpreadsheetViewportComponentSpreadsheetSelectionMenuContext implemen
     CurrencyLocaleContextDelegator {
 
     static SpreadsheetViewportComponentSpreadsheetSelectionMenuContext with(final List<Currency> recentCurrencies,
+                                                                            final List<CurrencyExchangeRaterSelector> recentCurrencyExchangeRaterSelectors,
                                                                             final List<DateTimeSymbols> recentDateTimeSymbols,
                                                                             final List<DecimalNumberSymbols> recentDecimalNumberSymbols,
                                                                             final List<SpreadsheetFormatterSelector> recentSpreadsheetFormatterSelectors,
@@ -78,6 +80,7 @@ final class SpreadsheetViewportComponentSpreadsheetSelectionMenuContext implemen
                                                                             final SpreadsheetViewportComponentContext context) {
         return new SpreadsheetViewportComponentSpreadsheetSelectionMenuContext(
             recentCurrencies,
+            recentCurrencyExchangeRaterSelectors,
             recentDateTimeSymbols,
             recentDecimalNumberSymbols,
             recentSpreadsheetFormatterSelectors,
@@ -91,6 +94,7 @@ final class SpreadsheetViewportComponentSpreadsheetSelectionMenuContext implemen
     }
 
     private SpreadsheetViewportComponentSpreadsheetSelectionMenuContext(final List<Currency> recentCurrencies,
+                                                                        final List<CurrencyExchangeRaterSelector> recentCurrencyExchangeRaterSelectors,
                                                                         final List<DateTimeSymbols> recentDateTimeSymbols,
                                                                         final List<DecimalNumberSymbols> recentDecimalNumberSymbols,
                                                                         final List<SpreadsheetFormatterSelector> recentSpreadsheetFormatterSelectors,
@@ -101,6 +105,8 @@ final class SpreadsheetViewportComponentSpreadsheetSelectionMenuContext implemen
                                                                         final List<ValidatorSelector> recentValidatorSelectors,
                                                                         final SpreadsheetViewportComponentContext context) {
         this.recentCurrencies = recentCurrencies;
+
+        this.recentCurrencyExchangeRaterSelectors = recentCurrencyExchangeRaterSelectors;
 
         this.recentDateTimeSymbols = recentDateTimeSymbols;
 
@@ -143,6 +149,13 @@ final class SpreadsheetViewportComponentSpreadsheetSelectionMenuContext implemen
     }
 
     private final List<Currency> recentCurrencies;
+
+    @Override
+    public List<CurrencyExchangeRaterSelector> recentCurrencyExchangeRaterSelectors() {
+        return this.recentCurrencyExchangeRaterSelectors;
+    }
+
+    private final List<CurrencyExchangeRaterSelector> recentCurrencyExchangeRaterSelectors;
 
     @Override
     public List<DateTimeSymbols> recentDateTimeSymbols() {
