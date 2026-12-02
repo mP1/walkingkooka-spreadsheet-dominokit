@@ -151,7 +151,7 @@ public final class SpreadsheetSelectionMenu implements PublicStaticHelper {
                 context
             );
 
-            valueTypes(
+            validator(
                 historyToken,
                 menu,
                 context
@@ -163,7 +163,7 @@ public final class SpreadsheetSelectionMenu implements PublicStaticHelper {
                 context
             );
 
-            validator(
+            valueTypes(
                 historyToken,
                 menu,
                 context
