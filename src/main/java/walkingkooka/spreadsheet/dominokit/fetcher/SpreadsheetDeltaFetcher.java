@@ -1069,11 +1069,6 @@ public final class SpreadsheetDeltaFetcher extends Fetcher<SpreadsheetDeltaFetch
         );
     }
 
-    /**
-     * Used to construct a PATCH
-     */
-    private final static JsonPropertyName TYPE = JsonPropertyName.with("type");
-
     private final static JsonPropertyName VALUE = JsonPropertyName.with("value");
 
     public void patchValueType(final SpreadsheetId id,
