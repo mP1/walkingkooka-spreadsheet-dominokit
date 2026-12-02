@@ -154,7 +154,7 @@ public final class ClipboardTextItem implements HasText,
 
         final List<JsonNode> value = Lists.array();
 
-        for (final SpreadsheetCell cell : range.value()) {
+        for (final SpreadsheetCell cell : range.cells()) {
             final SpreadsheetCellReference reference = cell.reference();
             if (rangeReference.testCell(reference)) {
 
@@ -277,12 +277,12 @@ public final class ClipboardTextItem implements HasText,
                 .stringOrFail()
         );
 
-        final Set<SpreadsheetCell> values = SortedSets.tree(SpreadsheetCell.REFERENCE_COMPARATOR);
+        final Set<SpreadsheetCell> cells = SortedSets.tree(SpreadsheetCell.REFERENCE_COMPARATOR);
 
         for (final JsonNode value : json.getOrFail(VALUE_PROPERTY_NAME)
             .objectOrFail()
             .children()) {
-            values.add(
+            cells.add(
                 kind.unmarshall(
                     value,
                     context
@@ -291,7 +291,7 @@ public final class ClipboardTextItem implements HasText,
         }
 
         return SpreadsheetCellRange.with(range)
-            .setValue(values);
+            .setCells(cells);
     }
 
     private void checkMediaType() {

@@ -103,7 +103,7 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
             fetcher.postCells(
                 id,
                 range.range(),
-                range.value()
+                range.cells()
             );
         }
     },
@@ -807,7 +807,7 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
     static <T> Map<SpreadsheetCellReference, T> toMap(final SpreadsheetCellRange range,
                                                       final Function<SpreadsheetCell, T> valueExtractor) {
         final Map<SpreadsheetCellReference, T> map = SpreadsheetSelectionMaps.cell();
-        for (final SpreadsheetCell cell : range.value()) {
+        for (final SpreadsheetCell cell : range.cells()) {
             map.put(
                 cell.reference(),
                 valueExtractor.apply(cell)

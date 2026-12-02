@@ -188,7 +188,7 @@ public final class SpreadsheetViewportCache implements NopFetcherWatcher,
             );
         }
 
-        return range.setValue(cells);
+        return range.setCells(cells);
     }
 
     /**
