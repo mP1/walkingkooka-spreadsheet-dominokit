@@ -98,6 +98,7 @@ import walkingkooka.tree.text.BorderStyle;
 import walkingkooka.tree.text.Length;
 import walkingkooka.tree.text.TextStyleProperty;
 import walkingkooka.tree.text.TextStylePropertyName;
+import walkingkooka.validation.ValueType;
 import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Currency;
@@ -827,6 +828,7 @@ public final class SpreadsheetViewportComponent implements HtmlComponentDelegato
                     recentValueSavesContext.recentValueSaves(SpreadsheetParserSelector.class),
                     recentValueSavesContext.recentValueSaves(TEXT_STYLE_PROPERTY_CLASS),
                     recentValueSavesContext.recentValueSaves(ValidatorSelector.class),
+                    recentValueSavesContext.recentValueSaves(ValueType.class),
                     this.context
                 )
             );
