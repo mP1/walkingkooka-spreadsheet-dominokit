@@ -47,6 +47,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.server.formatter.SpreadsheetFormatterMenu;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.tree.text.TextStyleProperty;
+import walkingkooka.validation.ValueType;
 import walkingkooka.validation.provider.ValidatorAlias;
 import walkingkooka.validation.provider.ValidatorAliasSet;
 import walkingkooka.validation.provider.ValidatorSelector;
@@ -77,6 +78,7 @@ final class SpreadsheetViewportComponentSpreadsheetSelectionMenuContext implemen
                                                                             final List<SpreadsheetParserSelector> recentSpreadsheetParserSelectors,
                                                                             final List<TextStyleProperty<?>> recentTextStyleProperties,
                                                                             final List<ValidatorSelector> recentValidatorSelectors,
+                                                                            final List<ValueType> recentValueTypes,
                                                                             final SpreadsheetViewportComponentContext context) {
         return new SpreadsheetViewportComponentSpreadsheetSelectionMenuContext(
             recentCurrencies,
@@ -89,6 +91,7 @@ final class SpreadsheetViewportComponentSpreadsheetSelectionMenuContext implemen
             recentSpreadsheetParserSelectors,
             recentTextStyleProperties,
             recentValidatorSelectors,
+            recentValueTypes,
             context
         );
     }
@@ -103,6 +106,7 @@ final class SpreadsheetViewportComponentSpreadsheetSelectionMenuContext implemen
                                                                         final List<SpreadsheetParserSelector> recentSpreadsheetParserSelectors,
                                                                         final List<TextStyleProperty<?>> recentTextStyleProperties,
                                                                         final List<ValidatorSelector> recentValidatorSelectors,
+                                                                        final List<ValueType> recentValueTypes,
                                                                         final SpreadsheetViewportComponentContext context) {
         this.recentCurrencies = recentCurrencies;
 
@@ -122,6 +126,8 @@ final class SpreadsheetViewportComponentSpreadsheetSelectionMenuContext implemen
         this.recentTextStyleProperties = recentTextStyleProperties;
 
         this.recentValidatorSelectors = recentValidatorSelectors;
+
+        this.recentValueTypes = recentValueTypes;
 
         this.context = context;
     }
@@ -252,6 +258,13 @@ final class SpreadsheetViewportComponentSpreadsheetSelectionMenuContext implemen
             .filter((final ValidatorSelector s) -> null != s && validators.containsAliasOrName(s.name()))
             .collect(Collectors.toList());
     }
+
+    @Override
+    public List<ValueType> recentValueTypes() {
+        return this.recentValueTypes;
+    }
+
+    private final List<ValueType> recentValueTypes;
 
     @Override
     public String idPrefix() {

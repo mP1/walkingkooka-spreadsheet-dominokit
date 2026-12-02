@@ -37,6 +37,7 @@ import walkingkooka.spreadsheet.server.formatter.SpreadsheetFormatterMenu;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.tree.text.TextStyleProperty;
 import walkingkooka.tree.text.TextStylePropertyName;
+import walkingkooka.validation.ValueType;
 import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Currency;
@@ -130,6 +131,11 @@ public interface SpreadsheetSelectionMenuContext extends Context,
      * Returns recent {@link ValidatorSelector}.
      */
     List<ValidatorSelector> recentValidatorSelectors();
+
+    /**
+     * Returns recent {@link ValueType}.
+     */
+    List<ValueType> recentValueTypes();
 
     /**
      * Returns the id prefix which should be assigned to items in the menu.

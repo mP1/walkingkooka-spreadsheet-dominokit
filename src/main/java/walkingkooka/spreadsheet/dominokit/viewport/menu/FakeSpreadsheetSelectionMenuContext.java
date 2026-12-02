@@ -35,6 +35,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.server.formatter.SpreadsheetFormatterMenu;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.tree.text.TextStyleProperty;
+import walkingkooka.validation.ValueType;
 import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.time.LocalDateTime;
@@ -118,6 +119,11 @@ public class FakeSpreadsheetSelectionMenuContext extends FakeColorPaletteCompone
 
     @Override
     public List<ValidatorSelector> recentValidatorSelectors() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public List<ValueType> recentValueTypes() {
         throw new UnsupportedOperationException();
     }
 
