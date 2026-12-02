@@ -1706,7 +1706,7 @@ public final class SpreadsheetViewportCacheTest implements IteratorTesting,
         this.cellRangeAndCheck(
             cache,
             range,
-            range.setValue(
+            range.setCells(
                 Sets.of(
                     A1_CELL,
                     A2_CELL
@@ -1760,7 +1760,7 @@ public final class SpreadsheetViewportCacheTest implements IteratorTesting,
         this.cellRangeAndCheck(
             cache,
             range,
-            range.setValue(
+            range.setCells(
                 Sets.of(
                     A1_CELL,
                     A2_CELL,
@@ -1815,7 +1815,7 @@ public final class SpreadsheetViewportCacheTest implements IteratorTesting,
         this.cellRangeAndCheck(
             cache,
             range,
-            range.setValue(
+            range.setCells(
                 Sets.of(
                     A2_CELL
                 )
@@ -1868,7 +1868,7 @@ public final class SpreadsheetViewportCacheTest implements IteratorTesting,
         this.cellRangeAndCheck(
             cache,
             range,
-            range.setValue(
+            range.setCells(
                 Sets.empty()
             )
         );

@@ -212,7 +212,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
         assertThrows(
             NullPointerException.class,
             () -> ClipboardTextItem.toJson(
-                SpreadsheetSelection.ALL_CELLS.setValue(Sets.empty()),
+                SpreadsheetSelection.ALL_CELLS.setCells(Sets.empty()),
                 null,
                 JsonNodeMarshallContexts.fake()
             )
@@ -224,7 +224,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
         assertThrows(
             NullPointerException.class,
             () -> ClipboardTextItem.toJson(
-                SpreadsheetSelection.ALL_CELLS.setValue(Sets.empty()),
+                SpreadsheetSelection.ALL_CELLS.setCells(Sets.empty()),
                 SpreadsheetCellClipboardKind.CELL,
                 null
             )
@@ -792,7 +792,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                                 final ClipboardTextItem expected) {
         this.toJsonAndCheck(
             SpreadsheetSelection.parseCellRange(range)
-                .setValue(cells),
+                .setCells(cells),
             kind,
             JsonNodeMarshallContexts.basic(),
             expected
@@ -873,7 +873,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 "  }\n" +
                 "}",
             SpreadsheetSelection.parseCellRange("A1:B2")
-                .setValue(
+                .setCells(
                     Sets.of(
                         SpreadsheetSelection.A1.setFormula(
                             HasSpreadsheetMetadataTesting.parseFormula("=1")
@@ -910,7 +910,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 "  }\n" +
                 "}",
             SpreadsheetSelection.parseCellRange("A1:B2")
-                .setValue(
+                .setCells(
                     Sets.of(
                         SpreadsheetSelection.A1.setFormula(
                             HasSpreadsheetMetadataTesting.parseFormula("=1")
