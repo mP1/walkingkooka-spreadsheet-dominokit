@@ -19,6 +19,7 @@ package walkingkooka.spreadsheet.dominokit.viewport.menu;
 
 import walkingkooka.currency.CurrencyCode;
 import walkingkooka.currency.CurrencyExchange;
+import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.math.DecimalNumberSymbols;
@@ -52,6 +53,11 @@ public class FakeSpreadsheetSelectionMenuContext extends FakeColorPaletteCompone
 
     @Override
     public List<Currency> recentCurrencies() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public List<CurrencyExchangeRaterSelector> recentCurrencyExchangeRaterSelectors() {
         throw new UnsupportedOperationException();
     }
 

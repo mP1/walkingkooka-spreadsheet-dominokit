@@ -19,6 +19,7 @@ package walkingkooka.spreadsheet.dominokit.viewport.menu;
 
 import walkingkooka.Context;
 import walkingkooka.currency.CurrencyLocaleContext;
+import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetComparatorName;
@@ -64,6 +65,11 @@ public interface SpreadsheetSelectionMenuContext extends Context,
      * Returns recent {@link Currency}.
      */
     List<Currency> recentCurrencies();
+
+    /**
+     * Returns recent {@link CurrencyExchangeRaterSelector}.
+     */
+    List<CurrencyExchangeRaterSelector> recentCurrencyExchangeRaterSelectors();
 
     /**
      * Returns recent {@link DateTimeSymbols}.

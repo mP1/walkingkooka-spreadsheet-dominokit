@@ -28,6 +28,7 @@ import jsinterop.base.Js;
 import org.gwtproject.core.shared.GWT;
 import walkingkooka.Cast;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.net.AbsoluteOrRelativeUrl;
@@ -817,6 +818,7 @@ public final class SpreadsheetViewportComponent implements HtmlComponentDelegato
                 menu,
                 SpreadsheetViewportComponentSpreadsheetSelectionMenuContext.with(
                     recentValueSavesContext.recentValueSaves(Currency.class),
+                    recentValueSavesContext.recentValueSaves(CurrencyExchangeRaterSelector.class),
                     recentValueSavesContext.recentValueSaves(DateTimeSymbols.class),
                     recentValueSavesContext.recentValueSaves(DecimalNumberSymbols.class),
                     recentValueSavesContext.recentValueSaves(SpreadsheetFormatterSelector.class),
