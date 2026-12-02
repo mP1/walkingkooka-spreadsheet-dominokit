@@ -1586,19 +1586,13 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    (mdi-format-clear) \"Clear...\" [/123/SpreadsheetName456/cell/A1/style/*/save/] id=test-Style-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/style] id=test-Style-edit-MenuItem\n" +
-                "  \"Value Type\" id=test-ValueType-SubMenu\n" +
-                "    \"Boolean\" [/123/SpreadsheetName456/cell/A1/valueType/save/Boolean] id=test-ValueTypes-Boolean-MenuItem\n" +
-                "    \"Currency\" [/123/SpreadsheetName456/cell/A1/valueType/save/Currency] id=test-ValueTypes-currency/Currency-MenuItem\n" +
-                "    \"Date\" [/123/SpreadsheetName456/cell/A1/valueType/save/Date] id=test-ValueTypes-date-time/Date-MenuItem\n" +
-                "    \"Datetime\" [/123/SpreadsheetName456/cell/A1/valueType/save/DateTime] id=test-ValueTypes-date-time/DateTime-MenuItem\n" +
-                "    \"Email\" [/123/SpreadsheetName456/cell/A1/valueType/save/Email] id=test-ValueTypes-email/Email-MenuItem\n" +
-                "    \"Number\" [/123/SpreadsheetName456/cell/A1/valueType/save/Number] id=test-ValueTypes-number/Number-MenuItem\n" +
-                "    \"Text\" [/123/SpreadsheetName456/cell/A1/valueType/save/Text] id=test-ValueTypes-text/Text-MenuItem\n" +
-                "    \"Time\" [/123/SpreadsheetName456/cell/A1/valueType/save/Time] id=test-ValueTypes-date-time/Time-MenuItem\n" +
-                "    \"Url\" [/123/SpreadsheetName456/cell/A1/valueType/save/url] id=test-ValueTypes-url-MenuItem\n" +
-                "    \"Wholenumber\" [/123/SpreadsheetName456/cell/A1/valueType/save/wholeNumber] id=test-ValueTypes-number/wholeNumber-MenuItem\n" +
+                "  \"Validator\" id=test-Validator-SubMenu\n" +
+                "    \"Absolute Url\" [/123/SpreadsheetName456/cell/A1/validator/save/absolute-url] id=test-Validator-absolute-url-MenuItem\n" +
+                "    \"Email Address\" [/123/SpreadsheetName456/cell/A1/validator/save/email-address] id=test-Validator-email-address-MenuItem\n" +
                 "    -----\n" +
-                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/valueType/save/] id=test-ValueType-clear-MenuItem\n" +
+                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/validator/save/] id=test-Validator-clear-MenuItem\n" +
+                "    -----\n" +
+                "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/validator] id=test-Validator-edit-MenuItem\n" +
                 "  \"Value\" id=test-Value-SubMenu\n" +
                 "    \"Boolean\" [/123/SpreadsheetName456/cell/A1/value/Boolean] id=test-Value-Boolean-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/A1/value/Currency] id=test-Value-currency/Currency-MenuItem\n" +
@@ -1612,13 +1606,19 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Wholenumber\" [/123/SpreadsheetName456/cell/A1/value/wholeNumber] id=test-Value-number/wholeNumber-MenuItem\n" +
                 "    -----\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/value] id=test-Value-clear-MenuItem\n" +
-                "  \"Validator\" id=test-Validator-SubMenu\n" +
-                "    \"Absolute Url\" [/123/SpreadsheetName456/cell/A1/validator/save/absolute-url] id=test-Validator-absolute-url-MenuItem\n" +
-                "    \"Email Address\" [/123/SpreadsheetName456/cell/A1/validator/save/email-address] id=test-Validator-email-address-MenuItem\n" +
+                "  \"Value Type\" id=test-ValueType-SubMenu\n" +
+                "    \"Boolean\" [/123/SpreadsheetName456/cell/A1/valueType/save/Boolean] id=test-ValueTypes-Boolean-MenuItem\n" +
+                "    \"Currency\" [/123/SpreadsheetName456/cell/A1/valueType/save/Currency] id=test-ValueTypes-currency/Currency-MenuItem\n" +
+                "    \"Date\" [/123/SpreadsheetName456/cell/A1/valueType/save/Date] id=test-ValueTypes-date-time/Date-MenuItem\n" +
+                "    \"Datetime\" [/123/SpreadsheetName456/cell/A1/valueType/save/DateTime] id=test-ValueTypes-date-time/DateTime-MenuItem\n" +
+                "    \"Email\" [/123/SpreadsheetName456/cell/A1/valueType/save/Email] id=test-ValueTypes-email/Email-MenuItem\n" +
+                "    \"Number\" [/123/SpreadsheetName456/cell/A1/valueType/save/Number] id=test-ValueTypes-number/Number-MenuItem\n" +
+                "    \"Text\" [/123/SpreadsheetName456/cell/A1/valueType/save/Text] id=test-ValueTypes-text/Text-MenuItem\n" +
+                "    \"Time\" [/123/SpreadsheetName456/cell/A1/valueType/save/Time] id=test-ValueTypes-date-time/Time-MenuItem\n" +
+                "    \"Url\" [/123/SpreadsheetName456/cell/A1/valueType/save/url] id=test-ValueTypes-url-MenuItem\n" +
+                "    \"Wholenumber\" [/123/SpreadsheetName456/cell/A1/valueType/save/wholeNumber] id=test-ValueTypes-number/wholeNumber-MenuItem\n" +
                 "    -----\n" +
-                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/validator/save/] id=test-Validator-clear-MenuItem\n" +
-                "    -----\n" +
-                "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/validator] id=test-Validator-edit-MenuItem\n" +
+                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/valueType/save/] id=test-ValueType-clear-MenuItem\n" +
                 "  (mdi-star) \"Hide Zero Values\" [/123/SpreadsheetName456/spreadsheet/hideZeroValues/save/true] id=test-hideIfZero-MenuItem\n" +
                 "  -----\n" +
                 "  (mdi-close) \"Delete\" [/123/SpreadsheetName456/cell/A1/delete] id=test-delete-MenuItem\n" +
@@ -3177,19 +3177,13 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    (mdi-format-clear) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/style/*/save/] id=test-Style-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/style] id=test-Style-edit-MenuItem\n" +
-                "  \"Value Type\" id=test-ValueType-SubMenu\n" +
-                "    \"Boolean\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Boolean] id=test-ValueTypes-Boolean-MenuItem\n" +
-                "    \"Currency\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Currency] id=test-ValueTypes-currency/Currency-MenuItem\n" +
-                "    \"Date\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Date] id=test-ValueTypes-date-time/Date-MenuItem\n" +
-                "    \"Datetime\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/DateTime] id=test-ValueTypes-date-time/DateTime-MenuItem\n" +
-                "    \"Email\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Email] id=test-ValueTypes-email/Email-MenuItem\n" +
-                "    \"Number\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Number] id=test-ValueTypes-number/Number-MenuItem\n" +
-                "    \"Text\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Text] id=test-ValueTypes-text/Text-MenuItem\n" +
-                "    \"Time\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Time] id=test-ValueTypes-date-time/Time-MenuItem\n" +
-                "    \"Url\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/url] id=test-ValueTypes-url-MenuItem\n" +
-                "    \"Wholenumber\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/wholeNumber] id=test-ValueTypes-number/wholeNumber-MenuItem\n" +
+                "  \"Validator\" id=test-Validator-SubMenu\n" +
+                "    \"Absolute Url\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/validator/save/absolute-url] id=test-Validator-absolute-url-MenuItem\n" +
+                "    \"Email Address\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/validator/save/email-address] id=test-Validator-email-address-MenuItem\n" +
                 "    -----\n" +
-                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/] id=test-ValueType-clear-MenuItem\n" +
+                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/validator/save/] id=test-Validator-clear-MenuItem\n" +
+                "    -----\n" +
+                "    \"Edit...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/validator] id=test-Validator-edit-MenuItem\n" +
                 "  \"Value\" id=test-Value-SubMenu\n" +
                 "    \"Boolean\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/value/Boolean] id=test-Value-Boolean-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/value/Currency] id=test-Value-currency/Currency-MenuItem\n" +
@@ -3203,13 +3197,19 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Wholenumber\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/value/wholeNumber] id=test-Value-number/wholeNumber-MenuItem\n" +
                 "    -----\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/value] id=test-Value-clear-MenuItem\n" +
-                "  \"Validator\" id=test-Validator-SubMenu\n" +
-                "    \"Absolute Url\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/validator/save/absolute-url] id=test-Validator-absolute-url-MenuItem\n" +
-                "    \"Email Address\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/validator/save/email-address] id=test-Validator-email-address-MenuItem\n" +
+                "  \"Value Type\" id=test-ValueType-SubMenu\n" +
+                "    \"Boolean\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Boolean] id=test-ValueTypes-Boolean-MenuItem\n" +
+                "    \"Currency\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Currency] id=test-ValueTypes-currency/Currency-MenuItem\n" +
+                "    \"Date\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Date] id=test-ValueTypes-date-time/Date-MenuItem\n" +
+                "    \"Datetime\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/DateTime] id=test-ValueTypes-date-time/DateTime-MenuItem\n" +
+                "    \"Email\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Email] id=test-ValueTypes-email/Email-MenuItem\n" +
+                "    \"Number\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Number] id=test-ValueTypes-number/Number-MenuItem\n" +
+                "    \"Text\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Text] id=test-ValueTypes-text/Text-MenuItem\n" +
+                "    \"Time\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/Time] id=test-ValueTypes-date-time/Time-MenuItem\n" +
+                "    \"Url\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/url] id=test-ValueTypes-url-MenuItem\n" +
+                "    \"Wholenumber\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/wholeNumber] id=test-ValueTypes-number/wholeNumber-MenuItem\n" +
                 "    -----\n" +
-                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/validator/save/] id=test-Validator-clear-MenuItem\n" +
-                "    -----\n" +
-                "    \"Edit...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/validator] id=test-Validator-edit-MenuItem\n" +
+                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/valueType/save/] id=test-ValueType-clear-MenuItem\n" +
                 "  (mdi-star) \"Hide Zero Values\" [/123/SpreadsheetName456/spreadsheet/hideZeroValues/save/true] id=test-hideIfZero-MenuItem\n" +
                 "  -----\n" +
                 "  (mdi-close) \"Delete\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/delete] id=test-delete-MenuItem\n" +
@@ -5140,19 +5140,13 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    (mdi-format-clear) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/style/*/save/] id=test-Style-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/Label123/style] id=test-Style-edit-MenuItem\n" +
-                "  \"Value Type\" id=test-ValueType-SubMenu\n" +
-                "    \"Boolean\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Boolean] id=test-ValueTypes-Boolean-MenuItem\n" +
-                "    \"Currency\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Currency] id=test-ValueTypes-currency/Currency-MenuItem\n" +
-                "    \"Date\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Date] id=test-ValueTypes-date-time/Date-MenuItem\n" +
-                "    \"Datetime\" [/123/SpreadsheetName456/cell/Label123/valueType/save/DateTime] id=test-ValueTypes-date-time/DateTime-MenuItem\n" +
-                "    \"Email\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Email] id=test-ValueTypes-email/Email-MenuItem\n" +
-                "    \"Number\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Number] id=test-ValueTypes-number/Number-MenuItem\n" +
-                "    \"Text\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Text] id=test-ValueTypes-text/Text-MenuItem\n" +
-                "    \"Time\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Time] id=test-ValueTypes-date-time/Time-MenuItem\n" +
-                "    \"Url\" [/123/SpreadsheetName456/cell/Label123/valueType/save/url] id=test-ValueTypes-url-MenuItem\n" +
-                "    \"Wholenumber\" [/123/SpreadsheetName456/cell/Label123/valueType/save/wholeNumber] id=test-ValueTypes-number/wholeNumber-MenuItem\n" +
+                "  \"Validator\" id=test-Validator-SubMenu\n" +
+                "    \"Absolute Url\" [/123/SpreadsheetName456/cell/Label123/validator/save/absolute-url] id=test-Validator-absolute-url-MenuItem\n" +
+                "    \"Email Address\" [/123/SpreadsheetName456/cell/Label123/validator/save/email-address] id=test-Validator-email-address-MenuItem\n" +
                 "    -----\n" +
-                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/valueType/save/] id=test-ValueType-clear-MenuItem\n" +
+                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/validator/save/] id=test-Validator-clear-MenuItem\n" +
+                "    -----\n" +
+                "    \"Edit...\" [/123/SpreadsheetName456/cell/Label123/validator] id=test-Validator-edit-MenuItem\n" +
                 "  \"Value\" id=test-Value-SubMenu\n" +
                 "    \"Boolean\" [/123/SpreadsheetName456/cell/Label123/value/Boolean] id=test-Value-Boolean-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/Label123/value/Currency] id=test-Value-currency/Currency-MenuItem\n" +
@@ -5166,13 +5160,19 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Wholenumber\" [/123/SpreadsheetName456/cell/Label123/value/wholeNumber] id=test-Value-number/wholeNumber-MenuItem\n" +
                 "    -----\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/value] id=test-Value-clear-MenuItem\n" +
-                "  \"Validator\" id=test-Validator-SubMenu\n" +
-                "    \"Absolute Url\" [/123/SpreadsheetName456/cell/Label123/validator/save/absolute-url] id=test-Validator-absolute-url-MenuItem\n" +
-                "    \"Email Address\" [/123/SpreadsheetName456/cell/Label123/validator/save/email-address] id=test-Validator-email-address-MenuItem\n" +
+                "  \"Value Type\" id=test-ValueType-SubMenu\n" +
+                "    \"Boolean\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Boolean] id=test-ValueTypes-Boolean-MenuItem\n" +
+                "    \"Currency\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Currency] id=test-ValueTypes-currency/Currency-MenuItem\n" +
+                "    \"Date\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Date] id=test-ValueTypes-date-time/Date-MenuItem\n" +
+                "    \"Datetime\" [/123/SpreadsheetName456/cell/Label123/valueType/save/DateTime] id=test-ValueTypes-date-time/DateTime-MenuItem\n" +
+                "    \"Email\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Email] id=test-ValueTypes-email/Email-MenuItem\n" +
+                "    \"Number\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Number] id=test-ValueTypes-number/Number-MenuItem\n" +
+                "    \"Text\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Text] id=test-ValueTypes-text/Text-MenuItem\n" +
+                "    \"Time\" [/123/SpreadsheetName456/cell/Label123/valueType/save/Time] id=test-ValueTypes-date-time/Time-MenuItem\n" +
+                "    \"Url\" [/123/SpreadsheetName456/cell/Label123/valueType/save/url] id=test-ValueTypes-url-MenuItem\n" +
+                "    \"Wholenumber\" [/123/SpreadsheetName456/cell/Label123/valueType/save/wholeNumber] id=test-ValueTypes-number/wholeNumber-MenuItem\n" +
                 "    -----\n" +
-                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/validator/save/] id=test-Validator-clear-MenuItem\n" +
-                "    -----\n" +
-                "    \"Edit...\" [/123/SpreadsheetName456/cell/Label123/validator] id=test-Validator-edit-MenuItem\n" +
+                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/valueType/save/] id=test-ValueType-clear-MenuItem\n" +
                 "  (mdi-star) \"Hide Zero Values\" [/123/SpreadsheetName456/spreadsheet/hideZeroValues/save/true] id=test-hideIfZero-MenuItem\n" +
                 "  -----\n" +
                 "  (mdi-close) \"Delete\" [/123/SpreadsheetName456/cell/Label123/delete] id=test-delete-MenuItem\n" +
@@ -6731,19 +6731,13 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    (mdi-format-clear) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/style/*/save/] id=test-Style-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/UnknownLabel/style] id=test-Style-edit-MenuItem\n" +
-                "  \"Value Type\" id=test-ValueType-SubMenu\n" +
-                "    \"Boolean\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Boolean] id=test-ValueTypes-Boolean-MenuItem\n" +
-                "    \"Currency\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Currency] id=test-ValueTypes-currency/Currency-MenuItem\n" +
-                "    \"Date\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Date] id=test-ValueTypes-date-time/Date-MenuItem\n" +
-                "    \"Datetime\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/DateTime] id=test-ValueTypes-date-time/DateTime-MenuItem\n" +
-                "    \"Email\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Email] id=test-ValueTypes-email/Email-MenuItem\n" +
-                "    \"Number\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Number] id=test-ValueTypes-number/Number-MenuItem\n" +
-                "    \"Text\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Text] id=test-ValueTypes-text/Text-MenuItem\n" +
-                "    \"Time\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Time] id=test-ValueTypes-date-time/Time-MenuItem\n" +
-                "    \"Url\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/url] id=test-ValueTypes-url-MenuItem\n" +
-                "    \"Wholenumber\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/wholeNumber] id=test-ValueTypes-number/wholeNumber-MenuItem\n" +
+                "  \"Validator\" id=test-Validator-SubMenu\n" +
+                "    \"Absolute Url\" [/123/SpreadsheetName456/cell/UnknownLabel/validator/save/absolute-url] id=test-Validator-absolute-url-MenuItem\n" +
+                "    \"Email Address\" [/123/SpreadsheetName456/cell/UnknownLabel/validator/save/email-address] id=test-Validator-email-address-MenuItem\n" +
                 "    -----\n" +
-                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/] id=test-ValueType-clear-MenuItem\n" +
+                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/validator/save/] id=test-Validator-clear-MenuItem\n" +
+                "    -----\n" +
+                "    \"Edit...\" [/123/SpreadsheetName456/cell/UnknownLabel/validator] id=test-Validator-edit-MenuItem\n" +
                 "  \"Value\" id=test-Value-SubMenu\n" +
                 "    \"Boolean\" [/123/SpreadsheetName456/cell/UnknownLabel/value/Boolean] id=test-Value-Boolean-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/UnknownLabel/value/Currency] id=test-Value-currency/Currency-MenuItem\n" +
@@ -6757,13 +6751,19 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Wholenumber\" [/123/SpreadsheetName456/cell/UnknownLabel/value/wholeNumber] id=test-Value-number/wholeNumber-MenuItem\n" +
                 "    -----\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/value] id=test-Value-clear-MenuItem\n" +
-                "  \"Validator\" id=test-Validator-SubMenu\n" +
-                "    \"Absolute Url\" [/123/SpreadsheetName456/cell/UnknownLabel/validator/save/absolute-url] id=test-Validator-absolute-url-MenuItem\n" +
-                "    \"Email Address\" [/123/SpreadsheetName456/cell/UnknownLabel/validator/save/email-address] id=test-Validator-email-address-MenuItem\n" +
+                "  \"Value Type\" id=test-ValueType-SubMenu\n" +
+                "    \"Boolean\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Boolean] id=test-ValueTypes-Boolean-MenuItem\n" +
+                "    \"Currency\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Currency] id=test-ValueTypes-currency/Currency-MenuItem\n" +
+                "    \"Date\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Date] id=test-ValueTypes-date-time/Date-MenuItem\n" +
+                "    \"Datetime\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/DateTime] id=test-ValueTypes-date-time/DateTime-MenuItem\n" +
+                "    \"Email\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Email] id=test-ValueTypes-email/Email-MenuItem\n" +
+                "    \"Number\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Number] id=test-ValueTypes-number/Number-MenuItem\n" +
+                "    \"Text\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Text] id=test-ValueTypes-text/Text-MenuItem\n" +
+                "    \"Time\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/Time] id=test-ValueTypes-date-time/Time-MenuItem\n" +
+                "    \"Url\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/url] id=test-ValueTypes-url-MenuItem\n" +
+                "    \"Wholenumber\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/wholeNumber] id=test-ValueTypes-number/wholeNumber-MenuItem\n" +
                 "    -----\n" +
-                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/validator/save/] id=test-Validator-clear-MenuItem\n" +
-                "    -----\n" +
-                "    \"Edit...\" [/123/SpreadsheetName456/cell/UnknownLabel/validator] id=test-Validator-edit-MenuItem\n" +
+                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/valueType/save/] id=test-ValueType-clear-MenuItem\n" +
                 "  (mdi-star) \"Hide Zero Values\" [/123/SpreadsheetName456/spreadsheet/hideZeroValues/save/true] id=test-hideIfZero-MenuItem\n" +
                 "  -----\n" +
                 "  (mdi-close) \"Delete\" [/123/SpreadsheetName456/cell/UnknownLabel/delete] id=test-delete-MenuItem\n" +
