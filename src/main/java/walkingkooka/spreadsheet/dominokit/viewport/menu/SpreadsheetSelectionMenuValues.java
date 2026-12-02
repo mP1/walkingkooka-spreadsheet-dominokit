@@ -18,6 +18,7 @@
 package walkingkooka.spreadsheet.dominokit.viewport.menu;
 
 import org.dominokit.domino.ui.icons.Icon;
+import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.plugin.PluginSelectorLike;
@@ -52,6 +53,16 @@ abstract class SpreadsheetSelectionMenuValues<T> implements TreePrintable {
                                                              final SpreadsheetContextMenu menu,
                                                              final SpreadsheetSelectionMenuContext context) {
         return SpreadsheetSelectionMenuValuesCurrency.with(
+            historyToken,
+            menu,
+            context
+        );
+    }
+
+    static SpreadsheetSelectionMenuValues<CurrencyExchangeRaterSelector> currencyExchangeRater(final SpreadsheetAnchoredSelectionHistoryToken historyToken,
+                                                                                               final SpreadsheetContextMenu menu,
+                                                                                               final SpreadsheetSelectionMenuContext context) {
+        return SpreadsheetSelectionMenuValuesCurrencyExchangeRaterSelector.with(
             historyToken,
             menu,
             context
