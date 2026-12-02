@@ -46,7 +46,7 @@ public final class SpreadsheetSelectionMenuValuesDecimalNumberSymbolsTest extend
             Lists.empty(), // recentDecimalNumberSymbols
             Optional.empty(), // summary
             "\"Cell A1 Menu\" id=Cell-MenuId\n" +
-                "  \"DecimalNumberSymbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
+                "  \"Decimal Number Symbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/decimalNumberSymbols/save/] id=test-DecimalNumberSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/decimalNumberSymbols] id=test-DecimalNumberSymbols-edit-MenuItem\n"
@@ -65,7 +65,7 @@ public final class SpreadsheetSelectionMenuValuesDecimalNumberSymbolsTest extend
             Lists.empty(), // recentDecimalNumberSymbols
             Optional.empty(), // summary
             "\"Cell A1 Menu\" id=Cell-MenuId\n" +
-                "  \"DecimalNumberSymbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
+                "  \"Decimal Number Symbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/decimalNumberSymbols/save/] id=test-DecimalNumberSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/decimalNumberSymbols] id=test-DecimalNumberSymbols-edit-MenuItem\n"
@@ -88,7 +88,7 @@ public final class SpreadsheetSelectionMenuValuesDecimalNumberSymbolsTest extend
                     )
             ),
             "\"Cell A1 Menu\" id=Cell-MenuId\n" +
-                "  \"DecimalNumberSymbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
+                "  \"Decimal Number Symbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/decimalNumberSymbols/save/] id=test-DecimalNumberSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/decimalNumberSymbols] id=test-DecimalNumberSymbols-edit-MenuItem\n"
@@ -109,7 +109,7 @@ public final class SpreadsheetSelectionMenuValuesDecimalNumberSymbolsTest extend
             ), // recentDecimalNumberSymbols
             Optional.empty(),
             "\"Cell A1 Menu\" id=Cell-MenuId\n" +
-                "  \"DecimalNumberSymbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
+                "  \"Decimal Number Symbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/decimalNumberSymbols/save/] id=test-DecimalNumberSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/decimalNumberSymbols] id=test-DecimalNumberSymbols-edit-MenuItem\n" +

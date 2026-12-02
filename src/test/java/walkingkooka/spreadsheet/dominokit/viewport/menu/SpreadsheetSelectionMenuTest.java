@@ -148,15 +148,15 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/currency/save/] id=test-Currency-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/currency] id=test-Currency-edit-MenuItem\n" +
-                "  \"CurrencyExchangeRater\" id=test-CurrencyExchangeRater-SubMenu\n" +
+                "  \"Currency Exchange Rater\" id=test-CurrencyExchangeRater-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/currencyExchangeRater/save/] id=test-CurrencyExchangeRater-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/currencyExchangeRater] id=test-CurrencyExchangeRater-edit-MenuItem\n" +
-                "  \"DateTimeSymbols\" id=test-DateTimeSymbols-SubMenu\n" +
+                "  \"Date Time Symbols\" id=test-DateTimeSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/] id=test-DateTimeSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/dateTimeSymbols] id=test-DateTimeSymbols-edit-MenuItem\n" +
-                "  \"DecimalNumberSymbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
+                "  \"Decimal Number Symbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/decimalNumberSymbols/save/] id=test-DecimalNumberSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/decimalNumberSymbols] id=test-DecimalNumberSymbols-edit-MenuItem\n" +
@@ -1743,15 +1743,15 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/currency/save/] id=test-Currency-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/currency] id=test-Currency-edit-MenuItem\n" +
-                "  \"CurrencyExchangeRater\" id=test-CurrencyExchangeRater-SubMenu\n" +
+                "  \"Currency Exchange Rater\" id=test-CurrencyExchangeRater-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/currencyExchangeRater/save/] id=test-CurrencyExchangeRater-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/currencyExchangeRater] id=test-CurrencyExchangeRater-edit-MenuItem\n" +
-                "  \"DateTimeSymbols\" id=test-DateTimeSymbols-SubMenu\n" +
+                "  \"Date Time Symbols\" id=test-DateTimeSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/dateTimeSymbols/save/] id=test-DateTimeSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/dateTimeSymbols] id=test-DateTimeSymbols-edit-MenuItem\n" +
-                "  \"DecimalNumberSymbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
+                "  \"Decimal Number Symbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/decimalNumberSymbols/save/] id=test-DecimalNumberSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/decimalNumberSymbols] id=test-DecimalNumberSymbols-edit-MenuItem\n" +
@@ -3710,15 +3710,15 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/currency/save/] id=test-Currency-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/Label123/currency] id=test-Currency-edit-MenuItem\n" +
-                "  \"CurrencyExchangeRater\" id=test-CurrencyExchangeRater-SubMenu\n" +
+                "  \"Currency Exchange Rater\" id=test-CurrencyExchangeRater-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/currencyExchangeRater/save/] id=test-CurrencyExchangeRater-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/Label123/currencyExchangeRater] id=test-CurrencyExchangeRater-edit-MenuItem\n" +
-                "  \"DateTimeSymbols\" id=test-DateTimeSymbols-SubMenu\n" +
+                "  \"Date Time Symbols\" id=test-DateTimeSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/dateTimeSymbols/save/] id=test-DateTimeSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/Label123/dateTimeSymbols] id=test-DateTimeSymbols-edit-MenuItem\n" +
-                "  \"DecimalNumberSymbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
+                "  \"Decimal Number Symbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/decimalNumberSymbols/save/] id=test-DecimalNumberSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/Label123/decimalNumberSymbols] id=test-DecimalNumberSymbols-edit-MenuItem\n" +
@@ -5305,15 +5305,15 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/currency/save/] id=test-Currency-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/UnknownLabel/currency] id=test-Currency-edit-MenuItem\n" +
-                "  \"CurrencyExchangeRater\" id=test-CurrencyExchangeRater-SubMenu\n" +
+                "  \"Currency Exchange Rater\" id=test-CurrencyExchangeRater-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/currencyExchangeRater/save/] id=test-CurrencyExchangeRater-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/UnknownLabel/currencyExchangeRater] id=test-CurrencyExchangeRater-edit-MenuItem\n" +
-                "  \"DateTimeSymbols\" id=test-DateTimeSymbols-SubMenu\n" +
+                "  \"Date Time Symbols\" id=test-DateTimeSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/dateTimeSymbols/save/] id=test-DateTimeSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/UnknownLabel/dateTimeSymbols] id=test-DateTimeSymbols-edit-MenuItem\n" +
-                "  \"DecimalNumberSymbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
+                "  \"Decimal Number Symbols\" id=test-DecimalNumberSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/decimalNumberSymbols/save/] id=test-DecimalNumberSymbols-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/UnknownLabel/decimalNumberSymbols] id=test-DecimalNumberSymbols-edit-MenuItem\n" +

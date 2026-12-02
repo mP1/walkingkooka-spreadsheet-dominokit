@@ -181,14 +181,22 @@ abstract class SpreadsheetSelectionMenuValues<T> implements TreePrintable {
                 idPrefix + SpreadsheetElementIds.SUB_MENU,
                 this.isStyle() ?
                     "Style" :
-                    this.isValue() ?
-                        "Value" :
-                        this.isValueType() ?
-                            "Value Type" :
-                            selectorTextFix(title)
+                    subMenuTitleFix(title)
             );
 
         this.context = Objects.requireNonNull(context, "context");
+    }
+
+    // DateTimeSymbols -> Date Time Symbols
+    // ValidatorSelector -> Validator
+    private static String subMenuTitleFix(final String text) {
+        return CaseKind.CAMEL.change(
+            text.replace(
+                "Selector",
+                ""
+            ),
+            CaseKind.TITLE
+        );
     }
 
     final void build() {
@@ -336,14 +344,6 @@ abstract class SpreadsheetSelectionMenuValues<T> implements TreePrintable {
         return valueText.isEmpty() ?
             name :
             name + " (" + selector + ")";
-    }
-
-    // ValidatorSelector -> Validator
-    private static String selectorTextFix(final String text) {
-        return text.replace(
-            "Selector",
-            ""
-        );
     }
 
     // TreePrintable....................................................................................................
