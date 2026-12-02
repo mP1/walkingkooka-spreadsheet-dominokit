@@ -28,6 +28,7 @@ import walkingkooka.spreadsheet.dominokit.hidezerovalues.HideZeroValues;
 import walkingkooka.spreadsheet.dominokit.history.HistoryToken;
 import walkingkooka.spreadsheet.dominokit.history.HistoryTokenOffsetAndCount;
 import walkingkooka.spreadsheet.dominokit.history.SpreadsheetAnchoredSelectionHistoryToken;
+import walkingkooka.spreadsheet.dominokit.history.SpreadsheetCellCurrencyExchangeRaterSelectHistoryToken;
 import walkingkooka.spreadsheet.dominokit.history.SpreadsheetCellCurrencySelectHistoryToken;
 import walkingkooka.spreadsheet.dominokit.history.SpreadsheetCellDateTimeSymbolsSelectHistoryToken;
 import walkingkooka.spreadsheet.dominokit.history.SpreadsheetCellDecimalNumberSymbolsHistoryToken;
@@ -110,6 +111,12 @@ public final class SpreadsheetSelectionMenu implements PublicStaticHelper {
             );
 
             currency(
+                historyToken,
+                menu,
+                context
+            );
+
+            currencyExchangeRater(
                 historyToken,
                 menu,
                 context
@@ -326,6 +333,17 @@ public final class SpreadsheetSelectionMenu implements PublicStaticHelper {
         SpreadsheetSelectionMenuValues.currency(
             historyToken.currency()
                 .cast(SpreadsheetCellCurrencySelectHistoryToken.class),
+            menu,
+            context
+        ).build();
+    }
+
+    private static void currencyExchangeRater(final HistoryToken historyToken,
+                                              final SpreadsheetContextMenu menu,
+                                              final SpreadsheetSelectionMenuContext context) {
+        SpreadsheetSelectionMenuValues.currencyExchangeRater(
+            historyToken.currencyExchangeRater()
+                .cast(SpreadsheetCellCurrencyExchangeRaterSelectHistoryToken.class),
             menu,
             context
         ).build();

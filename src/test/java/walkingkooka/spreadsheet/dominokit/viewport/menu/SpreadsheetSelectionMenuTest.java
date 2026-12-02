@@ -21,6 +21,7 @@ import org.dominokit.domino.ui.menu.Menu;
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.Sets;
+import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.reflect.PublicStaticHelperTesting;
@@ -147,6 +148,10 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/currency/save/] id=test-Currency-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/currency] id=test-Currency-edit-MenuItem\n" +
+                "  \"CurrencyExchangeRater\" id=test-CurrencyExchangeRater-SubMenu\n" +
+                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/currencyExchangeRater/save/] id=test-CurrencyExchangeRater-clear-MenuItem\n" +
+                "    -----\n" +
+                "    \"Edit...\" [/123/SpreadsheetName456/cell/A1/currencyExchangeRater] id=test-CurrencyExchangeRater-edit-MenuItem\n" +
                 "  \"DateTimeSymbols\" id=test-DateTimeSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/] id=test-DateTimeSymbols-clear-MenuItem\n" +
                 "    -----\n" +
@@ -185,7 +190,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "        TABLE\n" +
                 "          id=\"test-Style-color-Table\" className=dui dui-menu-item\n" +
                 "            TBODY\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-1-Link\n" +
@@ -210,7 +215,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-8-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-9-Link\n" +
@@ -235,7 +240,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-16-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-17-Link\n" +
@@ -260,7 +265,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-24-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-25-Link\n" +
@@ -285,7 +290,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-32-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-33-Link\n" +
@@ -310,7 +315,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-40-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-41-Link\n" +
@@ -335,7 +340,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-48-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-49-Link\n" +
@@ -360,7 +365,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-56-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  colspan=8 style=\"height: 32px; text-align: center; width: 100%;\"\n" +
                 "                    \"Clear\" [#/123/SpreadsheetName456/cell/A1/style/color/save/] id=test-Style-color-color-clear-Link\n" +
@@ -369,7 +374,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "        TABLE\n" +
                 "          id=\"test-Style-backgroundColor-Table\" className=dui dui-menu-item\n" +
                 "            TBODY\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-1-Link\n" +
@@ -394,7 +399,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-8-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-9-Link\n" +
@@ -419,7 +424,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-16-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-17-Link\n" +
@@ -444,7 +449,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-24-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-25-Link\n" +
@@ -469,7 +474,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-32-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-33-Link\n" +
@@ -494,7 +499,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-40-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-41-Link\n" +
@@ -519,7 +524,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-48-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-49-Link\n" +
@@ -544,7 +549,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-56-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  colspan=8 style=\"height: 32px; text-align: center; width: 100%;\"\n" +
                 "                    \"Clear\" [#/123/SpreadsheetName456/cell/A1/style/background-color/save/] id=test-Style-backgroundColor-color-clear-Link\n" +
@@ -1738,6 +1743,10 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/currency/save/] id=test-Currency-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/currency] id=test-Currency-edit-MenuItem\n" +
+                "  \"CurrencyExchangeRater\" id=test-CurrencyExchangeRater-SubMenu\n" +
+                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/currencyExchangeRater/save/] id=test-CurrencyExchangeRater-clear-MenuItem\n" +
+                "    -----\n" +
+                "    \"Edit...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/currencyExchangeRater] id=test-CurrencyExchangeRater-edit-MenuItem\n" +
                 "  \"DateTimeSymbols\" id=test-DateTimeSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/dateTimeSymbols/save/] id=test-DateTimeSymbols-clear-MenuItem\n" +
                 "    -----\n" +
@@ -1776,7 +1785,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "        TABLE\n" +
                 "          id=\"test-Style-color-Table\" className=dui dui-menu-item\n" +
                 "            TBODY\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-1-Link\n" +
@@ -1801,7 +1810,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-8-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-9-Link\n" +
@@ -1826,7 +1835,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-16-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-17-Link\n" +
@@ -1851,7 +1860,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-24-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-25-Link\n" +
@@ -1876,7 +1885,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-32-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-33-Link\n" +
@@ -1901,7 +1910,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-40-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-41-Link\n" +
@@ -1926,7 +1935,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-48-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-49-Link\n" +
@@ -1951,7 +1960,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-56-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  colspan=8 style=\"height: 32px; text-align: center; width: 100%;\"\n" +
                 "                    \"Clear\" [#/123/SpreadsheetName456/cell/B2:C3/bottom-right/style/color/save/] id=test-Style-color-color-clear-Link\n" +
@@ -1960,7 +1969,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "        TABLE\n" +
                 "          id=\"test-Style-backgroundColor-Table\" className=dui dui-menu-item\n" +
                 "            TBODY\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-1-Link\n" +
@@ -1985,7 +1994,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-8-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-9-Link\n" +
@@ -2010,7 +2019,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-16-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-17-Link\n" +
@@ -2035,7 +2044,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-24-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-25-Link\n" +
@@ -2060,7 +2069,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-32-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-33-Link\n" +
@@ -2085,7 +2094,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-40-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-41-Link\n" +
@@ -2110,7 +2119,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-48-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-49-Link\n" +
@@ -2135,7 +2144,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-56-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  colspan=8 style=\"height: 32px; text-align: center; width: 100%;\"\n" +
                 "                    \"Clear\" [#/123/SpreadsheetName456/cell/B2:C3/bottom-right/style/background-color/save/] id=test-Style-backgroundColor-color-clear-Link\n" +
@@ -3701,6 +3710,10 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/currency/save/] id=test-Currency-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/Label123/currency] id=test-Currency-edit-MenuItem\n" +
+                "  \"CurrencyExchangeRater\" id=test-CurrencyExchangeRater-SubMenu\n" +
+                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/currencyExchangeRater/save/] id=test-CurrencyExchangeRater-clear-MenuItem\n" +
+                "    -----\n" +
+                "    \"Edit...\" [/123/SpreadsheetName456/cell/Label123/currencyExchangeRater] id=test-CurrencyExchangeRater-edit-MenuItem\n" +
                 "  \"DateTimeSymbols\" id=test-DateTimeSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/Label123/dateTimeSymbols/save/] id=test-DateTimeSymbols-clear-MenuItem\n" +
                 "    -----\n" +
@@ -3739,7 +3752,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "        TABLE\n" +
                 "          id=\"test-Style-color-Table\" className=dui dui-menu-item\n" +
                 "            TBODY\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-1-Link\n" +
@@ -3764,7 +3777,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-8-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-9-Link\n" +
@@ -3789,7 +3802,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-16-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-17-Link\n" +
@@ -3814,7 +3827,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-24-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-25-Link\n" +
@@ -3839,7 +3852,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-32-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-33-Link\n" +
@@ -3864,7 +3877,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-40-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-41-Link\n" +
@@ -3889,7 +3902,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-48-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-49-Link\n" +
@@ -3914,7 +3927,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-56-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  colspan=8 style=\"height: 32px; text-align: center; width: 100%;\"\n" +
                 "                    \"Clear\" [#/123/SpreadsheetName456/cell/Label123/style/color/save/] id=test-Style-color-color-clear-Link\n" +
@@ -3923,7 +3936,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "        TABLE\n" +
                 "          id=\"test-Style-backgroundColor-Table\" className=dui dui-menu-item\n" +
                 "            TBODY\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-1-Link\n" +
@@ -3948,7 +3961,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-8-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-9-Link\n" +
@@ -3973,7 +3986,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-16-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-17-Link\n" +
@@ -3998,7 +4011,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-24-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-25-Link\n" +
@@ -4023,7 +4036,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-32-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-33-Link\n" +
@@ -4048,7 +4061,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-40-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-41-Link\n" +
@@ -4073,7 +4086,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-48-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-49-Link\n" +
@@ -4098,7 +4111,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-56-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  colspan=8 style=\"height: 32px; text-align: center; width: 100%;\"\n" +
                 "                    \"Clear\" [#/123/SpreadsheetName456/cell/Label123/style/background-color/save/] id=test-Style-backgroundColor-color-clear-Link\n" +
@@ -5292,6 +5305,10 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/currency/save/] id=test-Currency-clear-MenuItem\n" +
                 "    -----\n" +
                 "    \"Edit...\" [/123/SpreadsheetName456/cell/UnknownLabel/currency] id=test-Currency-edit-MenuItem\n" +
+                "  \"CurrencyExchangeRater\" id=test-CurrencyExchangeRater-SubMenu\n" +
+                "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/currencyExchangeRater/save/] id=test-CurrencyExchangeRater-clear-MenuItem\n" +
+                "    -----\n" +
+                "    \"Edit...\" [/123/SpreadsheetName456/cell/UnknownLabel/currencyExchangeRater] id=test-CurrencyExchangeRater-edit-MenuItem\n" +
                 "  \"DateTimeSymbols\" id=test-DateTimeSymbols-SubMenu\n" +
                 "    (mdi-close) \"Clear...\" [/123/SpreadsheetName456/cell/UnknownLabel/dateTimeSymbols/save/] id=test-DateTimeSymbols-clear-MenuItem\n" +
                 "    -----\n" +
@@ -5330,7 +5347,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "        TABLE\n" +
                 "          id=\"test-Style-color-Table\" className=dui dui-menu-item\n" +
                 "            TBODY\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-1-Link\n" +
@@ -5355,7 +5372,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-8-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-9-Link\n" +
@@ -5380,7 +5397,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-16-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-17-Link\n" +
@@ -5405,7 +5422,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-24-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-25-Link\n" +
@@ -5430,7 +5447,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-32-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-33-Link\n" +
@@ -5455,7 +5472,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-40-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-41-Link\n" +
@@ -5480,7 +5497,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-48-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-49-Link\n" +
@@ -5505,7 +5522,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-color-color-56-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  colspan=8 style=\"height: 32px; text-align: center; width: 100%;\"\n" +
                 "                    \"Clear\" [#/123/SpreadsheetName456/cell/UnknownLabel/style/color/save/] id=test-Style-color-color-clear-Link\n" +
@@ -5514,7 +5531,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "        TABLE\n" +
                 "          id=\"test-Style-backgroundColor-Table\" className=dui dui-menu-item\n" +
                 "            TBODY\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-1-Link\n" +
@@ -5539,7 +5556,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-8-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-9-Link\n" +
@@ -5564,7 +5581,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-16-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-17-Link\n" +
@@ -5589,7 +5606,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-24-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-25-Link\n" +
@@ -5614,7 +5631,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-32-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-33-Link\n" +
@@ -5639,7 +5656,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-40-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-41-Link\n" +
@@ -5664,7 +5681,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-48-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-49-Link\n" +
@@ -5689,7 +5706,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "                TD\n" +
                 "                  style=\"border-color: black; border-style: solid; border-width: 2px; height: 32px; text-align: center; width: 64px;\"\n" +
                 "                    DISABLED id=test-Style-backgroundColor-color-56-Link\n" +
-                "              TR\n",
+                "              TR\n" +
                 "                TD\n" +
                 "                  colspan=8 style=\"height: 32px; text-align: center; width: 100%;\"\n" +
                 "                    \"Clear\" [#/123/SpreadsheetName456/cell/UnknownLabel/style/background-color/save/] id=test-Style-backgroundColor-color-clear-Link\n" +
@@ -7262,6 +7279,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 .map(SpreadsheetComparatorInfo::name)
                 .collect(Collectors.toList()),
             Lists.empty(), // recentCurrencies
+            Lists.empty(), // recentCurrencyExchangeRaterSelectors
             Lists.empty(), // recentDateTimeSymbols
             Lists.empty(), // recentDecimalNumberSymbols
             Lists.empty(), // formatter patterns
@@ -7277,6 +7295,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
     private SpreadsheetSelectionMenuContext context(final HistoryToken historyToken,
                                                     final List<SpreadsheetComparatorName> sortComparatorNames,
                                                     final List<Currency> recentCurrencies,
+                                                    final List<CurrencyExchangeRaterSelector> recentCurrencyExchangeRaterSelectors,
                                                     final List<DateTimeSymbols> recentDateTimeSymbols,
                                                     final List<DecimalNumberSymbols> recentDecimalNumberSymbols,
                                                     final List<SpreadsheetFormatterSelector> recentSpreadsheetFormatterSelectors,
@@ -7360,6 +7379,11 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
             @Override
             public List<Currency> recentCurrencies() {
                 return recentCurrencies;
+            }
+
+            @Override
+            public List<CurrencyExchangeRaterSelector> recentCurrencyExchangeRaterSelectors() {
+                return recentCurrencyExchangeRaterSelectors;
             }
 
             @Override

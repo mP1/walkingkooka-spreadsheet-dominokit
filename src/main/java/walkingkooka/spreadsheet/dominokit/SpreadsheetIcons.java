@@ -182,6 +182,10 @@ public final class SpreadsheetIcons implements PublicStaticHelper {
         return Icons.close();
     }
 
+    public static MdiIcon currencyExchangeRaterSelectorRemove() {
+        return Icons.close();
+    }
+
     public static MdiIcon cut() {
         return Icons.content_cut();
     }
