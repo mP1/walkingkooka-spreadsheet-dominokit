@@ -31,7 +31,6 @@ import walkingkooka.spreadsheet.environment.SpreadsheetEnvironmentContextTesting
 import walkingkooka.spreadsheet.format.pattern.SpreadsheetPattern;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterProviders;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
-import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
 import walkingkooka.spreadsheet.meta.SpreadsheetMetadata;
 import walkingkooka.spreadsheet.parser.SpreadsheetParser;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserProviders;
@@ -270,9 +269,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                     "  \"cell-range\": \"A1\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": {\n" +
-                    "      \"formula\": {\n" +
-                    "        \"text\": \"=1\"\n" +
-                    "      },\n" +
+                    "      \"formula\": \"=1\",\n" +
                     "      \"style\": \"text-align: CENTER\"\n" +
                     "    }\n" +
                     "  }\n" +
@@ -311,15 +308,11 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                     "  \"cell-range\": \"A1:B2\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": {\n" +
-                    "      \"formula\": {\n" +
-                    "        \"text\": \"=1\"\n" +
-                    "      },\n" +
+                    "      \"formula\": \"=1\",\n" +
                     "      \"style\": \"text-align: CENTER\"\n" +
                     "    },\n" +
                     "    \"B2\": {\n" +
-                    "      \"formula\": {\n" +
-                    "        \"text\": \"=22\"\n" +
-                    "      },\n" +
+                    "      \"formula\": \"=22\",\n" +
                     "      \"formatter\": \"text @\"\n" +
                     "    }\n" +
                     "  }\n" +
@@ -865,9 +858,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 "  \"cell-range\": \"A1:B2\",\n" +
                 "  \"value\": {\n" +
                 "    \"A1\": {\n" +
-                "      \"formula\": {\n" +
-                "        \"text\": \"=1\"\n" +
-                "      },\n" +
+                "      \"formula\": \"=1\",\n" +
                 "      \"style\": \"text-align: CENTER\"\n" +
                 "    }\n" +
                 "  }\n" +
@@ -876,7 +867,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 .setCells(
                     Sets.of(
                         SpreadsheetSelection.A1.setFormula(
-                            HasSpreadsheetMetadataTesting.parseFormula("=1")
+                            SpreadsheetFormula.EMPTY.setText("=1")
                         ).setStyle(
                             TextStyle.EMPTY.set(
                                 TextStylePropertyName.TEXT_ALIGN,
@@ -896,15 +887,11 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 "  \"cell-range\": \"A1:B2\",\n" +
                 "  \"value\": {\n" +
                 "    \"A1\": {\n" +
-                "      \"formula\": {\n" +
-                "        \"text\": \"=1\"\n" +
-                "      },\n" +
+                "      \"formula\": \"=1\",\n" +
                 "      \"style\": \"text-align: CENTER\"\n" +
                 "    },\n" +
                 "    \"B2\": {\n" +
-                "      \"formula\": {\n" +
-                "        \"text\": \"=22\"\n" +
-                "      },\n" +
+                "      \"formula\": \"=22\",\n" +
                 "      \"formatter\": \"text @\"\n" +
                 "    }\n" +
                 "  }\n" +
@@ -913,7 +900,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 .setCells(
                     Sets.of(
                         SpreadsheetSelection.A1.setFormula(
-                            HasSpreadsheetMetadataTesting.parseFormula("=1")
+                            SpreadsheetFormula.EMPTY.setText("=1")
                         ).setStyle(
                             TextStyle.EMPTY.set(
                                 TextStylePropertyName.TEXT_ALIGN,
@@ -921,7 +908,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                             )
                         ),
                         B2.setFormula(
-                            HasSpreadsheetMetadataTesting.parseFormula("=22")
+                            SpreadsheetFormula.EMPTY.setText("=22")
                         ).setFormatter(
                             Optional.of(
                                 SpreadsheetPattern.DEFAULT_TEXT_FORMAT_PATTERN.spreadsheetFormatterSelector()
