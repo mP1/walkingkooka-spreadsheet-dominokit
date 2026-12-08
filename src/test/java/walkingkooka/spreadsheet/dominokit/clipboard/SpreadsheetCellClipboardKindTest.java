@@ -292,7 +292,10 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.FORMULA,
             CELL,
-            CELL.formula()
+            SpreadsheetFormula.EMPTY.setText(
+                CELL.formula()
+                    .text()
+            )
         );
     }
 
