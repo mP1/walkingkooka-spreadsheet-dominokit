@@ -290,7 +290,7 @@ public final class ClipboardTextItem implements HasText,
             );
         }
 
-        return SpreadsheetCellRange.with(range)
+        return SpreadsheetCellRange.EMPTY.setRange(range)
             .setCells(cells);
     }
 
