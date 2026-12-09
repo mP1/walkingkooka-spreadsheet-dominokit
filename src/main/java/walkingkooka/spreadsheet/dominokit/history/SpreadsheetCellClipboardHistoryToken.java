@@ -22,6 +22,7 @@ import walkingkooka.spreadsheet.dominokit.AppContext;
 import walkingkooka.spreadsheet.dominokit.clipboard.SpreadsheetCellClipboardKind;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
+import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 
@@ -31,25 +32,27 @@ import java.util.Objects;
  * Base class for clipboard operations for a cell/cell-range. This represents a clipboard action the value is not
  * held in the token.
  */
-public abstract class SpreadsheetCellClipboardHistoryToken extends SpreadsheetCellHistoryToken {
+public abstract class SpreadsheetCellClipboardHistoryToken extends SpreadsheetCellHistoryToken
+    implements HasSpreadsheetCellValueKind {
 
     SpreadsheetCellClipboardHistoryToken(final SpreadsheetId spreadsheetId,
                                          final SpreadsheetName spreadsheetName,
                                          final AnchoredSpreadsheetSelection anchoredSelection,
-                                         final SpreadsheetCellValueKind kind) {
+                                         final SpreadsheetCellValueKind spreadsheetCellValueKind) {
         super(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection
         );
-        this.kind = Objects.requireNonNull(kind, "kind");
+        this.spreadsheetCellValueKind = Objects.requireNonNull(spreadsheetCellValueKind, "spreadsheetCellValueKind");
     }
 
-    public final SpreadsheetCellValueKind kind() {
-        return this.kind;
+    @Override
+    public final SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return this.spreadsheetCellValueKind;
     }
 
-    private final SpreadsheetCellValueKind kind;
+    private final SpreadsheetCellValueKind spreadsheetCellValueKind;
 
     @Override
     public final HistoryToken clearAction() {
@@ -67,7 +70,7 @@ public abstract class SpreadsheetCellClipboardHistoryToken extends SpreadsheetCe
     final UrlFragment cellUrlFragment() {
         return this.clipboardUrlFragment()
             .appendSlashThen(
-                SpreadsheetCellClipboardKind.valueOf(this.kind.name())
+                SpreadsheetCellClipboardKind.valueOf(this.spreadsheetCellValueKind.name())
                     .urlFragment()
             );
     }

@@ -110,12 +110,12 @@ public final class SpreadsheetCellClipboardCutHistoryTokenTest extends Spreadshe
     SpreadsheetCellClipboardCutHistoryToken createHistoryToken(final SpreadsheetId id,
                                                                final SpreadsheetName name,
                                                                final AnchoredSpreadsheetSelection anchoredSelection,
-                                                               final SpreadsheetCellValueKind kind) {
+                                                               final SpreadsheetCellValueKind spreadsheetCellValueKind) {
         return SpreadsheetCellClipboardCutHistoryToken.with(
             id,
             name,
             anchoredSelection,
-            kind
+            spreadsheetCellValueKind
         );
     }
 
