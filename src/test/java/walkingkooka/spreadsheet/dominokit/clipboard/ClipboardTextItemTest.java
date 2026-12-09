@@ -240,7 +240,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.value.SpreadsheetCell\",\n" +
-                    "  \"cell-range\": \"A1\",\n" +
+                    "  \"cellRange\": \"A1\",\n" +
                     "  \"value\": {}\n" +
                     "}"
             )
@@ -266,7 +266,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.value.SpreadsheetCell\",\n" +
-                    "  \"cell-range\": \"A1\",\n" +
+                    "  \"cellRange\": \"A1\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": {\n" +
                     "      \"formula\": \"=1\",\n" +
@@ -305,7 +305,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.value.SpreadsheetCell\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": {\n" +
                     "      \"formula\": \"=1\",\n" +
@@ -331,7 +331,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.formula.SpreadsheetFormula\",\n" +
-                    "  \"cell-range\": \"A1\",\n" +
+                    "  \"cellRange\": \"A1\",\n" +
                     "  \"value\": {}\n" +
                     "}"
             )
@@ -356,7 +356,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.formula.SpreadsheetFormula\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": \"=1\",\n" +
                     "    \"B2\": \"=22\"\n" +
@@ -378,7 +378,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.formula.SpreadsheetFormula\",\n" +
-                    "  \"cell-range\": \"A1\",\n" +
+                    "  \"cellRange\": \"A1\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": \"\"\n" +
                     "  }\n" +
@@ -397,7 +397,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector\",\n" +
-                    "  \"cell-range\": \"A1\",\n" +
+                    "  \"cellRange\": \"A1\",\n" +
                     "  \"value\": {}\n" +
                     "}"
             )
@@ -416,7 +416,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": null\n" +
                     "  }\n" +
@@ -444,7 +444,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": null,\n" +
                     "    \"B2\": \"text @\"\n" +
@@ -479,7 +479,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": \"text @\",\n" +
                     "    \"B2\": \"number $0.00\"\n" +
@@ -500,7 +500,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextNode\",\n" +
-                    "  \"cell-range\": \"*\",\n" +
+                    "  \"cellRange\": \"*\",\n" +
                     "  \"value\": {}\n" +
                     "}"
             )
@@ -533,7 +533,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextNode\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": {\n" +
                     "      \"type\": \"text\",\n" +
@@ -561,7 +561,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextNode\",\n" +
-                    "  \"cell-range\": \"A1\",\n" +
+                    "  \"cellRange\": \"A1\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": null\n" +
                     "  }\n" +
@@ -580,7 +580,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {}\n" +
                     "}"
             )
@@ -599,7 +599,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": null\n" +
                     "  }\n" +
@@ -628,7 +628,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": null,\n" +
                     "    \"B2\": \"number $0.00\"\n" +
@@ -664,7 +664,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": \"date dd/mm/yyyy\",\n" +
                     "    \"B2\": \"number $0.00\"\n" +
@@ -684,7 +684,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextStyle\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {}\n" +
                     "}"
             )
@@ -703,7 +703,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextStyle\",\n" +
-                    "  \"cell-range\": \"A1:C3\",\n" +
+                    "  \"cellRange\": \"A1:C3\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": \"\"\n" +
                     "  }\n" +
@@ -732,7 +732,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextStyle\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": \"\",\n" +
                     "    \"B2\": \"text-align: CENTER\"\n" +
@@ -769,7 +769,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 TYPES,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextStyle\",\n" +
-                    "  \"cell-range\": \"A1:B2\",\n" +
+                    "  \"cellRange\": \"A1:B2\",\n" +
                     "  \"value\": {\n" +
                     "    \"A1\": \"font-style: ITALIC\",\n" +
                     "    \"B2\": \"text-align: CENTER\"\n" +
@@ -826,7 +826,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                     ),
                     "{\n" +
                         "  \"mediaType\": \"text/invalid123\",\n" +
-                        "  \"cell-range\": \"A1:B2\",\n" +
+                        "  \"cellRange\": \"A1:B2\",\n" +
                         "  \"value\": true\n" +
                         "}"
                 )
@@ -855,7 +855,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
         this.toSpreadsheetCellRangeAndCheck(
             "{\n" +
                 "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.value.SpreadsheetCell\",\n" +
-                "  \"cell-range\": \"A1:B2\",\n" +
+                "  \"cellRange\": \"A1:B2\",\n" +
                 "  \"value\": {\n" +
                 "    \"A1\": {\n" +
                 "      \"formula\": \"=1\",\n" +
@@ -884,7 +884,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
         this.toSpreadsheetCellRangeAndCheck(
             "{\n" +
                 "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.value.SpreadsheetCell\",\n" +
-                "  \"cell-range\": \"A1:B2\",\n" +
+                "  \"cellRange\": \"A1:B2\",\n" +
                 "  \"value\": {\n" +
                 "    \"A1\": {\n" +
                 "      \"formula\": \"=1\",\n" +
