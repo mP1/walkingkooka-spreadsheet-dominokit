@@ -29,6 +29,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.net.header.MediaType;
 
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 /**
@@ -72,12 +73,9 @@ final class ElementalClipboardContext implements ClipboardContext {
                                     .then(blobText -> {
                                         watcher.onSuccess(
                                             Lists.of(
-                                                ClipboardTextItem.with(
-                                                    Lists.of(
-                                                        mediaType
-                                                    ),
-                                                    blobText
-                                                )
+                                                ClipboardTextItem.EMPTY.setContentType(
+                                                        Optional.of(mediaType))
+                                                    .setText(blobText)
                                             )
                                         );
                                         return null;
@@ -103,34 +101,31 @@ final class ElementalClipboardContext implements ClipboardContext {
 
         final JsArray<ElementalClipboardItem> clipboardItems = JsArray.of();
 
-        for (final MediaType mediaType : item.types()) {
-            final String type = mediaType.toString(); // even suffix are not supported.
+        final MediaType contentType = item.contentTypeOrFail();
+        final String contentTypeString = contentType.toString(); // even suffix are not supported.
 
-            final BlobPropertyBag options = BlobPropertyBag.create();
-            options.setType(type);
+        final BlobPropertyBag options = BlobPropertyBag.create();
+        options.setType(contentTypeString);
 
-            final Blob blob = new Blob(
-                JsArray.of(
-                    ConstructorBlobPartsArrayUnionType.of(
-                        item.text()
-                    )
-                ),
-                options
-            );
+        final Blob blob = new Blob(
+            JsArray.of(
+                ConstructorBlobPartsArrayUnionType.of(
+                    item.text()
+                )
+            ),
+            options
+        );
 
-            clipboardItems.push(
-                new ElementalClipboardItem(
-                    Js.uncheckedCast(
-                        JsPropertyMap.of(
-                            type,
-                            blob
-                        )
+        clipboardItems.push(
+            new ElementalClipboardItem(
+                Js.uncheckedCast(
+                    JsPropertyMap.of(
+                        contentTypeString,
+                        blob
                     )
                 )
-            );
-
-            break; // since only text/plain is the only type written to the clipboard ignore others.
-        }
+            )
+        );
 
         this.clipboard.write(
             clipboardItems

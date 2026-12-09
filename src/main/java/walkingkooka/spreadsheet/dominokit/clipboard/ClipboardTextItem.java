@@ -18,7 +18,7 @@
 package walkingkooka.spreadsheet.dominokit.clipboard;
 
 import walkingkooka.ToStringBuilder;
-import walkingkooka.collect.list.Lists;
+import walkingkooka.net.header.HasContentType;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.spreadsheet.dominokit.AppContext;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
@@ -35,13 +35,12 @@ import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 
-import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
 /**
  * Represents text with a {@link MediaType} which can be read or written to the clipboard with {@link MediaType} set
- * to text/plain. Unfortunately all current browsers only support three media types (text/plain, text/html, image/png)
+ * to text/plain. Unfortunately all current browsers only support three media type (text/plain, text/html, image/png)
  * and no suffixes therefore it is not possible to set a true mime type, thus the need for an envelope shown below.
  * <br>
  * JSON holding a range of cells
@@ -133,8 +132,14 @@ import java.util.stream.Collectors;
  * }
  * </pre>
  */
-public final class ClipboardTextItem implements HasText,
+public final class ClipboardTextItem implements HasContentType,
+    HasText,
     TreePrintable {
+
+    public final static ClipboardTextItem EMPTY = new ClipboardTextItem(
+        NO_CONTENT_TYPE,
+        ""
+    );
 
     /**
      * Extracts part or all of the cell using the {@link SpreadsheetCellClipboardKind} to JSON.
@@ -168,8 +173,9 @@ public final class ClipboardTextItem implements HasText,
                 )
             );
 
-        return ClipboardTextItem.with(
-            Lists.of(MEDIA_TYPE),
+        return ClipboardTextItem.EMPTY.setContentType(
+            Optional.of(MEDIA_TYPE)
+        ).setText(
             envelope.toString()
         );
     }
@@ -186,43 +192,34 @@ public final class ClipboardTextItem implements HasText,
 
     private final static JsonPropertyName TEXT_PROPERTY_NAME = JsonPropertyName.with("text");
 
-    public static ClipboardTextItem with(final List<MediaType> types,
-                                         final String text) {
-        Objects.requireNonNull(types, "types");
-        if (types.isEmpty()) {
-            throw new IllegalArgumentException("Types must not be empty");
-        }
-        Objects.requireNonNull(text, "text");
-
-        return new ClipboardTextItem(
-            Lists.immutable(types),
-            text
-        );
-    }
-
-    private ClipboardTextItem(final List<MediaType> types,
-                              final String text) {
-        this.types = types;
+    // @VisibleForTesting
+    ClipboardTextItem(final Optional<MediaType> contentType,
+                      final String text) {
+        this.contentType = contentType;
         this.text = text;
     }
 
-    public List<MediaType> types() {
-        return this.types;
+    // HasContentType...................................................................................................
+
+    @Override
+    public Optional<MediaType> contentType() {
+        return this.contentType;
     }
 
-    public ClipboardTextItem setTypes(final List<MediaType> types) {
-        Objects.requireNonNull(types, "types");
+    public ClipboardTextItem setContentType(final Optional<MediaType> contentType) {
+        Objects.requireNonNull(contentType, "contentType");
 
-        final List<MediaType> copy = Lists.immutable(types);
-        return this.types.equals(copy) ?
+        return this.contentType.equals(contentType) ?
             this :
             new ClipboardTextItem(
-                copy,
+                contentType,
                 this.text
             );
     }
 
-    private final List<MediaType> types;
+    private final Optional<MediaType> contentType;
+
+    // HasText.........................................................................................................
 
     @Override
     public String text() {
@@ -235,7 +232,7 @@ public final class ClipboardTextItem implements HasText,
         return this.text.equals(text) ?
             this :
             new ClipboardTextItem(
-                this.types,
+                this.contentType,
                 text
             );
     }
@@ -249,7 +246,9 @@ public final class ClipboardTextItem implements HasText,
     public SpreadsheetCellRange toSpreadsheetCellRange(final AppContext context) {
         Objects.requireNonNull(context, "context");
 
-        this.checkMediaType();
+        MEDIA_TYPE.requireContentType(
+            this.contentType.orElse(null)
+        );
 
         final JsonObject json;
         try {
@@ -278,26 +277,11 @@ public final class ClipboardTextItem implements HasText,
             ).setRange(range);
     }
 
-    private void checkMediaType() {
-        final List<MediaType> types = this.types;
-        if (types.stream()
-            .noneMatch(MEDIA_TYPE::equals)) {
-            throw new IllegalArgumentException(
-                "Unsupported clipboard media type " +
-                    types.stream()
-                        .map(Object::toString)
-                        .collect(Collectors.joining(", ")) +
-                    " expected " +
-                    MEDIA_TYPE
-            );
-        }
-    }
-
     // Object...........................................................................................................
 
     public int hashCode() {
         return Objects.hash(
-            this.types,
+            this.contentType,
             this.text
         );
     }
@@ -307,14 +291,14 @@ public final class ClipboardTextItem implements HasText,
     }
 
     private boolean equals0(final ClipboardTextItem other) {
-        return this.types.equals(other.types) &&
+        return this.contentType.equals(other.contentType) &&
             this.text.equals(other.text);
     }
 
     @Override
     public String toString() {
         return ToStringBuilder.empty()
-            .value(this.types)
+            .value(this.contentType)
             .value(this.text)
             .build();
     }
@@ -323,21 +307,25 @@ public final class ClipboardTextItem implements HasText,
 
     @Override
     public void printTree(final IndentingPrinter printer) {
-        printer.println("types");
+        printer.println(this.getClass().getSimpleName());
 
-        printer.indent();
-        {
-            for (final MediaType type : this.types) {
-                printer.println(type.toString());
+        final MediaType contentType = this.contentType.orElse(null);
+
+        if (null != contentType) {
+            printer.indent();
+            {
+                printer.println(contentType.toString());
             }
         }
-        printer.outdent();
 
-        printer.println("text");
         printer.indent();
         {
             printer.println(this.text);
         }
         printer.outdent();
+
+        if (null != contentType) {
+            printer.outdent();
+        }
     }
 }

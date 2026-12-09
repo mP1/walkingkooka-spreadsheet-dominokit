@@ -47,7 +47,7 @@ final class LoggingClipboardContextWriteWatcher implements ClipboardContextWrite
         final ClipboardTextItem clipboardTextItem = this.clipboardTextItem;
 
         context.debug(
-            "Clipboard write success " + clipboardTextItem.types() + " to clipboard",
+            "Clipboard write success " + clipboardTextItem.contentType() + " to clipboard",
             clipboardTextItem
         );
     }
@@ -57,7 +57,7 @@ final class LoggingClipboardContextWriteWatcher implements ClipboardContextWrite
         final ClipboardTextItem clipboardTextItem = this.clipboardTextItem;
 
         this.context.error(
-            "Clipboard write failed " + clipboardTextItem.types() + " failed.",
+            "Clipboard write failed " + clipboardTextItem.contentType() + " failed.",
             cause
         );
     }
