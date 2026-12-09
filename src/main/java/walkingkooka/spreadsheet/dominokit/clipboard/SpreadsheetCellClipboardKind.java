@@ -451,12 +451,12 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
 
     private final static List<SpreadsheetCellClipboardKind> VALUES = Lists.of(
         CELL,
-        FORMULA,
         CURRENCY,
         CURRENCY_EXCHANGE_RATER,
         DATE_TIME_SYMBOLS,
         DECIMAL_NUMBER_SYMBOLS,
         FORMATTER,
+        FORMULA,
         LOCALE,
         OUTPUT,
         PARSER,
