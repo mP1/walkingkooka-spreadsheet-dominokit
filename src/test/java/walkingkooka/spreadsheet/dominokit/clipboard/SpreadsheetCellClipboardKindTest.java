@@ -21,7 +21,6 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.collect.set.Sets;
 import walkingkooka.color.Color;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
-import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.net.HasUrlFragmentTesting;
 import walkingkooka.net.UrlFragment;
 import walkingkooka.net.header.HasContentTypeTesting;
@@ -44,7 +43,6 @@ import walkingkooka.validation.ValueType;
 import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Arrays;
-import java.util.Currency;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
@@ -347,64 +345,6 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.contentTypeAndCheck(
             SpreadsheetCellClipboardKind.VALUE_TYPE,
             MediaType.parse("application/json+walkingkooka.validation.ValueType")
-        );
-    }
-
-    // mediaTypeClass...................................................................................................
-
-    @Test
-    public void testMediaTypeClassWithCell() {
-        this.mediaTypeClassAndCheck(
-            SpreadsheetCellClipboardKind.CELL,
-            SpreadsheetCell.class
-        );
-    }
-
-    @Test
-    public void testMediaTypeClassWithFormula() {
-        this.mediaTypeClassAndCheck(
-            SpreadsheetCellClipboardKind.FORMULA,
-            SpreadsheetFormula.class
-        );
-    }
-
-    @Test
-    public void testMediaTypeClassWithCurrency() {
-        this.mediaTypeClassAndCheck(
-            SpreadsheetCellClipboardKind.CURRENCY,
-            Currency.class
-        );
-    }
-
-    @Test
-    public void testMediaTypeClassWithCurrencyExchangeRaterSelector() {
-        this.mediaTypeClassAndCheck(
-            SpreadsheetCellClipboardKind.CURRENCY_EXCHANGE_RATER,
-            CurrencyExchangeRaterSelector.class
-        );
-    }
-
-    @Test
-    public void testMediaTypeClassWithDateTimeSymbols() {
-        this.mediaTypeClassAndCheck(
-            SpreadsheetCellClipboardKind.DATE_TIME_SYMBOLS,
-            DateTimeSymbols.class
-        );
-    }
-
-    @Test
-    public void testMediaTypeClassWithStyle() {
-        this.mediaTypeClassAndCheck(
-            SpreadsheetCellClipboardKind.STYLE,
-            TextStyle.class
-        );
-    }
-
-    private void mediaTypeClassAndCheck(final SpreadsheetCellClipboardKind kind,
-                                        final Class<?> type) {
-        this.checkEquals(
-            type,
-            kind.mediaTypeClass()
         );
     }
 

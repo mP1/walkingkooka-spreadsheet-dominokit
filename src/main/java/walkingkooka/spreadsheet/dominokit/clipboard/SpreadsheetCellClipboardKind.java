@@ -19,7 +19,6 @@ package walkingkooka.spreadsheet.dominokit.clipboard;
 
 import walkingkooka.collect.list.Lists;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
-import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.net.HasUrlFragment;
 import walkingkooka.net.UrlFragment;
@@ -30,7 +29,6 @@ import walkingkooka.spreadsheet.dominokit.fetcher.SpreadsheetDeltaFetcher;
 import walkingkooka.spreadsheet.dominokit.history.SpreadsheetCellClipboardHistoryToken;
 import walkingkooka.spreadsheet.dominokit.viewport.SpreadsheetViewportComponent;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
-import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
@@ -42,11 +40,9 @@ import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
-import walkingkooka.validation.ValueType;
 import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Arrays;
-import java.util.Currency;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -68,7 +64,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is {@link SpreadsheetCell}.
      */
     CELL(
-        SpreadsheetCell.class,
         SpreadsheetMediaTypes.JSON_CELL
         // returns the entire cell
     ) {
@@ -89,7 +84,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is cells to {@link walkingkooka.datetime.DateTimeSymbols}.
      */
     CURRENCY(
-        Currency.class,
         SpreadsheetMediaTypes.JSON_CURRENCY
     ) {
 
@@ -112,7 +106,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is cells to {@link CurrencyExchangeRaterSelector}.
      */
     CURRENCY_EXCHANGE_RATER(
-        CurrencyExchangeRaterSelector.class,
         SpreadsheetMediaTypes.JSON_CURRENCY_EXCHANGE_RATER
     ) {
 
@@ -135,7 +128,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is cells to {@link walkingkooka.datetime.DateTimeSymbols}.
      */
     DATE_TIME_SYMBOLS(
-        DateTimeSymbols.class,
         SpreadsheetMediaTypes.JSON_DATE_TIME_SYMBOLS
     ) {
 
@@ -158,7 +150,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is cells to {@link DecimalNumberSymbols}.
      */
     DECIMAL_NUMBER_SYMBOLS(
-        DecimalNumberSymbols.class,
         SpreadsheetMediaTypes.JSON_DECIMAL_NUMBER_SYMBOLS
     ) {
 
@@ -181,7 +172,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is cells to {@link SpreadsheetFormatterSelector}.
      */
     FORMATTER(
-        SpreadsheetFormatterSelector.class,
         SpreadsheetMediaTypes.JSON_FORMATTER
     ) {
 
@@ -204,7 +194,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is cells to {@link String formula text}.
      */
     FORMULA(
-        SpreadsheetFormula.class,
         SpreadsheetMediaTypes.JSON_FORMULA
     ) {
 
@@ -227,7 +216,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is cells to {@link Locale}.
      */
     LOCALE(
-        Locale.class,
         SpreadsheetMediaTypes.JSON_LOCALE
     ) {
 
@@ -251,7 +239,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is a formatted text or output.
      */
     OUTPUT(
-        TextNode.class,
         SpreadsheetMediaTypes.JSON_OUTPUT
     ) {
 
@@ -267,7 +254,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is a cells to {@link SpreadsheetParserSelector}.
      */
     PARSER(
-        SpreadsheetParserSelector.class,
         SpreadsheetMediaTypes.JSON_PARSER
     ) {
 
@@ -290,7 +276,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is cells to {@link TextStyle}.
      */
     STYLE(
-        TextStyle.class,
         SpreadsheetMediaTypes.JSON_STYLE
     ) {
 
@@ -313,7 +298,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is a cells to {@link ValidatorSelector}.
      */
     VALIDATOR(
-        ValidatorSelector.class,
         SpreadsheetMediaTypes.JSON_VALIDATOR
     ) {
 
@@ -336,7 +320,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The value entered or the result of the expression.
      */
     VALUE(
-        Object.class,
         SpreadsheetMediaTypes.JSON_VALUE
     ) {
 
@@ -360,7 +343,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
      * The clipboard value is a formatted text.
      */
     VALUE_TYPE(
-        ValueType.class,
         SpreadsheetMediaTypes.JSON_VALUE_TYPE
     ) {
 
@@ -380,9 +362,7 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         }
     };
 
-    SpreadsheetCellClipboardKind(final Class<?> type,
-                                 final MediaType mediaType) {
-        this.mediaTypeClass = type;
+    SpreadsheetCellClipboardKind(final MediaType mediaType) {
         this.mediaType = mediaType;
 
         final String name = this.name();
@@ -443,16 +423,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
     }
 
     private final MediaType mediaType;
-
-    /**
-     * Getter that returns the class type for this {@link MediaType}. This can be used to unmarshall values from a clipboard,
-     * when in JSON form.
-     */
-    public Class<?> mediaTypeClass() {
-        return this.mediaTypeClass;
-    }
-
-    private final Class<?> mediaTypeClass;
 
     // HasUrlFragment...................................................................................................
 
