@@ -18,10 +18,10 @@
 package walkingkooka.spreadsheet.dominokit.history;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.spreadsheet.dominokit.clipboard.SpreadsheetCellClipboardKind;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 
 public final class SpreadsheetCellClipboardPasteHistoryTokenTest extends SpreadsheetCellClipboardHistoryTokenTestCase<SpreadsheetCellClipboardPasteHistoryToken> {
@@ -54,7 +54,7 @@ public final class SpreadsheetCellClipboardPasteHistoryTokenTest extends Spreads
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SpreadsheetSelection.parseCellRange("A1:B2").setDefaultAnchor(),
-                SpreadsheetCellClipboardKind.CELL
+                SpreadsheetCellValueKind.CELL
             )
         );
     }
@@ -67,7 +67,7 @@ public final class SpreadsheetCellClipboardPasteHistoryTokenTest extends Spreads
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 CELL.setDefaultAnchor(),
-                SpreadsheetCellClipboardKind.FORMULA
+                SpreadsheetCellValueKind.FORMULA
             )
         );
     }
@@ -87,7 +87,7 @@ public final class SpreadsheetCellClipboardPasteHistoryTokenTest extends Spreads
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 CELL.setDefaultAnchor(),
-                SpreadsheetCellClipboardKind.FORMULA
+                SpreadsheetCellValueKind.FORMULA
             ),
             "/123/SpreadsheetName456/cell/A1/paste/formula"
         );
@@ -100,7 +100,7 @@ public final class SpreadsheetCellClipboardPasteHistoryTokenTest extends Spreads
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 CELL.setDefaultAnchor(),
-                SpreadsheetCellClipboardKind.FORMATTER
+                SpreadsheetCellValueKind.FORMATTER
             ),
             "/123/SpreadsheetName456/cell/A1/paste/formatter"
         );
@@ -110,7 +110,7 @@ public final class SpreadsheetCellClipboardPasteHistoryTokenTest extends Spreads
     SpreadsheetCellClipboardPasteHistoryToken createHistoryToken(final SpreadsheetId id,
                                                                  final SpreadsheetName name,
                                                                  final AnchoredSpreadsheetSelection anchoredSelection,
-                                                                 final SpreadsheetCellClipboardKind kind) {
+                                                                 final SpreadsheetCellValueKind kind) {
         return SpreadsheetCellClipboardPasteHistoryToken.with(
             id,
             name,

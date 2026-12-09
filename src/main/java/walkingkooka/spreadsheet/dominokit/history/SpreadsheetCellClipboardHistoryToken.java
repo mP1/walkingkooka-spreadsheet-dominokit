@@ -22,6 +22,7 @@ import walkingkooka.spreadsheet.dominokit.AppContext;
 import walkingkooka.spreadsheet.dominokit.clipboard.SpreadsheetCellClipboardKind;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 
 import java.util.Objects;
@@ -35,7 +36,7 @@ public abstract class SpreadsheetCellClipboardHistoryToken extends SpreadsheetCe
     SpreadsheetCellClipboardHistoryToken(final SpreadsheetId spreadsheetId,
                                          final SpreadsheetName spreadsheetName,
                                          final AnchoredSpreadsheetSelection anchoredSelection,
-                                         final SpreadsheetCellClipboardKind kind) {
+                                         final SpreadsheetCellValueKind kind) {
         super(
             spreadsheetId,
             spreadsheetName,
@@ -44,11 +45,11 @@ public abstract class SpreadsheetCellClipboardHistoryToken extends SpreadsheetCe
         this.kind = Objects.requireNonNull(kind, "kind");
     }
 
-    public final SpreadsheetCellClipboardKind kind() {
+    public final SpreadsheetCellValueKind kind() {
         return this.kind;
     }
 
-    private final SpreadsheetCellClipboardKind kind;
+    private final SpreadsheetCellValueKind kind;
 
     @Override
     public final HistoryToken clearAction() {
@@ -66,7 +67,8 @@ public abstract class SpreadsheetCellClipboardHistoryToken extends SpreadsheetCe
     final UrlFragment cellUrlFragment() {
         return this.clipboardUrlFragment()
             .appendSlashThen(
-                this.kind.urlFragment()
+                SpreadsheetCellClipboardKind.valueOf(this.kind.name())
+                    .urlFragment()
             );
     }
 

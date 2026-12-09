@@ -18,17 +18,17 @@
 package walkingkooka.spreadsheet.dominokit.history;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.spreadsheet.dominokit.clipboard.SpreadsheetCellClipboardKind;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class SpreadsheetCellClipboardHistoryTokenTestCase<T extends SpreadsheetCellClipboardHistoryToken> extends SpreadsheetCellHistoryTokenTestCase<T> {
 
-    final static SpreadsheetCellClipboardKind KIND = SpreadsheetCellClipboardKind.CELL;
+    final static SpreadsheetCellValueKind KIND = SpreadsheetCellValueKind.CELL;
 
     SpreadsheetCellClipboardHistoryTokenTestCase() {
         super();
@@ -80,5 +80,5 @@ public abstract class SpreadsheetCellClipboardHistoryTokenTestCase<T extends Spr
     abstract T createHistoryToken(final SpreadsheetId id,
                                   final SpreadsheetName name,
                                   final AnchoredSpreadsheetSelection anchoredSelection,
-                                  final SpreadsheetCellClipboardKind kind);
+                                  final SpreadsheetCellValueKind kind);
 }

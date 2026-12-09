@@ -34,7 +34,6 @@ import walkingkooka.net.UrlFragment;
 import walkingkooka.predicate.character.CharPredicates;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetColumnOrRowSpreadsheetComparatorNamesList;
 import walkingkooka.spreadsheet.dominokit.SpreadsheetElementIds;
-import walkingkooka.spreadsheet.dominokit.clipboard.SpreadsheetCellClipboardKind;
 import walkingkooka.spreadsheet.dominokit.contextmenu.SpreadsheetContextMenuItem;
 import walkingkooka.spreadsheet.dominokit.value.cell.value.SpreadsheetCellValueDialogComponent;
 import walkingkooka.spreadsheet.engine.SpreadsheetCellQueryRequest;
@@ -55,6 +54,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.validation.SpreadsheetValidationReference;
 import walkingkooka.spreadsheet.validation.form.SpreadsheetForms;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.value.SpreadsheetValueType;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToValueMap;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
@@ -396,7 +396,7 @@ public abstract class HistoryToken implements HasUrlFragment {
     public static SpreadsheetCellClipboardCopyHistoryToken cellClipboardCopy(final SpreadsheetId spreadsheetId,
                                                                              final SpreadsheetName spreadsheetName,
                                                                              final AnchoredSpreadsheetSelection anchoredSelection,
-                                                                             final SpreadsheetCellClipboardKind kind) {
+                                                                             final SpreadsheetCellValueKind kind) {
         return SpreadsheetCellClipboardCopyHistoryToken.with(
             spreadsheetId,
             spreadsheetName,
@@ -411,7 +411,7 @@ public abstract class HistoryToken implements HasUrlFragment {
     public static SpreadsheetCellClipboardCutHistoryToken cellClipboardCut(final SpreadsheetId spreadsheetId,
                                                                            final SpreadsheetName spreadsheetName,
                                                                            final AnchoredSpreadsheetSelection anchoredSelection,
-                                                                           final SpreadsheetCellClipboardKind kind) {
+                                                                           final SpreadsheetCellValueKind kind) {
         return SpreadsheetCellClipboardCutHistoryToken.with(
             spreadsheetId,
             spreadsheetName,
@@ -426,7 +426,7 @@ public abstract class HistoryToken implements HasUrlFragment {
     public static SpreadsheetCellClipboardPasteHistoryToken cellClipboardPaste(final SpreadsheetId spreadsheetId,
                                                                                final SpreadsheetName spreadsheetName,
                                                                                final AnchoredSpreadsheetSelection anchoredSelection,
-                                                                               final SpreadsheetCellClipboardKind kind) {
+                                                                               final SpreadsheetCellValueKind kind) {
         return SpreadsheetCellClipboardPasteHistoryToken.with(
             spreadsheetId,
             spreadsheetName,
@@ -2351,7 +2351,7 @@ public abstract class HistoryToken implements HasUrlFragment {
     /**
      * If possible creates a {@link SpreadsheetCellClipboardCopyHistoryToken} token.
      */
-    public final HistoryToken copy(final SpreadsheetCellClipboardKind kind) {
+    public final HistoryToken copy(final SpreadsheetCellValueKind kind) {
         Objects.requireNonNull(kind, "kind");
 
         HistoryToken token = this;
@@ -2374,7 +2374,7 @@ public abstract class HistoryToken implements HasUrlFragment {
     /**
      * If possible creates a {@link SpreadsheetCellClipboardCutHistoryToken} token.
      */
-    public final HistoryToken cut(final SpreadsheetCellClipboardKind kind) {
+    public final HistoryToken cut(final SpreadsheetCellValueKind kind) {
         Objects.requireNonNull(kind, "kind");
 
         HistoryToken token = this;
@@ -4098,7 +4098,7 @@ public abstract class HistoryToken implements HasUrlFragment {
     /**
      * If possible creates a {@link SpreadsheetCellClipboardPasteHistoryToken} token.
      */
-    public final HistoryToken paste(final SpreadsheetCellClipboardKind kind) {
+    public final HistoryToken paste(final SpreadsheetCellValueKind kind) {
         Objects.requireNonNull(kind, "kind");
 
         HistoryToken historyToken = this;

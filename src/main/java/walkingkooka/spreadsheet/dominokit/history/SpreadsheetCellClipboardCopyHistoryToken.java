@@ -25,13 +25,14 @@ import walkingkooka.spreadsheet.dominokit.clipboard.SpreadsheetCellClipboardKind
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 
 /**
  * A {@link HistoryToken} that represents a COPY to the clipboard of a cell or cell range in part of whole.
  * <pre>
  * /123/SpreadsheetName456/cell/A1/copy/cell
- * /spreadsheet-id/spreadsheet-name/cell/selected-cell-or-cell-range-or-label/copy/SpreadsheetCellClipboardKind
+ * /spreadsheet-id/spreadsheet-name/cell/selected-cell-or-cell-range-or-label/copy/SpreadsheetCellValueKind
  * </pre>
  */
 public final class SpreadsheetCellClipboardCopyHistoryToken extends SpreadsheetCellClipboardHistoryToken {
@@ -39,7 +40,7 @@ public final class SpreadsheetCellClipboardCopyHistoryToken extends SpreadsheetC
     static SpreadsheetCellClipboardCopyHistoryToken with(final SpreadsheetId spreadsheetId,
                                                          final SpreadsheetName spreadsheetName,
                                                          final AnchoredSpreadsheetSelection anchoredSelection,
-                                                         final SpreadsheetCellClipboardKind kind) {
+                                                         final SpreadsheetCellValueKind kind) {
         return new SpreadsheetCellClipboardCopyHistoryToken(
             spreadsheetId,
             spreadsheetName,
@@ -51,7 +52,7 @@ public final class SpreadsheetCellClipboardCopyHistoryToken extends SpreadsheetC
     private SpreadsheetCellClipboardCopyHistoryToken(final SpreadsheetId spreadsheetId,
                                                      final SpreadsheetName spreadsheetName,
                                                      final AnchoredSpreadsheetSelection anchoredSelection,
-                                                     final SpreadsheetCellClipboardKind kind) {
+                                                     final SpreadsheetCellValueKind kind) {
         super(
             spreadsheetId,
             spreadsheetName,
@@ -79,7 +80,7 @@ public final class SpreadsheetCellClipboardCopyHistoryToken extends SpreadsheetC
 
     @Override
     void onHistoryTokenChangeClipboard(final AppContext context) {
-        final SpreadsheetCellClipboardKind kind = this.kind();
+        final SpreadsheetCellValueKind kind = this.kind();
         final SpreadsheetCellRangeReference range = context.spreadsheetViewportCache()
             .resolveIfLabelOrFail(
                 this.anchoredSelection()
@@ -89,7 +90,9 @@ public final class SpreadsheetCellClipboardCopyHistoryToken extends SpreadsheetC
         final ClipboardTextItem clipboardTextItem = ClipboardTextItem.toJson(
             context.spreadsheetViewportCache()
                 .cellRange(range),
-            kind,
+            SpreadsheetCellClipboardKind.valueOf(
+                kind.name()
+            ),
             context
         );
 

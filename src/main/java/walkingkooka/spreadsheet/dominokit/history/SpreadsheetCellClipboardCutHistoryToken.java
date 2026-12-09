@@ -28,6 +28,7 @@ import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.tree.json.JsonNode;
 
@@ -37,7 +38,7 @@ import java.util.Optional;
  * A {@link HistoryToken} that represents a CUT to the clipboard of a cell or cell range in part of whole.
  * <pre>
  * /123/SpreadsheetName456/cell/A1/cut/cell
- * /spreadsheet-id/spreadsheet-name/cell/selected-cell-or-cell-range-or-label/cut/SpreadsheetCellClipboardKind
+ * /spreadsheet-id/spreadsheet-name/cell/selected-cell-or-cell-range-or-label/cut/SpreadsheetCellValueKind
  * </pre>
  */
 public final class SpreadsheetCellClipboardCutHistoryToken extends SpreadsheetCellClipboardHistoryToken {
@@ -45,7 +46,7 @@ public final class SpreadsheetCellClipboardCutHistoryToken extends SpreadsheetCe
     static SpreadsheetCellClipboardCutHistoryToken with(final SpreadsheetId spreadsheetId,
                                                         final SpreadsheetName spreadsheetName,
                                                         final AnchoredSpreadsheetSelection anchoredSelection,
-                                                        final SpreadsheetCellClipboardKind kind) {
+                                                        final SpreadsheetCellValueKind kind) {
         return new SpreadsheetCellClipboardCutHistoryToken(
             spreadsheetId,
             spreadsheetName,
@@ -57,7 +58,7 @@ public final class SpreadsheetCellClipboardCutHistoryToken extends SpreadsheetCe
     private SpreadsheetCellClipboardCutHistoryToken(final SpreadsheetId spreadsheetId,
                                                     final SpreadsheetName spreadsheetName,
                                                     final AnchoredSpreadsheetSelection anchoredSelection,
-                                                    final SpreadsheetCellClipboardKind kind) {
+                                                    final SpreadsheetCellValueKind kind) {
         super(
             spreadsheetId,
             spreadsheetName,
@@ -85,7 +86,7 @@ public final class SpreadsheetCellClipboardCutHistoryToken extends SpreadsheetCe
 
     @Override
     void onHistoryTokenChangeClipboard(final AppContext context) {
-        final SpreadsheetCellClipboardKind kind = this.kind();
+        final SpreadsheetCellValueKind kind = this.kind();
         final SpreadsheetCellRangeReference range = context.spreadsheetViewportCache()
             .resolveIfLabelOrFail(
                 this.anchoredSelection()
@@ -95,7 +96,9 @@ public final class SpreadsheetCellClipboardCutHistoryToken extends SpreadsheetCe
         final ClipboardTextItem clipboardTextItem = ClipboardTextItem.toJson(
             context.spreadsheetViewportCache()
                 .cellRange(range),
-            kind,
+            SpreadsheetCellClipboardKind.valueOf(
+                kind.name()
+            ),
             context
         );
 

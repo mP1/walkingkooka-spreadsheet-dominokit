@@ -25,7 +25,6 @@ import walkingkooka.net.UrlFragment;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetColumnOrRowSpreadsheetComparatorNamesList;
-import walkingkooka.spreadsheet.dominokit.clipboard.SpreadsheetCellClipboardKind;
 import walkingkooka.spreadsheet.environment.SpreadsheetEnvironmentContextTesting;
 import walkingkooka.spreadsheet.format.pattern.SpreadsheetPattern;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
@@ -42,6 +41,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetRowReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.validation.SpreadsheetValidationReference;
 import walkingkooka.spreadsheet.validation.form.SpreadsheetForms;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToValueMap;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.spreadsheet.viewport.SpreadsheetViewportAnchor;
@@ -286,7 +286,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
         final HistoryToken historyToken = HistoryToken.unknown(UrlFragment.parse("/something else"));
 
         assertSame(
-            historyToken.copy(SpreadsheetCellClipboardKind.CELL),
+            historyToken.copy(SpreadsheetCellValueKind.CELL),
             historyToken
         );
     }
@@ -304,9 +304,9 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 CELL.setDefaultAnchor(),
-                SpreadsheetCellClipboardKind.CELL
+                SpreadsheetCellValueKind.CELL
             ),
-            historyToken.copy(SpreadsheetCellClipboardKind.CELL)
+            historyToken.copy(SpreadsheetCellValueKind.CELL)
         );
     }
 
@@ -321,7 +321,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
             cell
         );
 
-        for (final SpreadsheetCellClipboardKind kind : SpreadsheetCellClipboardKind.values()) {
+        for (final SpreadsheetCellValueKind kind : SpreadsheetCellValueKind.values()) {
             this.checkEquals(
                 HistoryToken.cellClipboardCopy(
                     SPREADSHEET_ID,
@@ -343,7 +343,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
         );
 
         assertSame(
-            historyToken.copy(SpreadsheetCellClipboardKind.CELL),
+            historyToken.copy(SpreadsheetCellValueKind.CELL),
             historyToken
         );
     }
@@ -357,7 +357,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
         );
 
         assertSame(
-            historyToken.copy(SpreadsheetCellClipboardKind.CELL),
+            historyToken.copy(SpreadsheetCellValueKind.CELL),
             historyToken
         );
     }
@@ -378,7 +378,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
         final HistoryToken historyToken = HistoryToken.unknown(UrlFragment.parse("/something else"));
 
         assertSame(
-            historyToken.cut(SpreadsheetCellClipboardKind.CELL),
+            historyToken.cut(SpreadsheetCellValueKind.CELL),
             historyToken
         );
     }
@@ -396,9 +396,9 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 CELL.setDefaultAnchor(),
-                SpreadsheetCellClipboardKind.CELL
+                SpreadsheetCellValueKind.CELL
             ),
-            historyToken.cut(SpreadsheetCellClipboardKind.CELL)
+            historyToken.cut(SpreadsheetCellValueKind.CELL)
         );
     }
 
@@ -413,7 +413,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
             cell
         );
 
-        for (final SpreadsheetCellClipboardKind kind : SpreadsheetCellClipboardKind.values()) {
+        for (final SpreadsheetCellValueKind kind : SpreadsheetCellValueKind.values()) {
             this.checkEquals(
                 HistoryToken.cellClipboardCut(
                     SPREADSHEET_ID,
@@ -435,7 +435,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
         );
 
         assertSame(
-            historyToken.cut(SpreadsheetCellClipboardKind.CELL),
+            historyToken.cut(SpreadsheetCellValueKind.CELL),
             historyToken
         );
     }
@@ -449,7 +449,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
         );
 
         assertSame(
-            historyToken.cut(SpreadsheetCellClipboardKind.CELL),
+            historyToken.cut(SpreadsheetCellValueKind.CELL),
             historyToken
         );
     }
@@ -469,7 +469,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
         final HistoryToken historyToken = HistoryToken.unknown(UrlFragment.parse("/something else"));
 
         assertSame(
-            historyToken.paste(SpreadsheetCellClipboardKind.CELL),
+            historyToken.paste(SpreadsheetCellValueKind.CELL),
             historyToken
         );
     }
@@ -487,9 +487,9 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 CELL.setDefaultAnchor(),
-                SpreadsheetCellClipboardKind.CELL
+                SpreadsheetCellValueKind.CELL
             ),
-            historyToken.paste(SpreadsheetCellClipboardKind.CELL)
+            historyToken.paste(SpreadsheetCellValueKind.CELL)
         );
     }
 
@@ -504,7 +504,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
             cell
         );
 
-        for (final SpreadsheetCellClipboardKind kind : SpreadsheetCellClipboardKind.values()) {
+        for (final SpreadsheetCellValueKind kind : SpreadsheetCellValueKind.values()) {
             this.checkEquals(
                 HistoryToken.cellClipboardPaste(
                     SPREADSHEET_ID,
@@ -526,7 +526,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
         );
 
         assertSame(
-            historyToken.paste(SpreadsheetCellClipboardKind.CELL),
+            historyToken.paste(SpreadsheetCellValueKind.CELL),
             historyToken
         );
     }
@@ -540,7 +540,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
         );
 
         assertSame(
-            historyToken.paste(SpreadsheetCellClipboardKind.CELL),
+            historyToken.paste(SpreadsheetCellValueKind.CELL),
             historyToken
         );
     }

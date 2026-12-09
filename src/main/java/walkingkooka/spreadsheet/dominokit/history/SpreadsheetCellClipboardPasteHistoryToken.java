@@ -27,16 +27,17 @@ import walkingkooka.spreadsheet.dominokit.fetcher.SpreadsheetDeltaFetcher;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 
 import java.util.List;
 
 /**
  * A {@link HistoryToken} that represents a PASTE from the clipboard over a cell or cell range. The paste operation
- * may replace the entire contents of each cell or just the formula or style. {@link SpreadsheetCellClipboardKind}.
+ * may replace the entire contents of each cell or just the formula or style. {@link SpreadsheetCellValueKind}.
  * <pre>
  * /123/SpreadsheetName456/cell/A1/paste/cell
- * /spreadsheet-id/spreadsheet-name/cell/selected-cell-or-cell-range-or-label/paste/SpreadsheetCellClipboardKind
+ * /spreadsheet-id/spreadsheet-name/cell/selected-cell-or-cell-range-or-label/paste/SpreadsheetCellValueKind
  * </pre>
  */
 public final class SpreadsheetCellClipboardPasteHistoryToken extends SpreadsheetCellClipboardHistoryToken {
@@ -44,7 +45,7 @@ public final class SpreadsheetCellClipboardPasteHistoryToken extends Spreadsheet
     static SpreadsheetCellClipboardPasteHistoryToken with(final SpreadsheetId spreadsheetId,
                                                           final SpreadsheetName spreadsheetName,
                                                           final AnchoredSpreadsheetSelection anchoredSelection,
-                                                          final SpreadsheetCellClipboardKind kind) {
+                                                          final SpreadsheetCellValueKind kind) {
         return new SpreadsheetCellClipboardPasteHistoryToken(
             spreadsheetId,
             spreadsheetName,
@@ -56,7 +57,7 @@ public final class SpreadsheetCellClipboardPasteHistoryToken extends Spreadsheet
     private SpreadsheetCellClipboardPasteHistoryToken(final SpreadsheetId spreadsheetId,
                                                       final SpreadsheetName spreadsheetName,
                                                       final AnchoredSpreadsheetSelection anchoredSelection,
-                                                      final SpreadsheetCellClipboardKind kind) {
+                                                      final SpreadsheetCellValueKind kind) {
         super(
             spreadsheetId,
             spreadsheetName,
@@ -98,10 +99,13 @@ public final class SpreadsheetCellClipboardPasteHistoryToken extends Spreadsheet
                     final SpreadsheetCellClipboardPasteHistoryToken that = SpreadsheetCellClipboardPasteHistoryToken.this;
                     final SpreadsheetDeltaFetcher fetcher = context.spreadsheetDeltaFetcher();
                     final SpreadsheetId spreadsheetId1 = that.spreadsheetId();
-                    final SpreadsheetCellClipboardKind kind = that.kind();
+                    final SpreadsheetCellClipboardKind spreadsheetCellClipboardKind = SpreadsheetCellClipboardKind.valueOf(
+                        that.kind()
+                            .name()
+                    );;
 
                     for (final ClipboardTextItem item : items) {
-                        kind.saveOrUpdateCells(
+                        spreadsheetCellClipboardKind.saveOrUpdateCells(
                             fetcher,
                             spreadsheetId1,
                             item.toSpreadsheetCellRange(context)
