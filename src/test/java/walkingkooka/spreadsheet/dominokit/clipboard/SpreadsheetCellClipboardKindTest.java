@@ -109,7 +109,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
             )
         ).setOutput(
             Optional.of(
-                TextNode.text("Formatted-value - Hello123")
+                TextNode.text("*** OUTPUT ***")
             )
         );
 
@@ -159,6 +159,13 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     }
 
     @Test
+    public void testPredicateFormatter() {
+        this.predicateAndCheck(
+            SpreadsheetCellClipboardKind.FORMATTER
+        );
+    }
+    
+    @Test
     public void testPredicateFormula() {
         this.predicateAndCheck(
             SpreadsheetCellClipboardKind.FORMULA
@@ -173,9 +180,9 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     }
 
     @Test
-    public void testPredicateFormatter() {
+    public void testPredicateOutput() {
         this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.FORMATTER
+            SpreadsheetCellClipboardKind.OUTPUT
         );
     }
 
@@ -213,14 +220,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
             SpreadsheetCellClipboardKind.VALUE_TYPE
         );
     }
-
-    @Test
-    public void testPredicateFormatted() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.OUTPUT
-        );
-    }
-
+    
     private void predicateAndCheck(final SpreadsheetCellClipboardKind kind) {
         this.predicateAndCheck(
             kind,
@@ -288,6 +288,27 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     }
 
     @Test
+    public void testCellValueWithFormatter() {
+        this.cellValueAndCheck(
+            SpreadsheetCellClipboardKind.FORMATTER,
+            CELL,
+            CELL.formatter()
+                .orElse(null)
+        );
+    }
+
+    @Test
+    public void testCellValueWithFormatterEmpty() {
+        final SpreadsheetCell cell = CELL.setFormatter(SpreadsheetCell.NO_FORMATTER);
+
+        this.cellValueAndCheck(
+            SpreadsheetCellClipboardKind.FORMATTER,
+            cell,
+            null
+        );
+    }
+
+    @Test
     public void testCellValueWithFormula() {
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.FORMULA,
@@ -311,32 +332,32 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     }
 
     @Test
-    public void testCellValueWithFormatter() {
-        this.cellValueAndCheck(
-            SpreadsheetCellClipboardKind.FORMATTER,
-            CELL,
-            CELL.formatter()
-                .orElse(null)
-        );
-    }
-
-    @Test
-    public void testCellValueWithFormatterEmpty() {
-        final SpreadsheetCell cell = CELL.setFormatter(SpreadsheetCell.NO_FORMATTER);
-
-        this.cellValueAndCheck(
-            SpreadsheetCellClipboardKind.FORMATTER,
-            cell,
-            null
-        );
-    }
-
-    @Test
     public void testCellValueWithLocale() {
         this.cellValueAndCheck(
             SpreadsheetCellClipboardKind.LOCALE,
             CELL,
             LOCALE
+        );
+    }
+    
+    @Test
+    public void testCellValueWithOutput() {
+        this.cellValueAndCheck(
+            SpreadsheetCellClipboardKind.OUTPUT,
+            CELL,
+            CELL.output()
+                .orElse(null)
+        );
+    }
+
+    @Test
+    public void testCellValueWithOutputEmpty() {
+        final SpreadsheetCell cell = CELL.setOutput(SpreadsheetCell.NO_OUTPUT);
+
+        this.cellValueAndCheck(
+            SpreadsheetCellClipboardKind.OUTPUT,
+            cell,
+            null
         );
     }
 
@@ -448,27 +469,6 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         );
     }
 
-    @Test
-    public void testCellValueWithOutput() {
-        this.cellValueAndCheck(
-            SpreadsheetCellClipboardKind.OUTPUT,
-            CELL,
-            CELL.output()
-                .orElse(null)
-        );
-    }
-
-    @Test
-    public void testCellValueWithOutputEmpty() {
-        final SpreadsheetCell cell = CELL.setOutput(SpreadsheetCell.NO_OUTPUT);
-
-        this.cellValueAndCheck(
-            SpreadsheetCellClipboardKind.OUTPUT,
-            cell,
-            null
-        );
-    }
-
     private void cellValueAndCheck(final SpreadsheetCellClipboardKind kind,
                                    final SpreadsheetCell cell,
                                    final Object expected) {
@@ -548,14 +548,6 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     }
 
     @Test
-    public void testContentTypeWithFormatted() {
-        this.contentTypeAndCheck(
-            SpreadsheetCellClipboardKind.OUTPUT,
-            MediaType.parse("application/json+walkingkooka.tree.text.TextNode")
-        );
-    }
-
-    @Test
     public void testContentTypeWithFormatter() {
         this.contentTypeAndCheck(
             SpreadsheetCellClipboardKind.FORMATTER,
@@ -580,6 +572,14 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     }
 
     @Test
+    public void testContentTypeWithOutput() {
+        this.contentTypeAndCheck(
+            SpreadsheetCellClipboardKind.OUTPUT,
+            MediaType.parse("application/json+walkingkooka.tree.text.TextNode")
+        );
+    }
+
+    @Test
     public void testContentTypeWithParser() {
         this.contentTypeAndCheck(
             SpreadsheetCellClipboardKind.PARSER,
@@ -596,6 +596,14 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     }
 
     @Test
+    public void testContentTypeWithValidator() {
+        this.contentTypeAndCheck(
+            SpreadsheetCellClipboardKind.VALIDATOR,
+            MediaType.parse("application/json+walkingkooka.validation.provider.ValidatorSelector")
+        );
+    }
+
+    @Test
     public void testContentTypeWithValue() {
         this.contentTypeAndCheck(
             SpreadsheetCellClipboardKind.VALUE,
@@ -608,14 +616,6 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.contentTypeAndCheck(
             SpreadsheetCellClipboardKind.VALUE_TYPE,
             MediaType.parse("application/json+walkingkooka.validation.ValueType")
-        );
-    }
-
-    @Test
-    public void testContentTypeWithValidator() {
-        this.contentTypeAndCheck(
-            SpreadsheetCellClipboardKind.VALIDATOR,
-            MediaType.parse("application/json+walkingkooka.validation.provider.ValidatorSelector")
         );
     }
 
@@ -881,14 +881,6 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     }
 
     @Test
-    public void testFromMediaTypeWithOutput() {
-        this.fromMediaTypeAndCheck(
-            SpreadsheetCellClipboardKind.OUTPUT.contentTypeOrFail(),
-            SpreadsheetCellClipboardKind.OUTPUT
-        );
-    }
-
-    @Test
     public void testFromMediaTypeWithFormula() {
         this.fromMediaTypeAndCheck(
             SpreadsheetCellClipboardKind.FORMULA.contentTypeOrFail(),
@@ -901,6 +893,14 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         this.fromMediaTypeAndCheck(
             SpreadsheetCellClipboardKind.LOCALE.contentTypeOrFail(),
             SpreadsheetCellClipboardKind.LOCALE
+        );
+    }
+
+    @Test
+    public void testFromMediaTypeWithOutput() {
+        this.fromMediaTypeAndCheck(
+            SpreadsheetCellClipboardKind.OUTPUT.contentTypeOrFail(),
+            SpreadsheetCellClipboardKind.OUTPUT
         );
     }
 
@@ -1035,7 +1035,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
                 "  \"validator\": \"validator-111\",\n" +
                 "  \"output\": {\n" +
                 "    \"type\": \"text\",\n" +
-                "    \"value\": \"Formatted-value - Hello123\"\n" +
+                "    \"value\": \"*** OUTPUT ***\"\n" +
                 "  }\n" +
                 "}"
         );
@@ -1142,30 +1142,6 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     }
 
     @Test
-    public void testMarshallFormulaEmpty() {
-        this.marshallAndCheck(
-            SpreadsheetCellClipboardKind.FORMULA,
-            CELL,
-            JsonNode.string(
-                CELL.formula()
-                    .text()
-            )
-        );
-    }
-
-    @Test
-    public void testMarshallFormula() {
-        final String formula = "=1+2+3";
-        this.marshallAndCheck(
-            SpreadsheetCellClipboardKind.FORMULA,
-            SpreadsheetSelection.A1.setFormula(
-                SpreadsheetFormula.EMPTY.setText(formula)
-            ),
-            JsonNode.string(formula)
-        );
-    }
-
-    @Test
     public void testMarshallFormatterEmpty() {
         this.marshallAndCheck(
             SpreadsheetCellClipboardKind.FORMATTER,
@@ -1190,6 +1166,31 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     }
 
     @Test
+    public void testMarshallFormulaEmpty() {
+        this.marshallAndCheck(
+            SpreadsheetCellClipboardKind.FORMULA,
+            CELL,
+            JsonNode.string(
+                CELL.formula()
+                    .text()
+            )
+        );
+    }
+
+    @Test
+    public void testMarshallFormula() {
+        final String formula = "=1+2+3";
+        this.marshallAndCheck(
+            SpreadsheetCellClipboardKind.FORMULA,
+            SpreadsheetSelection.A1.setFormula(
+                SpreadsheetFormula.EMPTY.setText(formula)
+            ),
+            JsonNode.string(formula)
+        );
+    }
+
+
+    @Test
     public void testMarshallLocaleEmpty() {
         this.marshallAndCheck(
             SpreadsheetCellClipboardKind.LOCALE,
@@ -1204,6 +1205,32 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
             SpreadsheetCellClipboardKind.LOCALE,
             CELL,
             JsonNode.string("en-AU")
+        );
+    }
+
+    @Test
+    public void testMarshallOutputEmpty() {
+        this.marshallAndCheck(
+            SpreadsheetCellClipboardKind.OUTPUT,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY),
+            JsonNode.nullNode()
+        );
+    }
+
+    @Test
+    public void testMarshallOutput() {
+        this.marshallAndCheck(
+            SpreadsheetCellClipboardKind.OUTPUT,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setOutput(
+                    Optional.of(
+                        TextNode.text("Hello")
+                    )
+                ),
+            "{\n" +
+                "  \"type\": \"text\",\n" +
+                "  \"value\": \"Hello\"\n" +
+                "}"
         );
     }
 
@@ -1306,32 +1333,6 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         );
     }
 
-    @Test
-    public void testMarshallOutputEmpty() {
-        this.marshallAndCheck(
-            SpreadsheetCellClipboardKind.OUTPUT,
-            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY),
-            JsonNode.nullNode()
-        );
-    }
-
-    @Test
-    public void testMarshallOutput() {
-        this.marshallAndCheck(
-            SpreadsheetCellClipboardKind.OUTPUT,
-            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
-                .setOutput(
-                    Optional.of(
-                        TextNode.text("Hello")
-                    )
-                ),
-            "{\n" +
-                "  \"type\": \"text\",\n" +
-                "  \"value\": \"Hello\"\n" +
-                "}"
-        );
-    }
-
     private void marshallAndCheck(final SpreadsheetCellClipboardKind kind,
                                   final SpreadsheetCell cell,
                                   final String expected) {
@@ -1398,17 +1399,6 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     }
 
     @Test
-    public void testUnmarshallCellFormula() {
-        final String formula = "=1+2";
-
-        this.unmarshallAndCheck(
-            SpreadsheetSelection.A1.setFormula(
-                SpreadsheetFormula.EMPTY.setText(formula)
-            )
-        );
-    }
-
-    @Test
     public void testUnmarshallCellFormatter() {
         final String formula = "=1+2";
 
@@ -1421,6 +1411,17 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
             SpreadsheetSelection.A1.setFormula(
                 SpreadsheetFormula.EMPTY.setText(formula)
             ).setFormatter(formatPattern)
+        );
+    }
+
+    @Test
+    public void testUnmarshallCellFormula() {
+        final String formula = "=1+2";
+
+        this.unmarshallAndCheck(
+            SpreadsheetSelection.A1.setFormula(
+                SpreadsheetFormula.EMPTY.setText(formula)
+            )
         );
     }
 
@@ -1470,6 +1471,31 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         );
     }
 
+    private final static SpreadsheetCell EMPTY_FORMULA = SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY);
+
+    @Test
+    public void testUnmarshallFormatterEmpty() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellClipboardKind.FORMATTER,
+            JsonNode.nullNode(),
+            EMPTY_FORMULA
+        );
+    }
+
+    @Test
+    public void testUnmarshallFormatter() {
+        final Optional<SpreadsheetFormatterSelector> formatter = Optional.of(
+            SpreadsheetPattern.parseDateFormatPattern("yyyy/mm/dd")
+                .spreadsheetFormatterSelector()
+        );
+
+        this.unmarshallAndCheck(
+            SpreadsheetCellClipboardKind.FORMATTER,
+            APP_CONTEXT.marshallOptional(formatter),
+            EMPTY_FORMULA.setFormatter(formatter)
+        );
+    }
+
     @Test
     public void testUnmarshallFormulaEmpty() {
         final String formula = "";
@@ -1496,28 +1522,25 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
         );
     }
 
-    private final static SpreadsheetCell EMPTY_FORMULA = SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY);
-
     @Test
-    public void testUnmarshallFormatterEmpty() {
+    public void testUnmarshallOutputEmpty() {
         this.unmarshallAndCheck(
-            SpreadsheetCellClipboardKind.FORMATTER,
+            SpreadsheetCellClipboardKind.OUTPUT,
             JsonNode.nullNode(),
             EMPTY_FORMULA
         );
     }
 
     @Test
-    public void testUnmarshallFormatter() {
-        final Optional<SpreadsheetFormatterSelector> formatter = Optional.of(
-            SpreadsheetPattern.parseDateFormatPattern("yyyy/mm/dd")
-                .spreadsheetFormatterSelector()
-        );
+    public void testUnmarshallOutput() {
+        final TextNode value = TextNode.text("Text123");
 
         this.unmarshallAndCheck(
-            SpreadsheetCellClipboardKind.FORMATTER,
-            APP_CONTEXT.marshallOptional(formatter),
-            EMPTY_FORMULA.setFormatter(formatter)
+            SpreadsheetCellClipboardKind.OUTPUT,
+            APP_CONTEXT.marshallWithType(value),
+            EMPTY_FORMULA.setOutput(
+                Optional.of(value)
+            )
         );
     }
 
@@ -1564,28 +1587,6 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
             SpreadsheetCellClipboardKind.STYLE,
             APP_CONTEXT.marshall(style),
             EMPTY_FORMULA.setStyle(style)
-        );
-    }
-
-    @Test
-    public void testUnmarshallOutputEmpty() {
-        this.unmarshallAndCheck(
-            SpreadsheetCellClipboardKind.OUTPUT,
-            JsonNode.nullNode(),
-            EMPTY_FORMULA
-        );
-    }
-
-    @Test
-    public void testUnmarshallOutput() {
-        final TextNode value = TextNode.text("Text123");
-
-        this.unmarshallAndCheck(
-            SpreadsheetCellClipboardKind.OUTPUT,
-            APP_CONTEXT.marshallWithType(value),
-            EMPTY_FORMULA.setOutput(
-                Optional.of(value)
-            )
         );
     }
 
