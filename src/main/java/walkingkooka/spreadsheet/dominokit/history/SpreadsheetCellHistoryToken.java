@@ -23,7 +23,6 @@ import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.net.UrlFragment;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetColumnOrRowSpreadsheetComparatorNamesList;
-import walkingkooka.spreadsheet.dominokit.clipboard.SpreadsheetCellClipboardKind;
 import walkingkooka.spreadsheet.engine.SpreadsheetCellQueryRequest;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
@@ -33,6 +32,7 @@ import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetLabelName;
 import walkingkooka.spreadsheet.reference.SpreadsheetLabelNameResolvers;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.value.SpreadsheetValueType;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.text.CharSequences;
@@ -636,7 +636,7 @@ abstract public class SpreadsheetCellHistoryToken extends SpreadsheetAnchoredSel
             String component = parseComponentOrNull(cursor);
             if (null != component) {
                 token = cell.copy(
-                    SpreadsheetCellClipboardKind.parse(component)
+                    SpreadsheetCellValueKind.parse(component)
                 );
             }
         }
@@ -653,7 +653,7 @@ abstract public class SpreadsheetCellHistoryToken extends SpreadsheetAnchoredSel
             String component = parseComponentOrNull(cursor);
             if (null != component) {
                 token = cell.cut(
-                    SpreadsheetCellClipboardKind.parse(component)
+                    SpreadsheetCellValueKind.parse(component)
                 );
             }
         }
@@ -695,7 +695,7 @@ abstract public class SpreadsheetCellHistoryToken extends SpreadsheetAnchoredSel
             String component = parseComponentOrNull(cursor);
             if (null != component) {
                 token = cell.paste(
-                    SpreadsheetCellClipboardKind.parse(component)
+                    SpreadsheetCellValueKind.parse(component)
                 );
             }
         }

@@ -42,6 +42,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetExpressionReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetLabelMapping;
 import walkingkooka.spreadsheet.reference.SpreadsheetLabelName;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.text.CaseKind;
 
@@ -288,21 +289,23 @@ public final class SpreadsheetSelectionMenu implements PublicStaticHelper {
 
     private static void clipboardCutCopyPaste(final SpreadsheetContextMenu menu,
                                               final String idPrefix,
-                                              final Function<SpreadsheetCellClipboardKind, HistoryToken> historyToken) {
+                                              final Function<SpreadsheetCellValueKind, HistoryToken> historyToken) {
         SpreadsheetContextMenu menu2 = menu;
 
         // Cut > Cell
-        for (final SpreadsheetCellClipboardKind kind : SpreadsheetCellClipboardKind.menuItemValues()) {
+        for (final SpreadsheetCellClipboardKind spreadsheetCellClipboardKind : SpreadsheetCellClipboardKind.menuItemValues()) {
             menu2 = menu2.item(
                 SpreadsheetContextMenuItem.with(
                     clipboardCutCopyPasteMenuItemId(
                         idPrefix,
-                        kind
+                        spreadsheetCellClipboardKind
                     ),
-                    clipboardCutCopyPasteMenuItemText(kind)
+                    clipboardCutCopyPasteMenuItemText(spreadsheetCellClipboardKind)
                 ).historyToken(
                     Optional.of(
-                        historyToken.apply(kind)
+                        historyToken.apply(
+                            spreadsheetCellClipboardKind.spreadsheetCellValueKind()
+                        )
                     )
                 )
             );

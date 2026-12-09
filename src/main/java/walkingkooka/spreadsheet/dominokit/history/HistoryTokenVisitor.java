@@ -22,7 +22,6 @@ import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.net.UrlFragment;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetColumnOrRowSpreadsheetComparatorNamesList;
-import walkingkooka.spreadsheet.dominokit.clipboard.SpreadsheetCellClipboardKind;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetMetadataPropertyName;
@@ -33,6 +32,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetLabelMapping;
 import walkingkooka.spreadsheet.reference.SpreadsheetLabelName;
 import walkingkooka.spreadsheet.validation.SpreadsheetValidationReference;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.spreadsheet.viewport.SpreadsheetViewportHomeNavigationList;
 import walkingkooka.tree.text.TextStylePropertyName;
@@ -88,21 +88,21 @@ public class HistoryTokenVisitor extends Visitor<HistoryToken> {
     protected void visitCellClipboardCopy(final SpreadsheetId id,
                                           final SpreadsheetName name,
                                           final AnchoredSpreadsheetSelection anchoredSelection,
-                                          final SpreadsheetCellClipboardKind kind) {
+                                          final SpreadsheetCellValueKind kind) {
         // NOP
     }
 
     protected void visitCellClipboardCut(final SpreadsheetId id,
                                          final SpreadsheetName name,
                                          final AnchoredSpreadsheetSelection anchoredSelection,
-                                         final SpreadsheetCellClipboardKind kind) {
+                                         final SpreadsheetCellValueKind kind) {
         // NOP
     }
 
     protected void visitCellClipboardPaste(final SpreadsheetId id,
                                            final SpreadsheetName name,
                                            final AnchoredSpreadsheetSelection anchoredSelection,
-                                           final SpreadsheetCellClipboardKind kind) {
+                                           final SpreadsheetCellValueKind kind) {
         // NOP
     }
 
