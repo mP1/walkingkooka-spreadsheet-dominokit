@@ -52,7 +52,7 @@ import java.util.stream.Collectors;
  * {
  *   "mediaType": "application/json+walkingkooka.spreadsheet.value.SpreadsheetCell",
  *   "cellRange": "A1:B2",
- *   "value": {
+ *   "text": {
  *     "A1": {
  *       "formula": {
  *         "text": "=1"
@@ -75,7 +75,7 @@ import java.util.stream.Collectors;
  * {
  *   "mediaType": "application/json+walkingkooka.spreadsheet.formula.SpreadsheetFormula",
  *   "cellRange": "A1",
- *   "value": {
+ *   "text": {
  *     "A1": ""
  *   }
  * }
@@ -85,7 +85,7 @@ import java.util.stream.Collectors;
  * {
  *   "mediaType": "application/json+walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector",
  *   "cellRange": "A1:B2",
- *   "value": {
+ *   "text": {
  *     "A1": "date dd/mm/yyyy",
  *     "B2": "number $0.00"
  *   }
@@ -96,7 +96,7 @@ import java.util.stream.Collectors;
  * {
  *   "mediaType": "application/json+walkingkooka.spreadsheet.formatter.SpreadsheetParserSelector",
  *   "cellRange": "A1:B2",
- *   "value": {
+ *   "text": {
  *     "A1": "date dd/mm/yyyy",
  *     "B2": "number $0.00"
  *   }
@@ -107,7 +107,7 @@ import java.util.stream.Collectors;
  * {
  *   "mediaType": "application/json+walkingkooka.tree.text.TextStyle",
  *   "cellRange": "A1:C3",
- *   "value": {
+ *   "text": {
  *     "A1": {
  *       "color": "#000"
  *     },
@@ -123,7 +123,7 @@ import java.util.stream.Collectors;
  * {
  *   "mediaType": "application/json+walkingkooka.tree.text.TextNode",
  *   "cellRange": "A1:B2",
- *   "value": {
+ *   "text": {
  *     "A1": {
  *       "type": "text",
  *       "value": "111"
