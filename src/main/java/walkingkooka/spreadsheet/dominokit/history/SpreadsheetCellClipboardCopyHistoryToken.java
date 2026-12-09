@@ -40,24 +40,24 @@ public final class SpreadsheetCellClipboardCopyHistoryToken extends SpreadsheetC
     static SpreadsheetCellClipboardCopyHistoryToken with(final SpreadsheetId spreadsheetId,
                                                          final SpreadsheetName spreadsheetName,
                                                          final AnchoredSpreadsheetSelection anchoredSelection,
-                                                         final SpreadsheetCellValueKind kind) {
+                                                         final SpreadsheetCellValueKind spreadsheetCellValueKind) {
         return new SpreadsheetCellClipboardCopyHistoryToken(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            kind
+            spreadsheetCellValueKind
         );
     }
 
     private SpreadsheetCellClipboardCopyHistoryToken(final SpreadsheetId spreadsheetId,
                                                      final SpreadsheetName spreadsheetName,
                                                      final AnchoredSpreadsheetSelection anchoredSelection,
-                                                     final SpreadsheetCellValueKind kind) {
+                                                     final SpreadsheetCellValueKind spreadsheetCellValueKind) {
         super(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            kind
+            spreadsheetCellValueKind
         );
     }
 
@@ -69,7 +69,7 @@ public final class SpreadsheetCellClipboardCopyHistoryToken extends SpreadsheetC
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            this.kind()
+            this.spreadsheetCellValueKind()
         );
     }
 
@@ -80,7 +80,7 @@ public final class SpreadsheetCellClipboardCopyHistoryToken extends SpreadsheetC
 
     @Override
     void onHistoryTokenChangeClipboard(final AppContext context) {
-        final SpreadsheetCellValueKind kind = this.kind();
+        final SpreadsheetCellValueKind kind = this.spreadsheetCellValueKind();
         final SpreadsheetCellRangeReference range = context.spreadsheetViewportCache()
             .resolveIfLabelOrFail(
                 this.anchoredSelection()
@@ -113,7 +113,7 @@ public final class SpreadsheetCellClipboardCopyHistoryToken extends SpreadsheetC
             this.spreadsheetId,
             this.spreadsheetName,
             this.anchoredSelection,
-            this.kind()
+            this.spreadsheetCellValueKind()
         );
     }
 }

@@ -396,12 +396,12 @@ public abstract class HistoryToken implements HasUrlFragment {
     public static SpreadsheetCellClipboardCopyHistoryToken cellClipboardCopy(final SpreadsheetId spreadsheetId,
                                                                              final SpreadsheetName spreadsheetName,
                                                                              final AnchoredSpreadsheetSelection anchoredSelection,
-                                                                             final SpreadsheetCellValueKind kind) {
+                                                                             final SpreadsheetCellValueKind spreadsheetCellValueKind) {
         return SpreadsheetCellClipboardCopyHistoryToken.with(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            kind
+            spreadsheetCellValueKind
         );
     }
 
@@ -411,12 +411,12 @@ public abstract class HistoryToken implements HasUrlFragment {
     public static SpreadsheetCellClipboardCutHistoryToken cellClipboardCut(final SpreadsheetId spreadsheetId,
                                                                            final SpreadsheetName spreadsheetName,
                                                                            final AnchoredSpreadsheetSelection anchoredSelection,
-                                                                           final SpreadsheetCellValueKind kind) {
+                                                                           final SpreadsheetCellValueKind spreadsheetCellValueKind) {
         return SpreadsheetCellClipboardCutHistoryToken.with(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            kind
+            spreadsheetCellValueKind
         );
     }
 
@@ -426,12 +426,12 @@ public abstract class HistoryToken implements HasUrlFragment {
     public static SpreadsheetCellClipboardPasteHistoryToken cellClipboardPaste(final SpreadsheetId spreadsheetId,
                                                                                final SpreadsheetName spreadsheetName,
                                                                                final AnchoredSpreadsheetSelection anchoredSelection,
-                                                                               final SpreadsheetCellValueKind kind) {
+                                                                               final SpreadsheetCellValueKind spreadsheetCellValueKind) {
         return SpreadsheetCellClipboardPasteHistoryToken.with(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            kind
+            spreadsheetCellValueKind
         );
     }
 

@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class SpreadsheetCellClipboardHistoryTokenTestCase<T extends SpreadsheetCellClipboardHistoryToken> extends SpreadsheetCellHistoryTokenTestCase<T> {
 
-    final static SpreadsheetCellValueKind KIND = SpreadsheetCellValueKind.CELL;
+    final static SpreadsheetCellValueKind SPREADSHEET_CELL_VALUE_KIND = SpreadsheetCellValueKind.CELL;
 
     SpreadsheetCellClipboardHistoryTokenTestCase() {
         super();
@@ -73,12 +73,12 @@ public abstract class SpreadsheetCellClipboardHistoryTokenTestCase<T extends Spr
             id,
             name,
             anchoredSelection,
-            KIND
+            SPREADSHEET_CELL_VALUE_KIND
         );
     }
 
     abstract T createHistoryToken(final SpreadsheetId id,
                                   final SpreadsheetName name,
                                   final AnchoredSpreadsheetSelection anchoredSelection,
-                                  final SpreadsheetCellValueKind kind);
+                                  final SpreadsheetCellValueKind spreadsheetCellValueKind);
 }

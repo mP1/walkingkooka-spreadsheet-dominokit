@@ -45,24 +45,24 @@ public final class SpreadsheetCellClipboardPasteHistoryToken extends Spreadsheet
     static SpreadsheetCellClipboardPasteHistoryToken with(final SpreadsheetId spreadsheetId,
                                                           final SpreadsheetName spreadsheetName,
                                                           final AnchoredSpreadsheetSelection anchoredSelection,
-                                                          final SpreadsheetCellValueKind kind) {
+                                                          final SpreadsheetCellValueKind SpreadsheetCellValueKind) {
         return new SpreadsheetCellClipboardPasteHistoryToken(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            kind
+            SpreadsheetCellValueKind
         );
     }
 
     private SpreadsheetCellClipboardPasteHistoryToken(final SpreadsheetId spreadsheetId,
                                                       final SpreadsheetName spreadsheetName,
                                                       final AnchoredSpreadsheetSelection anchoredSelection,
-                                                      final SpreadsheetCellValueKind kind) {
+                                                      final SpreadsheetCellValueKind SpreadsheetCellValueKind) {
         super(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            kind
+            SpreadsheetCellValueKind
         );
     }
 
@@ -74,7 +74,7 @@ public final class SpreadsheetCellClipboardPasteHistoryToken extends Spreadsheet
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            this.kind()
+            this.spreadsheetCellValueKind()
         );
     }
 
@@ -100,7 +100,7 @@ public final class SpreadsheetCellClipboardPasteHistoryToken extends Spreadsheet
                     final SpreadsheetDeltaFetcher fetcher = context.spreadsheetDeltaFetcher();
                     final SpreadsheetId spreadsheetId1 = that.spreadsheetId();
                     final SpreadsheetCellClipboardKind spreadsheetCellClipboardKind = SpreadsheetCellClipboardKind.valueOf(
-                        that.kind()
+                        that.spreadsheetCellValueKind()
                             .name()
                     );;
 
@@ -130,7 +130,7 @@ public final class SpreadsheetCellClipboardPasteHistoryToken extends Spreadsheet
             this.spreadsheetId,
             this.spreadsheetName,
             this.anchoredSelection,
-            this.kind()
+            this.spreadsheetCellValueKind()
         );
     }
 }
