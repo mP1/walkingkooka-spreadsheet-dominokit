@@ -33,8 +33,10 @@ import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
+import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
 import walkingkooka.tree.text.TextNode;
@@ -56,6 +58,7 @@ import java.util.function.Function;
  * which means the clipboard can only holds cells or components of a cell such as the formula text.
  */
 public enum SpreadsheetCellClipboardKind implements HasContentType,
+    HasSpreadsheetCellValueKind,
     HasUrlFragment {
 
     /**
@@ -365,6 +368,8 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
 
         final String name = this.name();
 
+        this.spreadsheetCellValueKind = SpreadsheetCellValueKind.valueOf(name);
+
         this.urlFragment = UrlFragment.parse(
             CaseKind.SNAKE.change(
                 name,
@@ -406,6 +411,15 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
     }
 
     private final MediaType mediaType;
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public final SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return this.spreadsheetCellValueKind;
+    }
+
+    private final SpreadsheetCellValueKind spreadsheetCellValueKind;
 
     // HasUrlFragment...................................................................................................
 

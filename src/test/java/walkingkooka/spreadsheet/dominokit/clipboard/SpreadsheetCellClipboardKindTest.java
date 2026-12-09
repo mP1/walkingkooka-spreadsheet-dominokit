@@ -30,6 +30,7 @@ import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKindTesting;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.test.ParseStringTesting;
@@ -50,6 +51,7 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     HasContentTypeTesting,
     HasUrlFragmentTesting,
     ParseStringTesting<SpreadsheetCellClipboardKind>,
+    HasSpreadsheetCellValueKindTesting,
     HasSpreadsheetMetadataTesting,
     TreePrintableTesting {
 
@@ -219,6 +221,36 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
             SpreadsheetCellClipboardKind.VALUE_TYPE,
             MediaType.parse("application/json+walkingkooka.validation.ValueType")
         );
+    }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKindWhenCell() {
+        this.spreadsheetCellValueKindAndCheck(
+            SpreadsheetCellClipboardKind.CELL,
+            SpreadsheetCellValueKind.CELL
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellValueKindWhenCurrency() {
+        this.spreadsheetCellValueKindAndCheck(
+            SpreadsheetCellClipboardKind.CURRENCY,
+            SpreadsheetCellValueKind.CURRENCY
+        );
+    }
+
+    @Test
+    public void testHasSpreadsheetCellValueKind() {
+        for (final SpreadsheetCellClipboardKind spreadsheetCellClipboardKind : SpreadsheetCellClipboardKind.values()) {
+            final SpreadsheetCellValueKind spreadsheetCellValueKind = spreadsheetCellClipboardKind.spreadsheetCellValueKind();
+
+            this.checkEquals(
+                spreadsheetCellClipboardKind.name(),
+                spreadsheetCellValueKind.name()
+            );
+        }
     }
 
     // parse............................................................................................................
