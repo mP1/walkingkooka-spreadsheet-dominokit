@@ -110,7 +110,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
             TYPES,
             TEXT
         );
-        this.checkTypes(clipboardTextItem);
+        this.typesAndCheck(clipboardTextItem);
         this.textAndCheck(clipboardTextItem);
     }
 
@@ -147,10 +147,10 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
             different
         );
 
-        this.checkTypes(clipboard);
+        this.typesAndCheck(clipboard);
         this.textAndCheck(clipboard);
 
-        this.checkTypes(different, differentTypes);
+        this.typesAndCheck(different, differentTypes);
         this.textAndCheck(different);
     }
 
@@ -185,10 +185,10 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
             different
         );
 
-        this.checkTypes(clipboard);
+        this.typesAndCheck(clipboard);
         this.textAndCheck(clipboard);
 
-        this.checkTypes(different);
+        this.typesAndCheck(different);
         this.textAndCheck(different, differentText);
     }
 
@@ -1044,15 +1044,15 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
         );
     }
 
-    private void checkTypes(final ClipboardTextItem clipboardTextItem) {
-        this.checkTypes(
+    private void typesAndCheck(final ClipboardTextItem clipboardTextItem) {
+        this.typesAndCheck(
             clipboardTextItem,
             TYPES
         );
     }
 
-    private void checkTypes(final ClipboardTextItem clipboardTextItem,
-                            final List<MediaType> expected) {
+    private void typesAndCheck(final ClipboardTextItem clipboardTextItem,
+                               final List<MediaType> expected) {
         this.checkEquals(
             expected,
             clipboardTextItem.types(),
