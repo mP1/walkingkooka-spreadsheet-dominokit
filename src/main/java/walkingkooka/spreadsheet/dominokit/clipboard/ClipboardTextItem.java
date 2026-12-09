@@ -263,7 +263,13 @@ public final class ClipboardTextItem implements HasText,
 
         this.checkMediaType();
 
-        final JsonObject json = this.readJson();
+        final JsonObject json;
+        try {
+            json = JsonNode.parse(this.text())
+                .objectOrFail();
+        } catch (final RuntimeException cause) {
+            throw new IllegalArgumentException("Invalid json: " + cause.getMessage(), cause);
+        }
 
         final SpreadsheetCellClipboardKind kind = SpreadsheetCellClipboardKind.fromMediaType(
             MediaType.parse(
@@ -306,15 +312,6 @@ public final class ClipboardTextItem implements HasText,
                     " expected " +
                     MEDIA_TYPE
             );
-        }
-    }
-
-    private JsonObject readJson() {
-        try {
-            return JsonNode.parse(this.text())
-                .objectOrFail();
-        } catch (final RuntimeException cause) {
-            throw new IllegalArgumentException("Invalid json: " + cause.getMessage(), cause);
         }
     }
 
