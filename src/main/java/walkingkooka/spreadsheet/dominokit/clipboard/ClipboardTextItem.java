@@ -19,16 +19,14 @@ package walkingkooka.spreadsheet.dominokit.clipboard;
 
 import walkingkooka.ToStringBuilder;
 import walkingkooka.collect.list.Lists;
-import walkingkooka.collect.set.SortedSets;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.spreadsheet.dominokit.AppContext;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.HasText;
 import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
@@ -39,7 +37,6 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -143,29 +140,18 @@ public final class ClipboardTextItem implements HasText,
      * Extracts part or all of the cell using the {@link SpreadsheetCellClipboardKind} to JSON.
      */
     public static ClipboardTextItem toJson(final SpreadsheetCellRange range,
-                                           final SpreadsheetCellClipboardKind kind,
+                                           final SpreadsheetCellClipboardKind spreadsheetCellClipboardKind,
                                            final JsonNodeMarshallContext context) {
         Objects.requireNonNull(range, "range");
-        Objects.requireNonNull(kind, "kind");
+        Objects.requireNonNull(spreadsheetCellClipboardKind, "spreadsheetCellClipboardKind");
         Objects.requireNonNull(context, "context");
 
-        final MediaType mediaType = kind.contentTypeOrFail();
+        final MediaType mediaType = spreadsheetCellClipboardKind.contentTypeOrFail();
         final SpreadsheetCellRangeReference rangeReference = range.range();
 
-        final List<JsonNode> value = Lists.array();
-
-        for (final SpreadsheetCell cell : range.cells()) {
-            final SpreadsheetCellReference reference = cell.reference();
-            if (rangeReference.testCell(reference)) {
-
-                value.add(
-                    kind.marshall(
-                        cell,
-                        context
-                    )
-                );
-            }
-        }
+        final SpreadsheetCellValueKind spreadsheetCellValueKind = SpreadsheetCellValueKind.valueOf(
+            spreadsheetCellClipboardKind.name()
+        );
 
         final JsonObject envelope = JsonNode.object()
             .set(
@@ -176,8 +162,10 @@ public final class ClipboardTextItem implements HasText,
                 rangeReference.toStringMaybeStar()
             ).set(
                 TEXT_PROPERTY_NAME,
-                JsonNode.object()
-                    .setChildren(value)
+                spreadsheetCellValueKind.marshall(
+                    range,
+                    context
+                )
             );
 
         return ClipboardTextItem.with(
@@ -271,7 +259,7 @@ public final class ClipboardTextItem implements HasText,
             throw new IllegalArgumentException("Invalid json: " + cause.getMessage(), cause);
         }
 
-        final SpreadsheetCellClipboardKind kind = SpreadsheetCellClipboardKind.fromMediaType(
+        final SpreadsheetCellClipboardKind spreadsheetCellClipboardKind = SpreadsheetCellClipboardKind.fromMediaType(
             MediaType.parse(
                 json.getOrFail(MEDIA_TYPE_PROPERTY_NAME)
                     .stringOrFail()
@@ -283,21 +271,11 @@ public final class ClipboardTextItem implements HasText,
                 .stringOrFail()
         );
 
-        final Set<SpreadsheetCell> cells = SortedSets.tree(SpreadsheetCell.REFERENCE_COMPARATOR);
-
-        for (final JsonNode value : json.getOrFail(TEXT_PROPERTY_NAME)
-            .objectOrFail()
-            .children()) {
-            cells.add(
-                kind.unmarshall(
-                    value,
-                    context
-                )
-            );
-        }
-
-        return SpreadsheetCellRange.EMPTY.setRange(range)
-            .setCells(cells);
+        return SpreadsheetCellValueKind.valueOf(spreadsheetCellClipboardKind.name())
+            .unmarshall(
+                json.getOrFail(TEXT_PROPERTY_NAME),
+                context
+            ).setRange(range);
     }
 
     private void checkMediaType() {
