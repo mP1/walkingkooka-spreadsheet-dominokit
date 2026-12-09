@@ -111,7 +111,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
             TEXT
         );
         this.checkTypes(clipboardTextItem);
-        this.checkText(clipboardTextItem);
+        this.textAndCheck(clipboardTextItem);
     }
 
     // setTypes.........................................................................................................
@@ -148,10 +148,10 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
         );
 
         this.checkTypes(clipboard);
-        this.checkText(clipboard);
+        this.textAndCheck(clipboard);
 
         this.checkTypes(different, differentTypes);
-        this.checkText(different);
+        this.textAndCheck(different);
     }
 
     // setTexts.........................................................................................................
@@ -186,10 +186,10 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
         );
 
         this.checkTypes(clipboard);
-        this.checkText(clipboard);
+        this.textAndCheck(clipboard);
 
         this.checkTypes(different);
-        this.checkText(different, differentText);
+        this.textAndCheck(different, differentText);
     }
 
     // toJson.........................................................................................................
@@ -1060,19 +1060,10 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
         );
     }
 
-    private void checkText(final ClipboardTextItem clipboardTextItem) {
-        this.checkText(
+    private void textAndCheck(final ClipboardTextItem clipboardTextItem) {
+        this.textAndCheck(
             clipboardTextItem,
             TEXT
-        );
-    }
-
-    private void checkText(final ClipboardTextItem clipboardTextItem,
-                           final String expected) {
-        this.checkEquals(
-            expected,
-            clipboardTextItem.text(),
-            "text"
         );
     }
 }
