@@ -20,7 +20,6 @@ package walkingkooka.spreadsheet.dominokit.clipboard;
 import org.junit.jupiter.api.Test;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
-import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.Sets;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.plugin.ProviderContext;
@@ -50,7 +49,6 @@ import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStylePropertyName;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -66,91 +64,48 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
     ToStringTesting,
     TreePrintableTesting {
 
-    private static final List<MediaType> TYPES = Lists.of(
+    private static final Optional<MediaType> CONTENT_TYPE = Optional.of(
         MediaType.TEXT_PLAIN
     );
     private static final String TEXT = "Text123";
+    
+    // setContentTypes.................................................................................................
 
     @Test
-    public void testWithNullMediaTypeFails() {
+    public void testSetContentTypeWithNullFails() {
         assertThrows(
             NullPointerException.class,
-            () -> ClipboardTextItem.with(
-                null,
-                TEXT
-            )
+            () -> this.createObject().setContentType(null)
         );
     }
 
     @Test
-    public void testWithEmptyMediaTypeFails() {
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> ClipboardTextItem.with(
-                Lists.empty(),
-                TEXT
-            )
-        );
-    }
-
-    @Test
-    public void testWithNullTextFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> ClipboardTextItem.with(
-                TYPES,
-                null
-            )
-        );
-    }
-
-    @Test
-    public void testWith() {
-        final ClipboardTextItem clipboardTextItem = ClipboardTextItem.with(
-            TYPES,
-            TEXT
-        );
-        this.typesAndCheck(clipboardTextItem);
-        this.textAndCheck(clipboardTextItem);
-    }
-
-    // setTypes.........................................................................................................
-
-    @Test
-    public void testSetTypesWithNullFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> this.createObject().setTypes(null)
-        );
-    }
-
-    @Test
-    public void testSetTypesWithSame() {
+    public void testSetContentTypeWithSame() {
         final ClipboardTextItem clipboard = this.createObject();
         assertSame(
             clipboard,
-            clipboard.setTypes(TYPES)
+            clipboard.setContentType(CONTENT_TYPE)
         );
     }
 
     @Test
-    public void testSetTypesWithDifferent() {
+    public void testSetContentTypeWithDifferent() {
         final ClipboardTextItem clipboard = this.createObject();
 
-        final List<MediaType> differentTypes = Lists.of(
-            MediaType.ANY_TEXT
+        final MediaType differentContentType = MediaType.ANY_TEXT;
+        final ClipboardTextItem different = clipboard.setContentType(
+            Optional.of(differentContentType)
         );
-        final ClipboardTextItem different = clipboard.setTypes(differentTypes);
 
         assertNotSame(
             clipboard,
             different
         );
 
-        this.typesAndCheck(clipboard);
+        this.contentTypeAndCheck(clipboard);
         this.textAndCheck(clipboard);
 
-        this.typesAndCheck(different, differentTypes);
+        this.contentTypeAndCheck(different, differentContentType);
         this.textAndCheck(different);
     }
 
@@ -185,10 +140,10 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
             different
         );
 
-        this.typesAndCheck(clipboard);
+        this.contentTypeAndCheck(clipboard);
         this.textAndCheck(clipboard);
 
-        this.typesAndCheck(different);
+        this.contentTypeAndCheck(different);
         this.textAndCheck(different, differentText);
     }
 
@@ -236,8 +191,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
             "A1",
             Sets.empty(),
             SpreadsheetCellClipboardKind.CELL,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.value.SpreadsheetCell\",\n" +
                     "  \"cellRange\": \"A1\",\n" +
@@ -262,8 +217,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 )
             ),
             SpreadsheetCellClipboardKind.CELL,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.value.SpreadsheetCell\",\n" +
                     "  \"cellRange\": \"A1\",\n" +
@@ -301,8 +256,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                     )
             ),
             SpreadsheetCellClipboardKind.CELL,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.value.SpreadsheetCell\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -327,8 +282,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
             "A1",
             Sets.of(),
             SpreadsheetCellClipboardKind.FORMULA,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.formula.SpreadsheetFormula\",\n" +
                     "  \"cellRange\": \"A1\",\n" +
@@ -352,8 +307,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                     )
             ),
             SpreadsheetCellClipboardKind.FORMULA,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.formula.SpreadsheetFormula\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -374,8 +329,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
             ),
             SpreadsheetCellClipboardKind.FORMULA,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.formula.SpreadsheetFormula\",\n" +
                     "  \"cellRange\": \"A1\",\n" +
@@ -393,8 +348,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
             "A1",
             Sets.of(),
             SpreadsheetCellClipboardKind.FORMATTER,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector\",\n" +
                     "  \"cellRange\": \"A1\",\n" +
@@ -412,8 +367,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
             ),
             SpreadsheetCellClipboardKind.FORMATTER,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -440,8 +395,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                     )
             ),
             SpreadsheetCellClipboardKind.FORMATTER,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -475,8 +430,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                     )
             ),
             SpreadsheetCellClipboardKind.FORMATTER,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -496,8 +451,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
             Sets.of(
             ),
             SpreadsheetCellClipboardKind.OUTPUT,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextNode\",\n" +
                     "  \"cellRange\": \"*\",\n" +
@@ -529,8 +484,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                     )
             ),
             SpreadsheetCellClipboardKind.OUTPUT,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextNode\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -557,8 +512,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
             ),
             SpreadsheetCellClipboardKind.OUTPUT,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextNode\",\n" +
                     "  \"cellRange\": \"A1\",\n" +
@@ -576,8 +531,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
             "A1:B2",
             Sets.of(),
             SpreadsheetCellClipboardKind.PARSER,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -595,8 +550,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
             ),
             SpreadsheetCellClipboardKind.PARSER,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -624,8 +579,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                     )
             ),
             SpreadsheetCellClipboardKind.PARSER,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -660,8 +615,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                     )
             ),
             SpreadsheetCellClipboardKind.PARSER,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -680,8 +635,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
             "A1:B2",
             Sets.of(),
             SpreadsheetCellClipboardKind.STYLE,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextStyle\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -699,8 +654,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                 SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
             ),
             SpreadsheetCellClipboardKind.STYLE,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextStyle\",\n" +
                     "  \"cellRange\": \"A1:C3\",\n" +
@@ -728,8 +683,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                     )
             ),
             SpreadsheetCellClipboardKind.STYLE,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextStyle\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -765,8 +720,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                     )
             ),
             SpreadsheetCellClipboardKind.STYLE,
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "{\n" +
                     "  \"mediaType\": \"application/json+walkingkooka.tree.text.TextStyle\",\n" +
                     "  \"cellRange\": \"A1:B2\",\n" +
@@ -820,8 +775,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
     public void testToSpreadsheetCellRangeInvalidMediaType() {
         final IllegalArgumentException thrown = assertThrows(
             IllegalArgumentException.class,
-            () -> ClipboardTextItem.with(
-                    Lists.of(
+            () -> new ClipboardTextItem(
+                    Optional.of(
                         MediaType.IMAGE_BMP
                     ),
                     "{\n" +
@@ -844,7 +799,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
 
         this.getMessageAndCheck(
             thrown,
-            "Unsupported clipboard media type image/bmp expected text/plain"
+            "Content-Type: Got image/bmp require text/plain"
         );
     }
 
@@ -923,8 +878,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
                                                 final SpreadsheetCellRange expected) {
         this.checkEquals(
             expected,
-            ClipboardTextItem.with(
-                    Lists.of(ClipboardTextItem.MEDIA_TYPE),
+            new ClipboardTextItem(
+                    Optional.of(ClipboardTextItem.MEDIA_TYPE),
                     text
                 )
                 .toSpreadsheetCellRange(
@@ -960,8 +915,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
     @Test
     public void testEqualsDifferentTypes() {
         this.checkNotEquals(
-            ClipboardTextItem.with(
-                Lists.of(
+            new ClipboardTextItem(
+                Optional.of(
                     MediaType.parse("text/different")
                 ),
                 TEXT
@@ -972,8 +927,8 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
     @Test
     public void testEqualsDifferentText() {
         this.checkNotEquals(
-            ClipboardTextItem.with(
-                TYPES,
+            new ClipboardTextItem(
+                CONTENT_TYPE,
                 "different"
             )
         );
@@ -981,15 +936,15 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
 
     @Test
     public void testToString() {
-        final MediaType type = MediaType.TEXT_PLAIN;
+        final MediaType contentType = MediaType.TEXT_PLAIN;
         final String text = "abc123";
 
         this.toStringAndCheck(
-            ClipboardTextItem.with(
-                Lists.of(type),
+            new ClipboardTextItem(
+                Optional.of(contentType),
                 text
             ),
-            type + " \"" + text + "\""
+            contentType + " \"" + text + "\""
         );
     }
 
@@ -998,32 +953,15 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
     @Test
     public void testTreePrint() {
         this.treePrintAndCheck(
-            ClipboardTextItem.with(
-                TYPES,
-                "123"
+            new ClipboardTextItem(
+                CONTENT_TYPE,
+                "123\n456\n"
             ),
-            "types\n" +
+            "ClipboardTextItem\n" +
                 "  text/plain\n" +
-                "text\n" +
-                "  123\n"
-        );
-    }
-
-    @Test
-    public void testTreePrintSeveralMediaTypes() {
-        this.treePrintAndCheck(
-            ClipboardTextItem.with(
-                Lists.of(
-                    MediaType.TEXT_PLAIN,
-                    MediaType.APPLICATION_JSON
-                ),
-                "123"
-            ),
-            "types\n" +
-                "  text/plain\n" +
-                "  application/json\n" +
-                "text\n" +
-                "  123\n"
+                "    123\n" +
+                "    456\n" +
+                "    \n"
         );
     }
 
@@ -1038,25 +976,16 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
 
     @Override
     public ClipboardTextItem createObject() {
-        return ClipboardTextItem.with(
-            TYPES,
+        return new ClipboardTextItem(
+            CONTENT_TYPE,
             TEXT
         );
     }
 
-    private void typesAndCheck(final ClipboardTextItem clipboardTextItem) {
-        this.typesAndCheck(
+    private void contentTypeAndCheck(final ClipboardTextItem clipboardTextItem) {
+        this.contentTypeAndCheck(
             clipboardTextItem,
-            TYPES
-        );
-    }
-
-    private void typesAndCheck(final ClipboardTextItem clipboardTextItem,
-                               final List<MediaType> expected) {
-        this.checkEquals(
-            expected,
-            clipboardTextItem.types(),
-            "types"
+            CONTENT_TYPE
         );
     }
 
