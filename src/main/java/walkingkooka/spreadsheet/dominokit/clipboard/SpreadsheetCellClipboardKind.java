@@ -35,17 +35,12 @@ import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
-import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.JsonPropertyName;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.validation.ValueType;
@@ -78,23 +73,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         SpreadsheetMediaTypes.JSON_CELL
         // returns the entire cell
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return context.marshall(cell)
-                .children()
-                .get(0);
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return context.unmarshall(
-                JsonNode.object()
-                    .appendChild(node),
-                SpreadsheetCell.class
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -115,31 +93,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         Currency.class,
         SpreadsheetMediaTypes.JSON_CURRENCY
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return marshallCellToOptionalValue(
-                cell,
-                cell.currency(),
-                context
-            );
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY
-            ).setCurrency(
-                context.unmarshallOptional(
-                    node,
-                    Currency.class
-                )
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -163,31 +116,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         CurrencyExchangeRaterSelector.class,
         SpreadsheetMediaTypes.JSON_CURRENCY_EXCHANGE_RATER
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return marshallCellToOptionalValue(
-                cell,
-                cell.currencyExchangeRater(),
-                context
-            );
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY
-            ).setCurrencyExchangeRater(
-                context.unmarshallOptional(
-                    node,
-                    CurrencyExchangeRaterSelector.class
-                )
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -211,31 +139,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         DateTimeSymbols.class,
         SpreadsheetMediaTypes.JSON_DATE_TIME_SYMBOLS
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return marshallCellToOptionalValue(
-                cell,
-                cell.dateTimeSymbols(),
-                context
-            );
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY
-            ).setDateTimeSymbols(
-                context.unmarshallOptional(
-                    node,
-                    DateTimeSymbols.class
-                )
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -259,31 +162,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         DecimalNumberSymbols.class,
         SpreadsheetMediaTypes.JSON_DECIMAL_NUMBER_SYMBOLS
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return marshallCellToOptionalValue(
-                cell,
-                cell.decimalNumberSymbols(),
-                context
-            );
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY
-            ).setDecimalNumberSymbols(
-                context.unmarshallOptional(
-                    node,
-                    DecimalNumberSymbols.class
-                )
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -307,31 +185,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         SpreadsheetFormatterSelector.class,
         SpreadsheetMediaTypes.JSON_FORMATTER
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return marshallCellToOptionalValue(
-                cell,
-                cell.formatter(),
-                context
-            );
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY
-            ).setFormatter(
-                context.unmarshallOptional(
-                    node,
-                    SpreadsheetFormatterSelector.class
-                )
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -355,29 +208,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         SpreadsheetFormula.class,
         SpreadsheetMediaTypes.JSON_FORMULA
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return JsonNode.string(
-                cell.formula()
-                    .text()
-            ).setName(
-                propertyName(cell)
-            );
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY.setText(
-                    node.stringOrFail()
-                )
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -401,31 +231,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         Locale.class,
         SpreadsheetMediaTypes.JSON_LOCALE
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return marshallCellToOptionalValue(
-                cell,
-                cell.locale(),
-                context
-            );
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY
-            ).setLocale(
-                context.unmarshallOptional(
-                    node,
-                    Locale.class
-                )
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -450,28 +255,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         TextNode.class,
         SpreadsheetMediaTypes.JSON_OUTPUT
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return marshallCellToOptionalTypeValue(
-                cell,
-                cell.output(),
-                context
-            );
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY
-            ).setOutput(
-                context.unmarshallOptionalWithType(node)
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -488,31 +271,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         SpreadsheetParserSelector.class,
         SpreadsheetMediaTypes.JSON_PARSER
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return marshallCellToOptionalValue(
-                cell,
-                cell.parser(),
-                context
-            );
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY
-            ).setParser(
-                context.unmarshallOptional(
-                    node,
-                    SpreadsheetParserSelector.class
-                )
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -536,28 +294,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         TextStyle.class,
         SpreadsheetMediaTypes.JSON_STYLE
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return context.marshall(cell.style())
-                .setName(propertyName(cell));
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY
-            ).setStyle(
-                context.unmarshall(
-                    node,
-                    TextStyle.class
-                )
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -581,31 +317,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         ValidatorSelector.class,
         SpreadsheetMediaTypes.JSON_VALIDATOR
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return marshallCellToOptionalValue(
-                cell,
-                cell.validator(),
-                context
-            );
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY
-            ).setValidator(
-                context.unmarshallOptional(
-                    node,
-                    ValidatorSelector.class
-                )
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -629,29 +340,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         Object.class,
         SpreadsheetMediaTypes.JSON_VALUE
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return marshallCellToOptionalTypeValue(
-                cell,
-                cell.formula()
-                    .value(),
-                context
-            );
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY.setValue(
-                    context.unmarshallOptionalWithType(node)
-                )
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -676,32 +364,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         ValueType.class,
         SpreadsheetMediaTypes.JSON_VALUE_TYPE
     ) {
-        @Override
-        JsonNode marshall(final SpreadsheetCell cell,
-                          final JsonNodeMarshallContext context) {
-            return SpreadsheetCellClipboardKind.marshallCellToOptionalValue(
-                cell,
-                cell.formula()
-                    .valueType(),
-                context
-            );
-        }
-
-        @Override //
-        SpreadsheetCell unmarshall(final JsonNode node,
-                                   final JsonNodeUnmarshallContext context) {
-            return SpreadsheetSelection.parseCell(
-                node.name()
-                    .value()
-            ).setFormula(
-                SpreadsheetFormula.EMPTY.setValueType(
-                    context.unmarshallOptional(
-                        node,
-                        ValueType.class
-                    )
-                )
-            );
-        }
 
         @Override
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
@@ -718,28 +380,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
             );
         }
     };
-
-    private static JsonNode marshallCellToOptionalValue(final SpreadsheetCell cell,
-                                                        final Optional<?> value,
-                                                        final JsonNodeMarshallContext context) {
-        return value.map(context::marshall)
-            .orElse(JsonNode.nullNode())
-            .setName(propertyName(cell));
-    }
-
-    private static JsonNode marshallCellToOptionalTypeValue(final SpreadsheetCell cell,
-                                                            final Optional<?> value,
-                                                            final JsonNodeMarshallContext context) {
-        return value.map(context::marshallWithType)
-            .orElse(JsonNode.nullNode())
-            .setName(propertyName(cell));
-    }
-
-    private static JsonPropertyName propertyName(final SpreadsheetCell cell) {
-        return JsonPropertyName.with(
-            cell.reference().toString()
-        );
-    }
 
     SpreadsheetCellClipboardKind(final Class<?> type,
                                  final MediaType mediaType) {
@@ -772,19 +412,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
     }
 
     private final SpreadsheetCellValueKind spreadsheetCellValueKind;
-
-    /**
-     * Marshalls a single cell or cell property ready for inclusion in the array of selected cells.
-     * Note {@link Optional#empty()} will have a null value, this means pasting a null value for a cell should clear that property.
-     */
-    abstract JsonNode marshall(final SpreadsheetCell cell,
-                               final JsonNodeMarshallContext context);
-
-    /**
-     * Internal method used because each of the different types clipboard values are marshalled differently.
-     */
-    abstract SpreadsheetCell unmarshall(final JsonNode node,
-                                        final JsonNodeUnmarshallContext context);
 
     /**
      * All {@link SpreadsheetCellClipboardKind} except for {@link #CELL} only match themselves while {@link #CELL} matches all enum values.
