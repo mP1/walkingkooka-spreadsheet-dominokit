@@ -51,7 +51,7 @@ import java.util.stream.Collectors;
  * <pre>
  * {
  *   "mediaType": "application/json+walkingkooka.spreadsheet.value.SpreadsheetCell",
- *   "cell-range": "A1:B2",
+ *   "cellRange": "A1:B2",
  *   "value": {
  *     "A1": {
  *       "formula": {
@@ -74,7 +74,7 @@ import java.util.stream.Collectors;
  * <pre>
  * {
  *   "mediaType": "application/json+walkingkooka.spreadsheet.formula.SpreadsheetFormula",
- *   "cell-range": "A1",
+ *   "cellRange": "A1",
  *   "value": {
  *     "A1": ""
  *   }
@@ -84,7 +84,7 @@ import java.util.stream.Collectors;
  * <pre>
  * {
  *   "mediaType": "application/json+walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector",
- *   "cell-range": "A1:B2",
+ *   "cellRange": "A1:B2",
  *   "value": {
  *     "A1": "date dd/mm/yyyy",
  *     "B2": "number $0.00"
@@ -95,7 +95,7 @@ import java.util.stream.Collectors;
  * <pre>
  * {
  *   "mediaType": "application/json+walkingkooka.spreadsheet.formatter.SpreadsheetParserSelector",
- *   "cell-range": "A1:B2",
+ *   "cellRange": "A1:B2",
  *   "value": {
  *     "A1": "date dd/mm/yyyy",
  *     "B2": "number $0.00"
@@ -106,7 +106,7 @@ import java.util.stream.Collectors;
  * <pre>
  * {
  *   "mediaType": "application/json+walkingkooka.tree.text.TextStyle",
- *   "cell-range": "A1:C3",
+ *   "cellRange": "A1:C3",
  *   "value": {
  *     "A1": {
  *       "color": "#000"
@@ -122,7 +122,7 @@ import java.util.stream.Collectors;
  * <pre>
  * {
  *   "mediaType": "application/json+walkingkooka.tree.text.TextNode",
- *   "cell-range": "A1:B2",
+ *   "cellRange": "A1:B2",
  *   "value": {
  *     "A1": {
  *       "type": "text",
@@ -194,7 +194,7 @@ public final class ClipboardTextItem implements HasText,
 
     private final static JsonPropertyName MEDIA_TYPE_PROPERTY_NAME = JsonPropertyName.with("mediaType");
 
-    private final static JsonPropertyName CELL_RANGE_PROPERTY_NAME = JsonPropertyName.with("cell-range");
+    private final static JsonPropertyName CELL_RANGE_PROPERTY_NAME = JsonPropertyName.with("cellRange");
 
     private final static JsonPropertyName VALUE_PROPERTY_NAME = JsonPropertyName.with("value");
 
