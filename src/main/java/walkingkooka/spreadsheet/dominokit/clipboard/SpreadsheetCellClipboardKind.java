@@ -24,7 +24,6 @@ import walkingkooka.net.HasUrlFragment;
 import walkingkooka.net.UrlFragment;
 import walkingkooka.net.header.HasContentType;
 import walkingkooka.net.header.MediaType;
-import walkingkooka.predicate.Predicates;
 import walkingkooka.spreadsheet.dominokit.fetcher.SpreadsheetDeltaFetcher;
 import walkingkooka.spreadsheet.dominokit.history.SpreadsheetCellClipboardHistoryToken;
 import walkingkooka.spreadsheet.dominokit.viewport.SpreadsheetViewportComponent;
@@ -49,7 +48,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
-import java.util.function.Predicate;
 
 
 /**
@@ -373,22 +371,7 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
                 CaseKind.KEBAB
             )
         );
-
-        this.predicate = name.equals("CELL") ?
-            Predicates.always() :
-            Predicate.isEqual(this);
     }
-
-    /**
-     * All {@link SpreadsheetCellClipboardKind} except for {@link #CELL} only match themselves while {@link #CELL} matches all enum values.
-     * If the clipboard value is a {@link SpreadsheetCell} all PASTE menu items will be enabled, while other value types will only enable themselves,
-     * eg if clipboard value is a {@link TextStyle} only PASTE STYLE will be enabled.
-     */
-    public Predicate<SpreadsheetCellClipboardKind> predicate() {
-        return predicate;
-    }
-
-    private final Predicate<SpreadsheetCellClipboardKind> predicate;
 
     /**
      * Performs a PATCH using the given {@link SpreadsheetCellRange range}.
