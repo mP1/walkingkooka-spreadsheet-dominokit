@@ -18,14 +18,12 @@
 package walkingkooka.spreadsheet.dominokit.clipboard;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.collect.set.Sets;
 import walkingkooka.color.Color;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.net.HasUrlFragmentTesting;
 import walkingkooka.net.UrlFragment;
 import walkingkooka.net.header.HasContentTypeTesting;
 import walkingkooka.net.header.MediaType;
-import walkingkooka.predicate.PredicateTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.format.pattern.SpreadsheetPattern;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
@@ -44,8 +42,6 @@ import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Arrays;
 import java.util.Optional;
-import java.util.Set;
-import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -54,7 +50,6 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
     HasContentTypeTesting,
     HasUrlFragmentTesting,
     ParseStringTesting<SpreadsheetCellClipboardKind>,
-    PredicateTesting,
     HasSpreadsheetMetadataTesting,
     TreePrintableTesting {
 
@@ -110,128 +105,6 @@ public final class SpreadsheetCellClipboardKindTest implements PublicClassTestin
                 .sorted()
                 .collect(Collectors.joining(", "))
         );
-    }
-
-    // predicate........................................................................................................
-
-    @Test
-    public void testPredicateCell() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.CELL,
-            SpreadsheetCellClipboardKind.values()
-        );
-    }
-
-    @Test
-    public void testPredicateCurrency() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.CURRENCY
-        );
-    }
-
-    @Test
-    public void testPredicateCurrencyExchangeRater() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.CURRENCY_EXCHANGE_RATER
-        );
-    }
-
-    @Test
-    public void testPredicateDateTimeSymbols() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.DATE_TIME_SYMBOLS
-        );
-    }
-
-    @Test
-    public void testPredicateFormatter() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.FORMATTER
-        );
-    }
-    
-    @Test
-    public void testPredicateFormula() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.FORMULA
-        );
-    }
-
-    @Test
-    public void testPredicateLocale() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.LOCALE
-        );
-    }
-
-    @Test
-    public void testPredicateOutput() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.OUTPUT
-        );
-    }
-
-    @Test
-    public void testPredicaterParser() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.PARSER
-        );
-    }
-
-    @Test
-    public void testPredicateStyle() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.STYLE
-        );
-    }
-
-    @Test
-    public void testPredicateValidator() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.VALIDATOR
-        );
-    }
-
-    @Test
-    public void testPredicateValue() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.VALUE
-        );
-    }
-
-    @Test
-    public void testPredicateValueType() {
-        this.predicateAndCheck(
-            SpreadsheetCellClipboardKind.VALUE_TYPE
-        );
-    }
-    
-    private void predicateAndCheck(final SpreadsheetCellClipboardKind kind) {
-        this.predicateAndCheck(
-            kind,
-            kind
-        );
-    }
-
-    private void predicateAndCheck(final SpreadsheetCellClipboardKind kind,
-                                   final SpreadsheetCellClipboardKind... trueKinds) {
-        this.predicateAndCheck(
-            kind,
-            Sets.of(trueKinds)
-        );
-    }
-
-    private void predicateAndCheck(final SpreadsheetCellClipboardKind kind,
-                                   final Set<SpreadsheetCellClipboardKind> trueKinds) {
-        final Predicate<SpreadsheetCellClipboardKind> predicate = kind.predicate();
-
-        for (final SpreadsheetCellClipboardKind possible : SpreadsheetCellClipboardKind.values()) {
-            this.testAndCheck(
-                predicate,
-                possible,
-                trueKinds.contains(possible)
-            );
-        }
     }
 
     // HasContentType...................................................................................................
