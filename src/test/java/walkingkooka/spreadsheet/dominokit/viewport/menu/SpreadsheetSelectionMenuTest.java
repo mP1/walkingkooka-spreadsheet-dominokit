@@ -105,6 +105,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Cell\" [/123/SpreadsheetName456/cell/A1/cut/cell] id=test-clipboard-cut-cell-MenuItem\n" +
                 "    \"Formula\" [/123/SpreadsheetName456/cell/A1/cut/formula] id=test-clipboard-cut-formula-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/A1/cut/currency] id=test-clipboard-cut-currency-MenuItem\n" +
+                "    \"Currency Exchange Rater\" [/123/SpreadsheetName456/cell/A1/cut/currency-exchange-rater] id=test-clipboard-cut-currency-exchange-rater-MenuItem\n" +
                 "    \"Date Time Symbols\" [/123/SpreadsheetName456/cell/A1/cut/date-time-symbols] id=test-clipboard-cut-date-time-symbols-MenuItem\n" +
                 "    \"Decimal Number Symbols\" [/123/SpreadsheetName456/cell/A1/cut/decimal-number-symbols] id=test-clipboard-cut-decimal-number-symbols-MenuItem\n" +
                 "    \"Formatter\" [/123/SpreadsheetName456/cell/A1/cut/formatter] id=test-clipboard-cut-formatter-MenuItem\n" +
@@ -119,6 +120,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Cell\" [/123/SpreadsheetName456/cell/A1/copy/cell] id=test-clipboard-copy-cell-MenuItem\n" +
                 "    \"Formula\" [/123/SpreadsheetName456/cell/A1/copy/formula] id=test-clipboard-copy-formula-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/A1/copy/currency] id=test-clipboard-copy-currency-MenuItem\n" +
+                "    \"Currency Exchange Rater\" [/123/SpreadsheetName456/cell/A1/copy/currency-exchange-rater] id=test-clipboard-copy-currency-exchange-rater-MenuItem\n" +
                 "    \"Date Time Symbols\" [/123/SpreadsheetName456/cell/A1/copy/date-time-symbols] id=test-clipboard-copy-date-time-symbols-MenuItem\n" +
                 "    \"Decimal Number Symbols\" [/123/SpreadsheetName456/cell/A1/copy/decimal-number-symbols] id=test-clipboard-copy-decimal-number-symbols-MenuItem\n" +
                 "    \"Formatter\" [/123/SpreadsheetName456/cell/A1/copy/formatter] id=test-clipboard-copy-formatter-MenuItem\n" +
@@ -133,6 +135,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Cell\" [/123/SpreadsheetName456/cell/A1/paste/cell] id=test-clipboard-paste-cell-MenuItem\n" +
                 "    \"Formula\" [/123/SpreadsheetName456/cell/A1/paste/formula] id=test-clipboard-paste-formula-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/A1/paste/currency] id=test-clipboard-paste-currency-MenuItem\n" +
+                "    \"Currency Exchange Rater\" [/123/SpreadsheetName456/cell/A1/paste/currency-exchange-rater] id=test-clipboard-paste-currency-exchange-rater-MenuItem\n" +
                 "    \"Date Time Symbols\" [/123/SpreadsheetName456/cell/A1/paste/date-time-symbols] id=test-clipboard-paste-date-time-symbols-MenuItem\n" +
                 "    \"Decimal Number Symbols\" [/123/SpreadsheetName456/cell/A1/paste/decimal-number-symbols] id=test-clipboard-paste-decimal-number-symbols-MenuItem\n" +
                 "    \"Formatter\" [/123/SpreadsheetName456/cell/A1/paste/formatter] id=test-clipboard-paste-formatter-MenuItem\n" +
@@ -1700,6 +1703,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Cell\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/cut/cell] id=test-clipboard-cut-cell-MenuItem\n" +
                 "    \"Formula\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/cut/formula] id=test-clipboard-cut-formula-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/cut/currency] id=test-clipboard-cut-currency-MenuItem\n" +
+                "    \"Currency Exchange Rater\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/cut/currency-exchange-rater] id=test-clipboard-cut-currency-exchange-rater-MenuItem\n" +
                 "    \"Date Time Symbols\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/cut/date-time-symbols] id=test-clipboard-cut-date-time-symbols-MenuItem\n" +
                 "    \"Decimal Number Symbols\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/cut/decimal-number-symbols] id=test-clipboard-cut-decimal-number-symbols-MenuItem\n" +
                 "    \"Formatter\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/cut/formatter] id=test-clipboard-cut-formatter-MenuItem\n" +
@@ -1714,6 +1718,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Cell\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/copy/cell] id=test-clipboard-copy-cell-MenuItem\n" +
                 "    \"Formula\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/copy/formula] id=test-clipboard-copy-formula-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/copy/currency] id=test-clipboard-copy-currency-MenuItem\n" +
+                "    \"Currency Exchange Rater\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/copy/currency-exchange-rater] id=test-clipboard-copy-currency-exchange-rater-MenuItem\n" +
                 "    \"Date Time Symbols\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/copy/date-time-symbols] id=test-clipboard-copy-date-time-symbols-MenuItem\n" +
                 "    \"Decimal Number Symbols\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/copy/decimal-number-symbols] id=test-clipboard-copy-decimal-number-symbols-MenuItem\n" +
                 "    \"Formatter\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/copy/formatter] id=test-clipboard-copy-formatter-MenuItem\n" +
@@ -1728,6 +1733,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Cell\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/paste/cell] id=test-clipboard-paste-cell-MenuItem\n" +
                 "    \"Formula\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/paste/formula] id=test-clipboard-paste-formula-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/paste/currency] id=test-clipboard-paste-currency-MenuItem\n" +
+                "    \"Currency Exchange Rater\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/paste/currency-exchange-rater] id=test-clipboard-paste-currency-exchange-rater-MenuItem\n" +
                 "    \"Date Time Symbols\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/paste/date-time-symbols] id=test-clipboard-paste-date-time-symbols-MenuItem\n" +
                 "    \"Decimal Number Symbols\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/paste/decimal-number-symbols] id=test-clipboard-paste-decimal-number-symbols-MenuItem\n" +
                 "    \"Formatter\" [/123/SpreadsheetName456/cell/B2:C3/bottom-right/paste/formatter] id=test-clipboard-paste-formatter-MenuItem\n" +
@@ -3667,6 +3673,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Cell\" [/123/SpreadsheetName456/cell/Label123/cut/cell] id=test-clipboard-cut-cell-MenuItem\n" +
                 "    \"Formula\" [/123/SpreadsheetName456/cell/Label123/cut/formula] id=test-clipboard-cut-formula-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/Label123/cut/currency] id=test-clipboard-cut-currency-MenuItem\n" +
+                "    \"Currency Exchange Rater\" [/123/SpreadsheetName456/cell/Label123/cut/currency-exchange-rater] id=test-clipboard-cut-currency-exchange-rater-MenuItem\n" +
                 "    \"Date Time Symbols\" [/123/SpreadsheetName456/cell/Label123/cut/date-time-symbols] id=test-clipboard-cut-date-time-symbols-MenuItem\n" +
                 "    \"Decimal Number Symbols\" [/123/SpreadsheetName456/cell/Label123/cut/decimal-number-symbols] id=test-clipboard-cut-decimal-number-symbols-MenuItem\n" +
                 "    \"Formatter\" [/123/SpreadsheetName456/cell/Label123/cut/formatter] id=test-clipboard-cut-formatter-MenuItem\n" +
@@ -3681,6 +3688,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Cell\" [/123/SpreadsheetName456/cell/Label123/copy/cell] id=test-clipboard-copy-cell-MenuItem\n" +
                 "    \"Formula\" [/123/SpreadsheetName456/cell/Label123/copy/formula] id=test-clipboard-copy-formula-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/Label123/copy/currency] id=test-clipboard-copy-currency-MenuItem\n" +
+                "    \"Currency Exchange Rater\" [/123/SpreadsheetName456/cell/Label123/copy/currency-exchange-rater] id=test-clipboard-copy-currency-exchange-rater-MenuItem\n" +
                 "    \"Date Time Symbols\" [/123/SpreadsheetName456/cell/Label123/copy/date-time-symbols] id=test-clipboard-copy-date-time-symbols-MenuItem\n" +
                 "    \"Decimal Number Symbols\" [/123/SpreadsheetName456/cell/Label123/copy/decimal-number-symbols] id=test-clipboard-copy-decimal-number-symbols-MenuItem\n" +
                 "    \"Formatter\" [/123/SpreadsheetName456/cell/Label123/copy/formatter] id=test-clipboard-copy-formatter-MenuItem\n" +
@@ -3695,6 +3703,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Cell\" [/123/SpreadsheetName456/cell/Label123/paste/cell] id=test-clipboard-paste-cell-MenuItem\n" +
                 "    \"Formula\" [/123/SpreadsheetName456/cell/Label123/paste/formula] id=test-clipboard-paste-formula-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/Label123/paste/currency] id=test-clipboard-paste-currency-MenuItem\n" +
+                "    \"Currency Exchange Rater\" [/123/SpreadsheetName456/cell/Label123/paste/currency-exchange-rater] id=test-clipboard-paste-currency-exchange-rater-MenuItem\n" +
                 "    \"Date Time Symbols\" [/123/SpreadsheetName456/cell/Label123/paste/date-time-symbols] id=test-clipboard-paste-date-time-symbols-MenuItem\n" +
                 "    \"Decimal Number Symbols\" [/123/SpreadsheetName456/cell/Label123/paste/decimal-number-symbols] id=test-clipboard-paste-decimal-number-symbols-MenuItem\n" +
                 "    \"Formatter\" [/123/SpreadsheetName456/cell/Label123/paste/formatter] id=test-clipboard-paste-formatter-MenuItem\n" +
@@ -5262,6 +5271,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Cell\" [/123/SpreadsheetName456/cell/UnknownLabel/cut/cell] id=test-clipboard-cut-cell-MenuItem\n" +
                 "    \"Formula\" [/123/SpreadsheetName456/cell/UnknownLabel/cut/formula] id=test-clipboard-cut-formula-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/UnknownLabel/cut/currency] id=test-clipboard-cut-currency-MenuItem\n" +
+                "    \"Currency Exchange Rater\" [/123/SpreadsheetName456/cell/UnknownLabel/cut/currency-exchange-rater] id=test-clipboard-cut-currency-exchange-rater-MenuItem\n" +
                 "    \"Date Time Symbols\" [/123/SpreadsheetName456/cell/UnknownLabel/cut/date-time-symbols] id=test-clipboard-cut-date-time-symbols-MenuItem\n" +
                 "    \"Decimal Number Symbols\" [/123/SpreadsheetName456/cell/UnknownLabel/cut/decimal-number-symbols] id=test-clipboard-cut-decimal-number-symbols-MenuItem\n" +
                 "    \"Formatter\" [/123/SpreadsheetName456/cell/UnknownLabel/cut/formatter] id=test-clipboard-cut-formatter-MenuItem\n" +
@@ -5276,6 +5286,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Cell\" [/123/SpreadsheetName456/cell/UnknownLabel/copy/cell] id=test-clipboard-copy-cell-MenuItem\n" +
                 "    \"Formula\" [/123/SpreadsheetName456/cell/UnknownLabel/copy/formula] id=test-clipboard-copy-formula-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/UnknownLabel/copy/currency] id=test-clipboard-copy-currency-MenuItem\n" +
+                "    \"Currency Exchange Rater\" [/123/SpreadsheetName456/cell/UnknownLabel/copy/currency-exchange-rater] id=test-clipboard-copy-currency-exchange-rater-MenuItem\n" +
                 "    \"Date Time Symbols\" [/123/SpreadsheetName456/cell/UnknownLabel/copy/date-time-symbols] id=test-clipboard-copy-date-time-symbols-MenuItem\n" +
                 "    \"Decimal Number Symbols\" [/123/SpreadsheetName456/cell/UnknownLabel/copy/decimal-number-symbols] id=test-clipboard-copy-decimal-number-symbols-MenuItem\n" +
                 "    \"Formatter\" [/123/SpreadsheetName456/cell/UnknownLabel/copy/formatter] id=test-clipboard-copy-formatter-MenuItem\n" +
@@ -5290,6 +5301,7 @@ public final class SpreadsheetSelectionMenuTest implements PublicStaticHelperTes
                 "    \"Cell\" [/123/SpreadsheetName456/cell/UnknownLabel/paste/cell] id=test-clipboard-paste-cell-MenuItem\n" +
                 "    \"Formula\" [/123/SpreadsheetName456/cell/UnknownLabel/paste/formula] id=test-clipboard-paste-formula-MenuItem\n" +
                 "    \"Currency\" [/123/SpreadsheetName456/cell/UnknownLabel/paste/currency] id=test-clipboard-paste-currency-MenuItem\n" +
+                "    \"Currency Exchange Rater\" [/123/SpreadsheetName456/cell/UnknownLabel/paste/currency-exchange-rater] id=test-clipboard-paste-currency-exchange-rater-MenuItem\n" +
                 "    \"Date Time Symbols\" [/123/SpreadsheetName456/cell/UnknownLabel/paste/date-time-symbols] id=test-clipboard-paste-date-time-symbols-MenuItem\n" +
                 "    \"Decimal Number Symbols\" [/123/SpreadsheetName456/cell/UnknownLabel/paste/decimal-number-symbols] id=test-clipboard-paste-decimal-number-symbols-MenuItem\n" +
                 "    \"Formatter\" [/123/SpreadsheetName456/cell/UnknownLabel/paste/formatter] id=test-clipboard-paste-formatter-MenuItem\n" +
