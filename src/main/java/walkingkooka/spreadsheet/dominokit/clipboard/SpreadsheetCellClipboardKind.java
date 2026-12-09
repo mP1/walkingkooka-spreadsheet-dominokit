@@ -38,7 +38,6 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
-import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
 import walkingkooka.tree.text.TextNode;
@@ -388,8 +387,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
 
         final String name = this.name();
 
-        this.spreadsheetCellValueKind = SpreadsheetCellValueKind.valueOf(name);
-
         this.urlFragment = UrlFragment.parse(
             CaseKind.SNAKE.change(
                 name,
@@ -401,17 +398,6 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
             Predicates.always() :
             Predicate.isEqual(this);
     }
-
-    /**
-     * Extracts the cell or cell property selected by this {@link SpreadsheetCellClipboardKind}. Some values will be wrapped inside an {@link java.util.Optional}.
-     * This will be used by the {@link walkingkooka.spreadsheet.dominokit.history.SpreadsheetCellClipboardCopyHistoryToken} and {@link walkingkooka.spreadsheet.dominokit.history.SpreadsheetCellClipboardCutHistoryToken}
-     * to convert cells to the required value before they are serialized to the clipboard as text.
-     */
-    public Object cellValue(final SpreadsheetCell cell) {
-        return this.spreadsheetCellValueKind.cellValue(cell);
-    }
-
-    private final SpreadsheetCellValueKind spreadsheetCellValueKind;
 
     /**
      * All {@link SpreadsheetCellClipboardKind} except for {@link #CELL} only match themselves while {@link #CELL} matches all enum values.
