@@ -112,7 +112,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
     // setTexts.........................................................................................................
 
     @Test
-    public void testSetTextsWithNullFails() {
+    public void testSetTextWithNullFails() {
         assertThrows(
             NullPointerException.class,
             () -> this.createObject().setText(null)
@@ -120,7 +120,7 @@ public final class ClipboardTextItemTest implements PublicClassTesting<Clipboard
     }
 
     @Test
-    public void testSetTextsWithSame() {
+    public void testSetTextWithSame() {
         final ClipboardTextItem clipboard = this.createObject();
         assertSame(
             clipboard,
