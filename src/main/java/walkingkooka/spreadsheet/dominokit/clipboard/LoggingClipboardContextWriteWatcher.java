@@ -18,6 +18,7 @@
 package walkingkooka.spreadsheet.dominokit.clipboard;
 
 import walkingkooka.spreadsheet.dominokit.logging.BrowserLoggingContext;
+import walkingkooka.text.CharSequences;
 
 import java.util.Objects;
 
@@ -47,7 +48,10 @@ final class LoggingClipboardContextWriteWatcher implements ClipboardContextWrite
         final ClipboardTextItem clipboardTextItem = this.clipboardTextItem;
 
         context.debug(
-            "Clipboard write success " + clipboardTextItem.contentType() + " to clipboard",
+            "Clipboard write " + CharSequences.quoteAndEscape(
+                clipboardTextItem.contentType()
+                    .toString()
+            ) + " success.",
             clipboardTextItem
         );
     }
@@ -57,7 +61,10 @@ final class LoggingClipboardContextWriteWatcher implements ClipboardContextWrite
         final ClipboardTextItem clipboardTextItem = this.clipboardTextItem;
 
         this.context.error(
-            "Clipboard write failed " + clipboardTextItem.contentType() + " failed.",
+            "Clipboard write " + CharSequences.quoteAndEscape(
+                clipboardTextItem.contentType()
+                    .toString()
+            ) + " failed.",
             cause
         );
     }
