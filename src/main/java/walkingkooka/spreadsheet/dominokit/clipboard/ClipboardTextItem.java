@@ -175,7 +175,7 @@ public final class ClipboardTextItem implements HasText,
                 CELL_RANGE_PROPERTY_NAME,
                 rangeReference.toStringMaybeStar()
             ).set(
-                VALUE_PROPERTY_NAME,
+                TEXT_PROPERTY_NAME,
                 JsonNode.object()
                     .setChildren(value)
             );
@@ -196,7 +196,7 @@ public final class ClipboardTextItem implements HasText,
 
     private final static JsonPropertyName CELL_RANGE_PROPERTY_NAME = JsonPropertyName.with("cellRange");
 
-    private final static JsonPropertyName VALUE_PROPERTY_NAME = JsonPropertyName.with("value");
+    private final static JsonPropertyName TEXT_PROPERTY_NAME = JsonPropertyName.with("text");
 
     public static ClipboardTextItem with(final List<MediaType> types,
                                          final String text) {
@@ -279,7 +279,7 @@ public final class ClipboardTextItem implements HasText,
 
         final Set<SpreadsheetCell> cells = SortedSets.tree(SpreadsheetCell.REFERENCE_COMPARATOR);
 
-        for (final JsonNode value : json.getOrFail(VALUE_PROPERTY_NAME)
+        for (final JsonNode value : json.getOrFail(TEXT_PROPERTY_NAME)
             .objectOrFail()
             .children()) {
             cells.add(
