@@ -38,6 +38,7 @@ import walkingkooka.spreadsheet.dominokit.contextmenu.SpreadsheetContextMenuItem
 import walkingkooka.spreadsheet.dominokit.value.cell.value.SpreadsheetCellValueDialogComponent;
 import walkingkooka.spreadsheet.engine.SpreadsheetCellQueryRequest;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetMetadata;
 import walkingkooka.spreadsheet.meta.SpreadsheetMetadataPropertyName;
@@ -717,12 +718,12 @@ public abstract class HistoryToken implements HasUrlFragment {
     public static SpreadsheetCellFormulaSaveHistoryToken cellFormulaSave(final SpreadsheetId spreadsheetId,
                                                                          final SpreadsheetName spreadsheetName,
                                                                          final AnchoredSpreadsheetSelection anchoredSelection,
-                                                                         final String formula) {
+                                                                         final SpreadsheetFormula SpreadsheetFormula) {
         return SpreadsheetCellFormulaSaveHistoryToken.with(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            formula
+            SpreadsheetFormula
         );
     }
 
@@ -1045,7 +1046,7 @@ public abstract class HistoryToken implements HasUrlFragment {
     public static SpreadsheetCellSaveFormulaTextHistoryToken cellSaveFormulaText(final SpreadsheetId spreadsheetId,
                                                                                  final SpreadsheetName spreadsheetName,
                                                                                  final AnchoredSpreadsheetSelection anchoredSelection,
-                                                                                 final Map<SpreadsheetCellReference, String> formulas) {
+                                                                                 final Map<SpreadsheetCellReference, SpreadsheetFormula> formulas) {
         return SpreadsheetCellSaveFormulaTextHistoryToken.with(
             spreadsheetId,
             spreadsheetName,
@@ -4477,7 +4478,7 @@ public abstract class HistoryToken implements HasUrlFragment {
                                     spreadsheetId,
                                     spreadsheetName,
                                     anchoredSpreadsheetSelection,
-                                    value
+                                    SpreadsheetFormula.EMPTY.setText(value)
                                 );
                             }
 

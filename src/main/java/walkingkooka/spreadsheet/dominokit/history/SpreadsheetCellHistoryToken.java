@@ -26,6 +26,7 @@ import walkingkooka.spreadsheet.compare.provider.SpreadsheetColumnOrRowSpreadshe
 import walkingkooka.spreadsheet.dominokit.clipboard.SpreadsheetCellClipboardKind;
 import walkingkooka.spreadsheet.engine.SpreadsheetCellQueryRequest;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.net.SpreadsheetUrlFragments;
@@ -35,7 +36,6 @@ import walkingkooka.spreadsheet.reference.SpreadsheetLabelNameResolvers;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.SpreadsheetValueType;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
-import walkingkooka.text.CharSequences;
 import walkingkooka.text.cursor.TextCursor;
 import walkingkooka.text.cursor.TextCursorSavePoint;
 import walkingkooka.tree.text.TextStyle;
@@ -161,10 +161,10 @@ abstract public class SpreadsheetCellHistoryToken extends SpreadsheetAnchoredSel
         }
 
         if (this instanceof SpreadsheetCellFormulaHistoryToken) {
-            if (null != valueOrNull && false == valueOrNull instanceof String) {
+            if (null != valueOrNull && false == valueOrNull instanceof SpreadsheetFormula) {
                 this.reportInvalidSaveValue(
                     valueOrNull,
-                    String.class
+                    SpreadsheetFormula.class
                 );
             }
 
@@ -172,8 +172,9 @@ abstract public class SpreadsheetCellHistoryToken extends SpreadsheetAnchoredSel
                 this.spreadsheetId,
                 this.spreadsheetName,
                 this.anchoredSelection,
-                CharSequences.nullToEmpty((String) valueOrNull)
-                    .toString()
+                null == valueOrNull ?
+                    SpreadsheetFormula.EMPTY :
+                    (SpreadsheetFormula) valueOrNull
             );
         }
 
@@ -374,7 +375,7 @@ abstract public class SpreadsheetCellHistoryToken extends SpreadsheetAnchoredSel
                                 }
                             }
                         } else {
-                            if (mapValue instanceof String) {
+                            if (mapValue instanceof SpreadsheetFormula) {
                                 mode = MODE_FORMULA & mode;
                             } else {
                                 if (mapValue instanceof TextStyle) {

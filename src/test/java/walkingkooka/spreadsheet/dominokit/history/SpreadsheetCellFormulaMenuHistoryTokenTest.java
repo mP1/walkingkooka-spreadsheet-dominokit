@@ -18,6 +18,7 @@
 package walkingkooka.spreadsheet.dominokit.history;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
@@ -30,7 +31,8 @@ public final class SpreadsheetCellFormulaMenuHistoryTokenTest extends Spreadshee
     @Test
     public void testSetSaveStringValue() {
         final AnchoredSpreadsheetSelection selection = CELL.setDefaultAnchor();
-        final String formulaText = "=1";
+        final SpreadsheetFormula spreadsheetFormula = SpreadsheetFormula.EMPTY.setText("=1");
+
         final HistoryToken historyToken = HistoryToken.cellFormulaMenu(
             SPREADSHEET_ID,
             SPREADSHEET_NAME,
@@ -38,12 +40,14 @@ public final class SpreadsheetCellFormulaMenuHistoryTokenTest extends Spreadshee
         );
 
         this.checkEquals(
-            historyToken.setSaveStringValue(formulaText),
+            historyToken.setSaveStringValue(
+                spreadsheetFormula.text()
+            ),
             HistoryToken.cellFormulaSave(
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 selection,
-                formulaText
+                spreadsheetFormula
             )
         );
     }

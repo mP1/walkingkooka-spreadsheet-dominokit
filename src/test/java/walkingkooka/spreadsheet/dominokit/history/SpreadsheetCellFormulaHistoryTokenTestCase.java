@@ -18,6 +18,7 @@
 package walkingkooka.spreadsheet.dominokit.history;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 
 import java.util.Optional;
 
@@ -47,8 +48,6 @@ public abstract class SpreadsheetCellFormulaHistoryTokenTestCase<T extends Sprea
 
     @Test
     public final void testSetSaveValueWithEmptyFormula() {
-        final String value = "";
-
         this.setSaveValueAndCheck(
             this.createHistoryToken(),
             Optional.empty(),
@@ -56,14 +55,14 @@ public abstract class SpreadsheetCellFormulaHistoryTokenTestCase<T extends Sprea
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SELECTION,
-                value
+                SpreadsheetFormula.EMPTY
             )
         );
     }
 
     @Test
     public final void testSetSaveValueWithDifferentFormula() {
-        final String value = "different";
+        final SpreadsheetFormula value = SpreadsheetFormula.EMPTY.setText("different");
 
         this.setSaveValueAndCheck(
             this.createHistoryToken(),

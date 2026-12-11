@@ -38,6 +38,7 @@ import walkingkooka.spreadsheet.engine.SpreadsheetCellQueryRequest;
 import walkingkooka.spreadsheet.engine.SpreadsheetDelta;
 import walkingkooka.spreadsheet.engine.SpreadsheetEngineEvaluation;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.net.SpreadsheetHateosResourceNames;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
@@ -728,13 +729,13 @@ public final class SpreadsheetDeltaFetcher extends Fetcher<SpreadsheetDeltaFetch
         );
     }
 
-    public void patchCellsFormulaText(final SpreadsheetId id,
-                                      final SpreadsheetSelection selection,
-                                      final Map<SpreadsheetCellReference, String> cellToFormulaTexts) {
+    public void patchCellsFormula(final SpreadsheetId id,
+                                  final SpreadsheetSelection selection,
+                                  final Map<SpreadsheetCellReference, SpreadsheetFormula> cellToFormula) {
         this.patchDeltaWithViewportAndWindowQueryString(
             id,
             selection,
-            SpreadsheetDelta.cellsFormulaTextPatch(cellToFormulaTexts)
+            SpreadsheetDelta.cellsFormulaPatch(cellToFormula)
         );
     }
 

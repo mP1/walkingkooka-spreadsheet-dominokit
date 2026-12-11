@@ -19,11 +19,12 @@ package walkingkooka.spreadsheet.dominokit.history;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.map.Maps;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToFormulaTextMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToFormulaMap;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 
 import java.util.Map;
@@ -43,7 +44,7 @@ public final class SpreadsheetCellSaveFormulaTextHistoryTokenTest extends Spread
                 SpreadsheetSelection.A1.setDefaultAnchor(),
                 Maps.of(
                     SpreadsheetSelection.parseCell("A2"),
-                    "=1+2"
+                    SpreadsheetFormula.EMPTY.setText("=1+2")
                 )
             )
         );
@@ -64,11 +65,11 @@ public final class SpreadsheetCellSaveFormulaTextHistoryTokenTest extends Spread
                 SpreadsheetSelection.parseCellRange("A2:A3").setDefaultAnchor(),
                 Maps.of(
                     SpreadsheetSelection.A1,
-                    "=1",
+                    SpreadsheetFormula.EMPTY.setText("=1"),
                     SpreadsheetSelection.parseCell("A3"),
-                    "=33",
+                    SpreadsheetFormula.EMPTY.setText("=33"),
                     SpreadsheetSelection.parseCell("A4"),
-                    "=444"
+                    SpreadsheetFormula.EMPTY.setText("=444")
                 )
             )
         );
@@ -103,7 +104,7 @@ public final class SpreadsheetCellSaveFormulaTextHistoryTokenTest extends Spread
                 SpreadsheetSelection.A1.setDefaultAnchor(),
                 Maps.of(
                     SpreadsheetSelection.A1,
-                    "=1"
+                    SpreadsheetFormula.EMPTY.setText("=1")
                 )
             )
         );
@@ -120,9 +121,9 @@ public final class SpreadsheetCellSaveFormulaTextHistoryTokenTest extends Spread
                     .setDefaultAnchor(),
                 Maps.of(
                     SpreadsheetSelection.A1,
-                    "=1",
+                    SpreadsheetFormula.EMPTY.setText("=1"),
                     SpreadsheetSelection.parseCell("A2"),
-                    "=2"
+                    SpreadsheetFormula.EMPTY.setText("=2")
                 )
             )
         );
@@ -130,26 +131,26 @@ public final class SpreadsheetCellSaveFormulaTextHistoryTokenTest extends Spread
 
     @Test
     public void testUrlFragment() {
-        final Map<SpreadsheetCellReference, String> cellToFormulaText = Maps.of(
+        final Map<SpreadsheetCellReference, SpreadsheetFormula> cellToFormula = Maps.of(
             SpreadsheetSelection.A1,
-            "'ABC"
+            SpreadsheetFormula.EMPTY.setText("'ABC")
         );
         this.urlFragmentAndCheck(
             SpreadsheetCellSaveFormulaTextHistoryToken.with(
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SELECTION,
-                cellToFormulaText
+                cellToFormula
             ),
-            "/123/SpreadsheetName456/cell/A1/save/formula/" + marshallMap(cellToFormulaText)
+            "/123/SpreadsheetName456/cell/A1/save/formula/" + marshallMap(cellToFormula)
         );
     }
 
     @Test
     public void testUrlFragment2() {
-        final Map<SpreadsheetCellReference, String> cellToFormulaText = Maps.of(
+        final Map<SpreadsheetCellReference, SpreadsheetFormula> cellToFormula = Maps.of(
             SpreadsheetSelection.A1,
-            "=1+2"
+            SpreadsheetFormula.EMPTY.setText("=1+2")
         );
 
         this.urlFragmentAndCheck(
@@ -157,21 +158,21 @@ public final class SpreadsheetCellSaveFormulaTextHistoryTokenTest extends Spread
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SELECTION,
-                cellToFormulaText
+                cellToFormula
             ),
-            "/123/SpreadsheetName456/cell/A1/save/formula/" + marshallMap(cellToFormulaText)
+            "/123/SpreadsheetName456/cell/A1/save/formula/" + marshallMap(cellToFormula)
         );
     }
 
     @Test
     public void testUrlFragmentWithMultipleCells() {
-        final Map<SpreadsheetCellReference, String> cellToFormulaText = Maps.of(
+        final Map<SpreadsheetCellReference, SpreadsheetFormula> cellToFormulaText = Maps.of(
             SpreadsheetSelection.A1,
-            "=1",
+            SpreadsheetFormula.EMPTY.setText("=1"),
             SpreadsheetSelection.parseCell("A2"),
-            "=22",
+            SpreadsheetFormula.EMPTY.setText("=22"),
             SpreadsheetSelection.parseCell("A3"),
-            "=333"
+            SpreadsheetFormula.EMPTY.setText("=333")
         );
 
         this.urlFragmentAndCheck(
@@ -186,9 +187,9 @@ public final class SpreadsheetCellSaveFormulaTextHistoryTokenTest extends Spread
         );
     }
 
-    private static String marshallMap(final Map<SpreadsheetCellReference, String> map) {
+    private static String marshallMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> map) {
         return marshall(
-            SpreadsheetCellReferenceToFormulaTextMap.with(map)
+            SpreadsheetCellReferenceToFormulaMap.with(map)
         );
     }
 
@@ -196,9 +197,9 @@ public final class SpreadsheetCellSaveFormulaTextHistoryTokenTest extends Spread
 
     @Test
     public void testSetSaveValueWithDifferentFormula() {
-        final Map<SpreadsheetCellReference, String> value = Maps.of(
+        final Map<SpreadsheetCellReference, SpreadsheetFormula> value = Maps.of(
             CELL,
-            "different"
+            SpreadsheetFormula.EMPTY.setText("different")
         );
 
         this.setSaveValueAndCheck(
@@ -223,7 +224,7 @@ public final class SpreadsheetCellSaveFormulaTextHistoryTokenTest extends Spread
             anchoredSelection,
             Maps.of(
                 SpreadsheetSelection.A1,
-                "=1+2"
+                SpreadsheetFormula.EMPTY.setText("=1+2")
             )
         );
     }
