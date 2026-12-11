@@ -23,7 +23,7 @@ import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToValidatorSelectorMap;
+import walkingkooka.spreadsheet.value.SpreadsheetCellReferenceToValidatorSelectorMap;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.validation.provider.ValidatorSelector;
