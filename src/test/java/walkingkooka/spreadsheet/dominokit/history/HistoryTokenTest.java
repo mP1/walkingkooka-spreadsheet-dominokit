@@ -28,6 +28,7 @@ import walkingkooka.spreadsheet.compare.provider.SpreadsheetColumnOrRowSpreadshe
 import walkingkooka.spreadsheet.environment.SpreadsheetEnvironmentContextTesting;
 import walkingkooka.spreadsheet.format.pattern.SpreadsheetPattern;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.SpreadsheetMetadataPropertyName;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
@@ -154,7 +155,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 viewport,
-                "=1"
+                SpreadsheetFormula.EMPTY.setText("=1")
             ),
             HistoryToken.cellSelect(
                 SPREADSHEET_ID,
@@ -2827,7 +2828,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 CELL.setDefaultAnchor(),
-                "=1+2"
+                SpreadsheetFormula.EMPTY.setText("=1+2")
             )
         );
     }

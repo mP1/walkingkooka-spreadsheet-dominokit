@@ -25,7 +25,7 @@ import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToCurre
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToCurrencyMap;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToDateTimeSymbolsMap;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToDecimalNumberSymbolsMap;
-import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToFormulaTextMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToFormulaMap;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToLocaleMap;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToSpreadsheetParserSelectorMap;
@@ -178,7 +178,7 @@ public final class SpreadsheetCellSelectHistoryToken extends SpreadsheetCellHist
                     this.anchoredSelection(),
                     SpreadsheetCellSaveHistoryToken.parseJson(
                         cursor,
-                        SpreadsheetCellReferenceToFormulaTextMap.class
+                        SpreadsheetCellReferenceToFormulaMap.class
                     )
                 );
                 break;

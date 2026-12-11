@@ -202,12 +202,12 @@ public enum SpreadsheetCellClipboardKind implements HasContentType,
         public void saveOrUpdateCells(final SpreadsheetDeltaFetcher fetcher,
                                       final SpreadsheetId id,
                                       final SpreadsheetCellRange range) {
-            fetcher.patchCellsFormulaText(
+            fetcher.patchCellsFormula(
                 id,
                 range.range(),
                 toMap(
                     range,
-                    (SpreadsheetCell cell) -> cell.formula().text()
+                    SpreadsheetCell::formula
                 )
             );
         }

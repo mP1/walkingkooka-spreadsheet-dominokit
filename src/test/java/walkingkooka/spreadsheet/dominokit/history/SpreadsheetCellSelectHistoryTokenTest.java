@@ -210,9 +210,9 @@ public final class SpreadsheetCellSelectHistoryTokenTest extends SpreadsheetCell
 
     @Test
     public void testSetSaveValueWithDifferentFormula() {
-        final Map<SpreadsheetCellReference, String> value = Maps.of(
+        final Map<SpreadsheetCellReference, SpreadsheetFormula> value = Maps.of(
             CELL,
-            "different"
+            SpreadsheetFormula.EMPTY.setText("different")
         );
 
         this.setSaveValueAndCheck(

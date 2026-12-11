@@ -18,6 +18,7 @@
 package walkingkooka.spreadsheet.dominokit.history;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
@@ -25,7 +26,7 @@ import walkingkooka.spreadsheet.viewport.SpreadsheetViewportAnchor;
 
 public final class SpreadsheetCellFormulaSaveHistoryTokenTest extends SpreadsheetCellFormulaHistoryTokenTestCase<SpreadsheetCellFormulaSaveHistoryToken> {
 
-    private final static String FORMULA = "=12+3";
+    private final static SpreadsheetFormula FORMULA = SpreadsheetFormula.EMPTY.setText("=12+3");
 
     @Test
     public void testUrlFragmentCell() {
@@ -74,16 +75,16 @@ public final class SpreadsheetCellFormulaSaveHistoryTokenTest extends Spreadshee
 
     @Test
     public void testSaveValueWithEmptyText() {
-        final String formulaText = "";
+        final SpreadsheetFormula spreadsheetFormula = SpreadsheetFormula.EMPTY;
 
         this.saveValueAndCheck(
             SpreadsheetCellFormulaSaveHistoryToken.with(
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SELECTION,
-                formulaText
+                spreadsheetFormula
             ),
-            formulaText
+            spreadsheetFormula
         );
     }
 

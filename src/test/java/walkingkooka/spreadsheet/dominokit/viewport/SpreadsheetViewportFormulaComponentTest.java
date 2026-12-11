@@ -92,7 +92,7 @@ public final class SpreadsheetViewportFormulaComponentTest implements HtmlCompon
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SpreadsheetSelection.A1.setDefaultAnchor(),
-                "=1"
+                SpreadsheetFormula.EMPTY.setText("=1")
             ),
             false
         );

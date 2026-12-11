@@ -19,10 +19,11 @@ package walkingkooka.spreadsheet.dominokit.history;
 
 import walkingkooka.net.UrlFragment;
 import walkingkooka.spreadsheet.dominokit.AppContext;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToFormulaTextMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToFormulaMap;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.text.cursor.TextCursor;
 
@@ -36,24 +37,24 @@ import java.util.Map;
  * /spreadsheet-id/spreadsheet-name/cell/cell or cell-range or label/save/formula/multi formatter patch as json.
  * </pre>
  */
-public final class SpreadsheetCellSaveFormulaTextHistoryToken extends SpreadsheetCellSaveMapHistoryToken<String> {
+public final class SpreadsheetCellSaveFormulaTextHistoryToken extends SpreadsheetCellSaveMapHistoryToken<SpreadsheetFormula> {
 
     static SpreadsheetCellSaveFormulaTextHistoryToken with(final SpreadsheetId spreadsheetId,
                                                            final SpreadsheetName spreadsheetName,
                                                            final AnchoredSpreadsheetSelection anchoredSelection,
-                                                           final Map<SpreadsheetCellReference, String> value) {
+                                                           final Map<SpreadsheetCellReference, SpreadsheetFormula> value) {
         return new SpreadsheetCellSaveFormulaTextHistoryToken(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToFormulaTextMap.with(value)
+            SpreadsheetCellReferenceToFormulaMap.with(value)
         );
     }
 
     private SpreadsheetCellSaveFormulaTextHistoryToken(final SpreadsheetId spreadsheetId,
                                                        final SpreadsheetName spreadsheetName,
                                                        final AnchoredSpreadsheetSelection anchoredSelection,
-                                                       final SpreadsheetCellReferenceToFormulaTextMap value) {
+                                                       final SpreadsheetCellReferenceToFormulaMap value) {
         super(
             spreadsheetId,
             spreadsheetName,
@@ -63,10 +64,10 @@ public final class SpreadsheetCellSaveFormulaTextHistoryToken extends Spreadshee
     }
 
     @Override
-    Map<SpreadsheetCellReference, String> parseSaveValue(final TextCursor cursor) {
+    Map<SpreadsheetCellReference, SpreadsheetFormula> parseSaveValue(final TextCursor cursor) {
         return parseJson(
             cursor,
-            SpreadsheetCellReferenceToFormulaTextMap.class
+            SpreadsheetCellReferenceToFormulaMap.class
         );
     }
 
@@ -74,12 +75,12 @@ public final class SpreadsheetCellSaveFormulaTextHistoryToken extends Spreadshee
     SpreadsheetCellSaveFormulaTextHistoryToken replace(final SpreadsheetId spreadsheetId,
                                                        final SpreadsheetName spreadsheetName,
                                                        final AnchoredSpreadsheetSelection anchoredSelection,
-                                                       final Map<SpreadsheetCellReference, String> value) {
+                                                       final Map<SpreadsheetCellReference, SpreadsheetFormula> value) {
         return new SpreadsheetCellSaveFormulaTextHistoryToken(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToFormulaTextMap.with(value)
+            SpreadsheetCellReferenceToFormulaMap.with(value)
         );
     }
 
@@ -96,7 +97,7 @@ public final class SpreadsheetCellSaveFormulaTextHistoryToken extends Spreadshee
     void onHistoryTokenChange0(final HistoryToken previous,
                                final AppContext context) {
         context.spreadsheetDeltaFetcher()
-            .patchCellsFormulaText(
+            .patchCellsFormula(
                 this.spreadsheetId,
                 this.anchoredSelection().selection(),
                 this.value()

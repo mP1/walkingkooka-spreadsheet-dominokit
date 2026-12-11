@@ -34,43 +34,43 @@ import java.util.Objects;
  * /spreadsheet-id/spreadsheet-name/cell/cell-or-cell-range-or-label/formula/save/new-formula-expression-here
  * </pre>
  */
-public final class SpreadsheetCellFormulaSaveHistoryToken extends SpreadsheetCellFormulaHistoryToken implements HasValue<String> {
+public final class SpreadsheetCellFormulaSaveHistoryToken extends SpreadsheetCellFormulaHistoryToken implements HasValue<SpreadsheetFormula> {
 
     static SpreadsheetCellFormulaSaveHistoryToken with(final SpreadsheetId spreadsheetId,
                                                        final SpreadsheetName spreadsheetName,
                                                        final AnchoredSpreadsheetSelection anchoredSelection,
-                                                       final String formula) {
+                                                       final SpreadsheetFormula SpreadsheetFormula) {
         return new SpreadsheetCellFormulaSaveHistoryToken(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            formula
+            SpreadsheetFormula
         );
     }
 
     private SpreadsheetCellFormulaSaveHistoryToken(final SpreadsheetId spreadsheetId,
                                                    final SpreadsheetName spreadsheetName,
                                                    final AnchoredSpreadsheetSelection anchoredSelection,
-                                                   final String text) {
+                                                   final SpreadsheetFormula spreadsheetFormula) {
         super(
             spreadsheetId,
             spreadsheetName,
             anchoredSelection
         );
 
-        this.text = Objects.requireNonNull(text, "text");
+        this.spreadsheetFormula = Objects.requireNonNull(spreadsheetFormula, "spreadsheetFormula");
     }
 
     @Override
-    public String value() {
-        return this.text;
+    public SpreadsheetFormula value() {
+        return this.spreadsheetFormula;
     }
 
-    private final String text;
+    private final SpreadsheetFormula spreadsheetFormula;
 
     @Override
     UrlFragment formulaUrlFragment() {
-        return saveUrlFragment(this.text);
+        return saveUrlFragment(this.value());
     }
 
     @Override
@@ -91,7 +91,7 @@ public final class SpreadsheetCellFormulaSaveHistoryToken extends SpreadsheetCel
             spreadsheetName,
             anchoredSelection
         ).formula()
-            .setSaveStringValue(this.text);
+            .setSaveStringValue(this.spreadsheetFormula.text());
     }
 
     @Override
@@ -103,7 +103,9 @@ public final class SpreadsheetCellFormulaSaveHistoryToken extends SpreadsheetCel
             .patchFormula(
                 this.spreadsheetId,
                 this.anchoredSelection().selection(),
-                SpreadsheetFormula.textPatch(text)
+                SpreadsheetFormula.textPatch(
+                    this.spreadsheetFormula.text()
+                )
             );
     }
 
@@ -115,7 +117,7 @@ public final class SpreadsheetCellFormulaSaveHistoryToken extends SpreadsheetCel
             this.spreadsheetId,
             this.spreadsheetName,
             this.anchoredSelection,
-            this.text
+            this.spreadsheetFormula
         );
     }
 }
