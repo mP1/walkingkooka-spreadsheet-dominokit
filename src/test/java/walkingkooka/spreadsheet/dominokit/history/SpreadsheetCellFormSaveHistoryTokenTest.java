@@ -23,7 +23,7 @@ import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToValueMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToObjectMap;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.tree.expression.ExpressionNumberKind;
 import walkingkooka.validation.form.FormName;
@@ -85,7 +85,7 @@ public final class SpreadsheetCellFormSaveHistoryTokenTest extends SpreadsheetCe
     @Test
     public void testUrlFragment() {
         this.urlFragmentAndCheck(
-            "/123/SpreadsheetName456/cell/A1/form/FormName123/save/" + SpreadsheetCellReferenceToValueMap.with(CELL_TO_VALUE).urlFragment()
+            "/123/SpreadsheetName456/cell/A1/form/FormName123/save/" + SpreadsheetCellReferenceToObjectMap.with(CELL_TO_VALUE).urlFragment()
         );
     }
 

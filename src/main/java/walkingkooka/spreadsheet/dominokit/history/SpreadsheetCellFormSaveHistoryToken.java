@@ -23,7 +23,7 @@ import walkingkooka.spreadsheet.dominokit.AppContext;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToValueMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToObjectMap;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.validation.form.FormName;
 
@@ -63,7 +63,7 @@ public final class SpreadsheetCellFormSaveHistoryToken extends SpreadsheetCellFo
             anchoredSelection,
             formName
         );
-        this.values = SpreadsheetCellReferenceToValueMap.with(values);
+        this.values = SpreadsheetCellReferenceToObjectMap.with(values);
     }
 
     @Override
@@ -71,9 +71,9 @@ public final class SpreadsheetCellFormSaveHistoryToken extends SpreadsheetCellFo
         return this.values;
     }
 
-    private final SpreadsheetCellReferenceToValueMap values;
+    private final SpreadsheetCellReferenceToObjectMap values;
 
-    // #/1/SpreadsheetName/cell/A1/form/FormName/save/SpreadsheetCellReferenceToValueMap
+    // #/1/SpreadsheetName/cell/A1/form/FormName/save/SpreadsheetCellReferenceToObjectMap
     @Override
     UrlFragment cellFormUrlFragment() {
         return saveUrlFragment(this.values);

@@ -43,7 +43,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.validation.SpreadsheetValidationReference;
 import walkingkooka.spreadsheet.validation.form.SpreadsheetForms;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
-import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToValueMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToObjectMap;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.spreadsheet.viewport.SpreadsheetViewportAnchor;
 import walkingkooka.spreadsheet.viewport.SpreadsheetViewportHomeNavigationList;
@@ -2693,7 +2693,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
                 SPREADSHEET_NAME,
                 CELL.setDefaultAnchor(),
                 FormName.with("FormName123"),
-                SpreadsheetCellReferenceToValueMap.EMPTY
+                SpreadsheetCellReferenceToObjectMap.EMPTY
             )
         );
     }
@@ -2714,7 +2714,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
         );
 
         this.parseStringAndCheck(
-            "/123/SpreadsheetName456/cell/A1/form/FormName123/save/" + SpreadsheetCellReferenceToValueMap.with(cellToValues).urlFragment(),
+            "/123/SpreadsheetName456/cell/A1/form/FormName123/save/" + SpreadsheetCellReferenceToObjectMap.with(cellToValues).urlFragment(),
             HistoryToken.cellFormSave(
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
