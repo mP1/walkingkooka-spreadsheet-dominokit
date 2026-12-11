@@ -57,7 +57,7 @@ import walkingkooka.spreadsheet.validation.form.SpreadsheetForms;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.value.SpreadsheetValueType;
-import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToValueMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToObjectMap;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.spreadsheet.viewport.SpreadsheetViewport;
@@ -4468,7 +4468,7 @@ public abstract class HistoryToken implements HasUrlFragment {
                                         value.isEmpty() ?
                                             JsonNode.object() :
                                             JsonNode.parse(value),
-                                        SpreadsheetCellReferenceToValueMap.class
+                                        SpreadsheetCellReferenceToObjectMap.class
                                     )
                                 );
                             }

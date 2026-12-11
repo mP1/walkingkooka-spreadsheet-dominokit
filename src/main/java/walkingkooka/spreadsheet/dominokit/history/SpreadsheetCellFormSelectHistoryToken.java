@@ -22,7 +22,7 @@ import walkingkooka.net.UrlFragment;
 import walkingkooka.spreadsheet.dominokit.AppContext;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
-import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToValueMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToObjectMap;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.validation.form.FormName;
 
@@ -35,7 +35,7 @@ import walkingkooka.validation.form.FormName;
 public final class SpreadsheetCellFormSelectHistoryToken extends SpreadsheetCellFormHistoryToken {
 
     static {
-        SpreadsheetCellReferenceToValueMap.with(Maps.empty());
+        SpreadsheetCellReferenceToObjectMap.with(Maps.empty());
     }
 
     static SpreadsheetCellFormSelectHistoryToken with(final SpreadsheetId spreadsheetId,
