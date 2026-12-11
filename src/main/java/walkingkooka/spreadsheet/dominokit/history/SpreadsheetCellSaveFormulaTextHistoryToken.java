@@ -23,7 +23,7 @@ import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToFormulaMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToSpreadsheetFormulaMap;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.text.cursor.TextCursor;
 
@@ -47,14 +47,14 @@ public final class SpreadsheetCellSaveFormulaTextHistoryToken extends Spreadshee
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToFormulaMap.with(value)
+            SpreadsheetCellReferenceToSpreadsheetFormulaMap.with(value)
         );
     }
 
     private SpreadsheetCellSaveFormulaTextHistoryToken(final SpreadsheetId spreadsheetId,
                                                        final SpreadsheetName spreadsheetName,
                                                        final AnchoredSpreadsheetSelection anchoredSelection,
-                                                       final SpreadsheetCellReferenceToFormulaMap value) {
+                                                       final SpreadsheetCellReferenceToSpreadsheetFormulaMap value) {
         super(
             spreadsheetId,
             spreadsheetName,
@@ -67,7 +67,7 @@ public final class SpreadsheetCellSaveFormulaTextHistoryToken extends Spreadshee
     Map<SpreadsheetCellReference, SpreadsheetFormula> parseSaveValue(final TextCursor cursor) {
         return parseJson(
             cursor,
-            SpreadsheetCellReferenceToFormulaMap.class
+            SpreadsheetCellReferenceToSpreadsheetFormulaMap.class
         );
     }
 
@@ -80,7 +80,7 @@ public final class SpreadsheetCellSaveFormulaTextHistoryToken extends Spreadshee
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToFormulaMap.with(value)
+            SpreadsheetCellReferenceToSpreadsheetFormulaMap.with(value)
         );
     }
 
