@@ -80,18 +80,14 @@ public abstract class SpreadsheetCellDateTimeSymbolsHistoryTokenTestCase<T exten
 
     @Test
     public final void testSetSaveValueWithNonEmpty() {
-        final Optional<DateTimeSymbols> value = Optional.of(
-            HasSpreadsheetMetadataTesting.DATE_TIME_SYMBOLS
-        );
-
         this.setSaveValueAndCheck(
             this.createHistoryToken(),
-            value,
+            OPTIONAL_DATE_TIME_SYMBOLS,
             HistoryToken.cellDateTimeSymbolsSave(
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SELECTION,
-                value
+                OPTIONAL_DATE_TIME_SYMBOLS
             )
         );
     }
