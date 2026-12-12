@@ -49,7 +49,7 @@ public final class SpreadsheetCellSaveCurrencyExchangeRaterHistoryToken extends 
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.with(value)
+            SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.EMPTY.setMap(value)
         );
     }
 
@@ -74,7 +74,7 @@ public final class SpreadsheetCellSaveCurrencyExchangeRaterHistoryToken extends 
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.with(value)
+            SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.EMPTY.setMap(value)
         );
     }
 

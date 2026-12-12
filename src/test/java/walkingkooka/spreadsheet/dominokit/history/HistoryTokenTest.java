@@ -2714,7 +2714,7 @@ public final class HistoryTokenTest implements PublicClassTesting<HistoryToken>,
         );
 
         this.parseStringAndCheck(
-            "/123/SpreadsheetName456/cell/A1/form/FormName123/save/" + SpreadsheetCellReferenceToObjectMap.with(cellToValues).urlFragment(),
+            "/123/SpreadsheetName456/cell/A1/form/FormName123/save/" + SpreadsheetCellReferenceToObjectMap.EMPTY.setMap(cellToValues).urlFragment(),
             HistoryToken.cellFormSave(
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,

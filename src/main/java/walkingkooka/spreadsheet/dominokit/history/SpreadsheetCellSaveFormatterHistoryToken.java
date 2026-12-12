@@ -48,7 +48,7 @@ public final class SpreadsheetCellSaveFormatterHistoryToken extends SpreadsheetC
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.with(value)
+            SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.EMPTY.setMap(value)
         );
     }
 
@@ -73,7 +73,7 @@ public final class SpreadsheetCellSaveFormatterHistoryToken extends SpreadsheetC
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.with(value)
+            SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.EMPTY.setMap(value)
         );
     }
 

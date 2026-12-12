@@ -280,7 +280,7 @@ public final class SpreadsheetCellSaveDecimalNumberSymbolsHistoryTokenTest exten
 
     private static String marshallMap(final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> map) {
         return marshall(
-            SpreadsheetCellReferenceToDecimalNumberSymbolsMap.with(map)
+            SpreadsheetCellReferenceToDecimalNumberSymbolsMap.EMPTY.setMap(map)
         );
     }
 

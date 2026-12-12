@@ -254,7 +254,7 @@ public final class SpreadsheetCellSaveValueTypeHistoryTokenTest extends Spreadsh
 
     private static String marshallMap(final Map<SpreadsheetCellReference, Optional<ValueType>> map) {
         return marshall(
-            SpreadsheetCellReferenceToValueTypeMap.with(map)
+            SpreadsheetCellReferenceToValueTypeMap.EMPTY.setMap(map)
         );
     }
 

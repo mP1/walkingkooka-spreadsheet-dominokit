@@ -252,7 +252,7 @@ public final class SpreadsheetCellSaveCurrencyHistoryTokenTest extends Spreadshe
 
     private static String marshallMap(final Map<SpreadsheetCellReference, Optional<Currency>> map) {
         return marshall(
-            SpreadsheetCellReferenceToCurrencyMap.with(map)
+            SpreadsheetCellReferenceToCurrencyMap.EMPTY.setMap(map)
         );
     }
 

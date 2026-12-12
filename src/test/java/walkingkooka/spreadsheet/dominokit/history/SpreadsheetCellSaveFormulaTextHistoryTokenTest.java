@@ -189,7 +189,7 @@ public final class SpreadsheetCellSaveFormulaTextHistoryTokenTest extends Spread
 
     private static String marshallMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> map) {
         return marshall(
-            SpreadsheetCellReferenceToSpreadsheetFormulaMap.with(map)
+            SpreadsheetCellReferenceToSpreadsheetFormulaMap.EMPTY.setMap(map)
         );
     }
 

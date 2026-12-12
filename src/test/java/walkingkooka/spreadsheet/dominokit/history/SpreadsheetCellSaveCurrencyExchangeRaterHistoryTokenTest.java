@@ -252,7 +252,7 @@ public final class SpreadsheetCellSaveCurrencyExchangeRaterHistoryTokenTest exte
 
     private static String marshallMap(final Map<SpreadsheetCellReference, Optional<CurrencyExchangeRaterSelector>> map) {
         return marshall(
-            SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.with(map)
+            SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.EMPTY.setMap(map)
         );
     }
 

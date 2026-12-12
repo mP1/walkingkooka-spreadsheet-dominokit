@@ -48,7 +48,7 @@ public final class SpreadsheetCellSaveDateTimeSymbolsHistoryToken extends Spread
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToDateTimeSymbolsMap.with(value)
+            SpreadsheetCellReferenceToDateTimeSymbolsMap.EMPTY.setMap(value)
         );
     }
 
@@ -73,7 +73,7 @@ public final class SpreadsheetCellSaveDateTimeSymbolsHistoryToken extends Spread
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToDateTimeSymbolsMap.with(value)
+            SpreadsheetCellReferenceToDateTimeSymbolsMap.EMPTY.setMap(value)
         );
     }
 

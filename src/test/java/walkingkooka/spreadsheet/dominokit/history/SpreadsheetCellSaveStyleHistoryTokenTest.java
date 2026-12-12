@@ -240,7 +240,7 @@ public final class SpreadsheetCellSaveStyleHistoryTokenTest extends SpreadsheetC
 
     private static String marshallMap(final Map<SpreadsheetCellReference, TextStyle> map) {
         return marshall(
-            SpreadsheetCellReferenceToTextStyleMap.with(map)
+            SpreadsheetCellReferenceToTextStyleMap.EMPTY.setMap(map)
         );
     }
 

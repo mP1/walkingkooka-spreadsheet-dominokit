@@ -52,7 +52,7 @@ public final class SpreadsheetCellSaveValidatorHistoryToken extends SpreadsheetC
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToValidatorSelectorMap.with(value)
+            SpreadsheetCellReferenceToValidatorSelectorMap.EMPTY.setMap(value)
         );
     }
 
@@ -85,7 +85,7 @@ public final class SpreadsheetCellSaveValidatorHistoryToken extends SpreadsheetC
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToValidatorSelectorMap.with(value)
+            SpreadsheetCellReferenceToValidatorSelectorMap.EMPTY.setMap(value)
         );
     }
 

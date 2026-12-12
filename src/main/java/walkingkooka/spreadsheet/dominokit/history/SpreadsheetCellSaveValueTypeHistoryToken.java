@@ -48,7 +48,7 @@ public final class SpreadsheetCellSaveValueTypeHistoryToken extends SpreadsheetC
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToValueTypeMap.with(value)
+            SpreadsheetCellReferenceToValueTypeMap.EMPTY.setMap(value)
         );
     }
 
@@ -73,7 +73,7 @@ public final class SpreadsheetCellSaveValueTypeHistoryToken extends SpreadsheetC
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToValueTypeMap.with(value)
+            SpreadsheetCellReferenceToValueTypeMap.EMPTY.setMap(value)
         );
     }
 

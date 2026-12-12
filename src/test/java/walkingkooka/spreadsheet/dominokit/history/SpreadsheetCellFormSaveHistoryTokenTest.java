@@ -85,7 +85,7 @@ public final class SpreadsheetCellFormSaveHistoryTokenTest extends SpreadsheetCe
     @Test
     public void testUrlFragment() {
         this.urlFragmentAndCheck(
-            "/123/SpreadsheetName456/cell/A1/form/FormName123/save/" + SpreadsheetCellReferenceToObjectMap.with(CELL_TO_VALUE).urlFragment()
+            "/123/SpreadsheetName456/cell/A1/form/FormName123/save/" + SpreadsheetCellReferenceToObjectMap.EMPTY.setMap(CELL_TO_VALUE).urlFragment()
         );
     }
 
