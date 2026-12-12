@@ -48,7 +48,7 @@ public final class SpreadsheetCellSaveDecimalNumberSymbolsHistoryToken extends S
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToDecimalNumberSymbolsMap.with(value)
+            SpreadsheetCellReferenceToDecimalNumberSymbolsMap.EMPTY.setMap(value)
         );
     }
 
@@ -73,7 +73,7 @@ public final class SpreadsheetCellSaveDecimalNumberSymbolsHistoryToken extends S
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToDecimalNumberSymbolsMap.with(value)
+            SpreadsheetCellReferenceToDecimalNumberSymbolsMap.EMPTY.setMap(value)
         );
     }
 

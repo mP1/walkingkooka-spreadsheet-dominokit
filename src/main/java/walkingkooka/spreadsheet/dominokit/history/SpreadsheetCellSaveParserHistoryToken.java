@@ -52,7 +52,7 @@ public final class SpreadsheetCellSaveParserHistoryToken extends SpreadsheetCell
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(value)
+            SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.EMPTY.setMap(value)
         );
     }
 
@@ -85,7 +85,7 @@ public final class SpreadsheetCellSaveParserHistoryToken extends SpreadsheetCell
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(value)
+            SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.EMPTY.setMap(value)
         );
     }
 

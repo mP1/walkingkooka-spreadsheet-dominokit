@@ -265,7 +265,7 @@ public final class SpreadsheetCellSaveValidatorHistoryTokenTest extends Spreadsh
 
     private static String marshallMap(final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> map) {
         return marshall(
-            SpreadsheetCellReferenceToValidatorSelectorMap.with(map)
+            SpreadsheetCellReferenceToValidatorSelectorMap.EMPTY.setMap(map)
         );
     }
 

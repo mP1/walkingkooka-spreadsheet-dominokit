@@ -48,7 +48,7 @@ public final class SpreadsheetCellSaveCurrencyHistoryToken extends SpreadsheetCe
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToCurrencyMap.with(value)
+            SpreadsheetCellReferenceToCurrencyMap.EMPTY.setMap(value)
         );
     }
 
@@ -73,7 +73,7 @@ public final class SpreadsheetCellSaveCurrencyHistoryToken extends SpreadsheetCe
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToCurrencyMap.with(value)
+            SpreadsheetCellReferenceToCurrencyMap.EMPTY.setMap(value)
         );
     }
 

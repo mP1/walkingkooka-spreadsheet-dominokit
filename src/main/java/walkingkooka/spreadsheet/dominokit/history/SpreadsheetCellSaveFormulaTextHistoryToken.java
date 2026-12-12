@@ -47,7 +47,7 @@ public final class SpreadsheetCellSaveFormulaTextHistoryToken extends Spreadshee
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToSpreadsheetFormulaMap.with(value)
+            SpreadsheetCellReferenceToSpreadsheetFormulaMap.EMPTY.setMap(value)
         );
     }
 
@@ -80,7 +80,7 @@ public final class SpreadsheetCellSaveFormulaTextHistoryToken extends Spreadshee
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToSpreadsheetFormulaMap.with(value)
+            SpreadsheetCellReferenceToSpreadsheetFormulaMap.EMPTY.setMap(value)
         );
     }
 

@@ -17,7 +17,6 @@
 
 package walkingkooka.spreadsheet.dominokit.history;
 
-import walkingkooka.collect.map.Maps;
 import walkingkooka.net.UrlFragment;
 import walkingkooka.spreadsheet.dominokit.AppContext;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
@@ -35,7 +34,7 @@ import walkingkooka.validation.form.FormName;
 public final class SpreadsheetCellFormSelectHistoryToken extends SpreadsheetCellFormHistoryToken {
 
     static {
-        SpreadsheetCellReferenceToObjectMap.with(Maps.empty());
+        SpreadsheetCellReferenceToObjectMap.EMPTY.size();
     }
 
     static SpreadsheetCellFormSelectHistoryToken with(final SpreadsheetId spreadsheetId,

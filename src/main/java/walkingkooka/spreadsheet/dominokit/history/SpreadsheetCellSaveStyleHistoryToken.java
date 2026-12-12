@@ -47,7 +47,7 @@ public final class SpreadsheetCellSaveStyleHistoryToken extends SpreadsheetCellS
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToTextStyleMap.with(value)
+            SpreadsheetCellReferenceToTextStyleMap.EMPTY.setMap(value)
         );
     }
 
@@ -80,7 +80,7 @@ public final class SpreadsheetCellSaveStyleHistoryToken extends SpreadsheetCellS
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToTextStyleMap.with(value)
+            SpreadsheetCellReferenceToTextStyleMap.EMPTY.setMap(value)
         );
     }
 

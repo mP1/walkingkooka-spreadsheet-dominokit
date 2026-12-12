@@ -48,7 +48,7 @@ public final class SpreadsheetCellSaveLocaleHistoryToken extends SpreadsheetCell
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToLocaleMap.with(value)
+            SpreadsheetCellReferenceToLocaleMap.EMPTY.setMap(value)
         );
     }
 
@@ -73,7 +73,7 @@ public final class SpreadsheetCellSaveLocaleHistoryToken extends SpreadsheetCell
             spreadsheetId,
             spreadsheetName,
             anchoredSelection,
-            SpreadsheetCellReferenceToLocaleMap.with(value)
+            SpreadsheetCellReferenceToLocaleMap.EMPTY.setMap(value)
         );
     }
 

@@ -63,7 +63,7 @@ public final class SpreadsheetCellFormSaveHistoryToken extends SpreadsheetCellFo
             anchoredSelection,
             formName
         );
-        this.values = SpreadsheetCellReferenceToObjectMap.with(values);
+        this.values = SpreadsheetCellReferenceToObjectMap.EMPTY.setMap(values);
     }
 
     @Override

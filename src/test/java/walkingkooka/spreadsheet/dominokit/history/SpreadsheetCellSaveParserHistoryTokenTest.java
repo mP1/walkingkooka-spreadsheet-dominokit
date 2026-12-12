@@ -279,7 +279,7 @@ public final class SpreadsheetCellSaveParserHistoryTokenTest extends Spreadsheet
 
     private static String marshallMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> map) {
         return marshall(
-            SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(map)
+            SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.EMPTY.setMap(map)
         );
     }
 

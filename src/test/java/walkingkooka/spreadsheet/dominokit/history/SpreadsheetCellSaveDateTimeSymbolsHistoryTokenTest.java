@@ -260,7 +260,7 @@ public final class SpreadsheetCellSaveDateTimeSymbolsHistoryTokenTest extends Sp
 
     private static String marshallMap(final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> map) {
         return marshall(
-            SpreadsheetCellReferenceToDateTimeSymbolsMap.with(map)
+            SpreadsheetCellReferenceToDateTimeSymbolsMap.EMPTY.setMap(map)
         );
     }
 

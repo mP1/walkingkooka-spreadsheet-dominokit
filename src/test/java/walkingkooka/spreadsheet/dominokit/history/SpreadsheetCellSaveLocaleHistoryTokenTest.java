@@ -250,7 +250,7 @@ public final class SpreadsheetCellSaveLocaleHistoryTokenTest extends Spreadsheet
 
     private static String marshallMap(final Map<SpreadsheetCellReference, Optional<Locale>> map) {
         return marshall(
-            SpreadsheetCellReferenceToLocaleMap.with(map)
+            SpreadsheetCellReferenceToLocaleMap.EMPTY.setMap(map)
         );
     }
 

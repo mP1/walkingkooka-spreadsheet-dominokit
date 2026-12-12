@@ -281,7 +281,7 @@ public final class SpreadsheetCellSaveFormatterHistoryTokenTest extends Spreadsh
 
     private static String marshallMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> map) {
         return marshall(
-            SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.with(map)
+            SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.EMPTY.setMap(map)
         );
     }
 
