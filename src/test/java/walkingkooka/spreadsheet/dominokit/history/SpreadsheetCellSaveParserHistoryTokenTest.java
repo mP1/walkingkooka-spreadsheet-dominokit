@@ -287,10 +287,12 @@ public final class SpreadsheetCellSaveParserHistoryTokenTest extends Spreadsheet
 
     @Test
     public void testSetSaveValueWithDifferentParser() {
-        final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> value = Maps.of(
-            CELL,
-            Optional.of(
-                SpreadsheetParserSelector.parse("different")
+        final SpreadsheetCellReferenceToSpreadsheetParserSelectorMap value = SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                Optional.of(
+                    SpreadsheetParserSelector.parse("different")
+                )
             )
         );
 

@@ -268,11 +268,13 @@ public final class SpreadsheetCellSaveDateTimeSymbolsHistoryTokenTest extends Sp
 
     @Test
     public void testSetSaveValueWithDifferentDateTimeSymbols() {
-        final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> value = Maps.of(
-            CELL,
-            Optional.of(
-                DateTimeSymbols.fromDateFormatSymbols(
-                    new DateFormatSymbols(Locale.ITALIAN)
+        final SpreadsheetCellReferenceToDateTimeSymbolsMap value = SpreadsheetCellReferenceToDateTimeSymbolsMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                Optional.of(
+                    DateTimeSymbols.fromDateFormatSymbols(
+                        new DateFormatSymbols(Locale.ITALIAN)
+                    )
                 )
             )
         );

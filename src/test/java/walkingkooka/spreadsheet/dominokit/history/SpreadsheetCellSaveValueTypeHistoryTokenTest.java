@@ -262,10 +262,12 @@ public final class SpreadsheetCellSaveValueTypeHistoryTokenTest extends Spreadsh
 
     @Test
     public void testSetSaveValueWithDifferentValueType() {
-        final Map<SpreadsheetCellReference, Optional<ValueType>> value = Maps.of(
-            CELL,
-            Optional.of(
-                ValueType.DATE
+        final SpreadsheetCellReferenceToValueTypeMap value = SpreadsheetCellReferenceToValueTypeMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                Optional.of(
+                    ValueType.DATE
+                )
             )
         );
 

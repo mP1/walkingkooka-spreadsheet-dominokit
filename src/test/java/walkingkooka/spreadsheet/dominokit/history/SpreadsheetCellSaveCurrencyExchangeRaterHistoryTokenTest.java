@@ -260,9 +260,11 @@ public final class SpreadsheetCellSaveCurrencyExchangeRaterHistoryTokenTest exte
 
     @Test
     public void testSetSaveValueWithDifferentCurrencyExchangeRaterSelector() {
-        final Map<SpreadsheetCellReference, Optional<CurrencyExchangeRaterSelector>> value = Maps.of(
-            CELL,
-            OPTIONAL_DIFFERENT_CURRENCY_EXCHANGE_RATER
+        final SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap value = SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                OPTIONAL_DIFFERENT_CURRENCY_EXCHANGE_RATER
+            )
         );
 
         this.setSaveValueAndCheck(

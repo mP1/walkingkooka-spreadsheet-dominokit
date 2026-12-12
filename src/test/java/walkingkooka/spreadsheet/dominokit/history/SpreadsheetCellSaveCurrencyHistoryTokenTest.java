@@ -260,10 +260,12 @@ public final class SpreadsheetCellSaveCurrencyHistoryTokenTest extends Spreadshe
 
     @Test
     public void testSetSaveValueWithDifferentCurrency() {
-        final Map<SpreadsheetCellReference, Optional<Currency>> value = Maps.of(
-            CELL,
-            Optional.of(
-                Currency.getInstance("CAD")
+        final SpreadsheetCellReferenceToCurrencyMap value = SpreadsheetCellReferenceToCurrencyMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                Optional.of(
+                    Currency.getInstance("CAD")
+                )
             )
         );
 

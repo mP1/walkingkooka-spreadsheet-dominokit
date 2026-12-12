@@ -289,10 +289,12 @@ public final class SpreadsheetCellSaveFormatterHistoryTokenTest extends Spreadsh
 
     @Test
     public void testSetSaveValueWithDifferentFormatter() {
-        final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> value = Maps.of(
-            CELL,
-            Optional.of(
-                SpreadsheetFormatterSelector.parse("different")
+        final SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap value = SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                Optional.of(
+                    SpreadsheetFormatterSelector.parse("different")
+                )
             )
         );
 

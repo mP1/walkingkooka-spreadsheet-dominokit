@@ -288,12 +288,14 @@ public final class SpreadsheetCellSaveDecimalNumberSymbolsHistoryTokenTest exten
 
     @Test
     public void testSetSaveValueWithDifferentDecimalNumberSymbols() {
-        final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> value = Maps.of(
-            CELL,
-            Optional.of(
-                DecimalNumberSymbols.fromDecimalFormatSymbols(
-                    '+',
-                    new DecimalFormatSymbols(Locale.ITALIAN)
+        final SpreadsheetCellReferenceToDecimalNumberSymbolsMap value = SpreadsheetCellReferenceToDecimalNumberSymbolsMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                Optional.of(
+                    DecimalNumberSymbols.fromDecimalFormatSymbols(
+                        '+',
+                        new DecimalFormatSymbols(Locale.ITALIAN)
+                    )
                 )
             )
         );

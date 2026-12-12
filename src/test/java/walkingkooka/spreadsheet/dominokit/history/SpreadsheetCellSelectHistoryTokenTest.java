@@ -26,15 +26,17 @@ import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetName;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
-import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
+import walkingkooka.spreadsheet.value.SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap;
+import walkingkooka.spreadsheet.value.SpreadsheetCellReferenceToSpreadsheetFormulaMap;
+import walkingkooka.spreadsheet.value.SpreadsheetCellReferenceToSpreadsheetParserSelectorMap;
+import walkingkooka.spreadsheet.value.SpreadsheetCellReferenceToTextStyleMap;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.spreadsheet.viewport.SpreadsheetViewportAnchor;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStylePropertyName;
 
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
@@ -189,10 +191,12 @@ public final class SpreadsheetCellSelectHistoryTokenTest extends SpreadsheetCell
 
     @Test
     public void testSetSaveValueWithDifferentFormatter() {
-        final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> value = Maps.of(
-            CELL,
-            Optional.of(
-                SpreadsheetFormatterSelector.parse("different")
+        final SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap value = SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                Optional.of(
+                    SpreadsheetFormatterSelector.parse("different")
+                )
             )
         );
 
@@ -210,9 +214,11 @@ public final class SpreadsheetCellSelectHistoryTokenTest extends SpreadsheetCell
 
     @Test
     public void testSetSaveValueWithDifferentFormula() {
-        final Map<SpreadsheetCellReference, SpreadsheetFormula> value = Maps.of(
-            CELL,
-            SpreadsheetFormula.EMPTY.setText("different")
+        final SpreadsheetCellReferenceToSpreadsheetFormulaMap value = SpreadsheetCellReferenceToSpreadsheetFormulaMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                SpreadsheetFormula.EMPTY.setText("different")
+            )
         );
 
         this.setSaveValueAndCheck(
@@ -229,10 +235,12 @@ public final class SpreadsheetCellSelectHistoryTokenTest extends SpreadsheetCell
 
     @Test
     public void testSetSaveValueWithDifferentParser() {
-        final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> value = Maps.of(
-            CELL,
-            Optional.of(
-                SpreadsheetParserSelector.parse("different")
+        final SpreadsheetCellReferenceToSpreadsheetParserSelectorMap value = SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                Optional.of(
+                    SpreadsheetParserSelector.parse("different")
+                )
             )
         );
 
@@ -250,11 +258,13 @@ public final class SpreadsheetCellSelectHistoryTokenTest extends SpreadsheetCell
 
     @Test
     public void testSetSaveValueWithDifferentStyle() {
-        final Map<SpreadsheetCellReference, TextStyle> value = Maps.of(
-            CELL,
-            TextStyle.EMPTY.set(
-                TextStylePropertyName.COLOR,
-                Color.parse("#999")
+        final SpreadsheetCellReferenceToTextStyleMap value = SpreadsheetCellReferenceToTextStyleMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                TextStyle.EMPTY.set(
+                    TextStylePropertyName.COLOR,
+                    Color.parse("#999")
+                )
             )
         );
 

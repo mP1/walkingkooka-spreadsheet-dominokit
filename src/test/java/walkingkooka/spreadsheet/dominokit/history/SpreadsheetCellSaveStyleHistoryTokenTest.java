@@ -218,11 +218,13 @@ public final class SpreadsheetCellSaveStyleHistoryTokenTest extends SpreadsheetC
 
     @Test
     public void testSetSaveValueWithDifferentStyle() {
-        final Map<SpreadsheetCellReference, TextStyle> value = Maps.of(
-            CELL,
-            TextStyle.EMPTY.set(
-                TextStylePropertyName.COLOR,
-                Color.parse("#999")
+        final SpreadsheetCellReferenceToTextStyleMap value = SpreadsheetCellReferenceToTextStyleMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                TextStyle.EMPTY.set(
+                    TextStylePropertyName.COLOR,
+                    Color.parse("#999")
+                )
             )
         );
 

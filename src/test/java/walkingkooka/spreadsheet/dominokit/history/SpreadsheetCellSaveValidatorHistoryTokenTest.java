@@ -273,10 +273,12 @@ public final class SpreadsheetCellSaveValidatorHistoryTokenTest extends Spreadsh
 
     @Test
     public void testSetSaveValueWithDifferentValidator() {
-        final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> value = Maps.of(
-            CELL,
-            Optional.of(
-                ValidatorSelector.parse("different")
+        final SpreadsheetCellReferenceToValidatorSelectorMap value = SpreadsheetCellReferenceToValidatorSelectorMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                Optional.of(
+                    ValidatorSelector.parse("different")
+                )
             )
         );
 
