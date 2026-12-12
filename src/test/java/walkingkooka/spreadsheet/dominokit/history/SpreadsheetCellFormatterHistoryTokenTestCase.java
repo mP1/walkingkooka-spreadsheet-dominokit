@@ -78,18 +78,14 @@ public abstract class SpreadsheetCellFormatterHistoryTokenTestCase<T extends Spr
 
     @Test
     public final void testSetSaveValueWithNonEmpty() {
-        final Optional<SpreadsheetFormatterSelector> value = Optional.of(
-            SpreadsheetFormatterSelector.parse("different")
-        );
-
         this.setSaveValueAndCheck(
             this.createHistoryToken(),
-            value,
+            OPTIONAL_DIFFERENT_FORMATTER_SELECTOR,
             HistoryToken.cellFormatterSave(
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SELECTION,
-                value
+                OPTIONAL_DIFFERENT_FORMATTER_SELECTOR
             )
         );
     }
