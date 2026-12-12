@@ -80,18 +80,14 @@ public abstract class SpreadsheetCellValueTypeHistoryTokenTestCase<T extends Spr
 
     @Test
     public final void testSetSaveValueWithNonEmpty() {
-        final Optional<ValueType> value = Optional.of(
-            ValueType.TEXT
-        );
-
         this.setSaveValueAndCheck(
             this.createHistoryToken(),
-            value,
+            OPTIONAL_DIFFERENT_VALUE_TYPE,
             HistoryToken.cellValueTypeSave(
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SELECTION,
-                value
+                OPTIONAL_DIFFERENT_VALUE_TYPE
             )
         );
     }
