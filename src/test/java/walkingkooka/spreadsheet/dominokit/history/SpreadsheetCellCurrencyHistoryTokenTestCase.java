@@ -80,18 +80,14 @@ public abstract class SpreadsheetCellCurrencyHistoryTokenTestCase<T extends Spre
 
     @Test
     public final void testSetSaveValueWithNonEmpty() {
-        final Optional<Currency> value = Optional.of(
-            HasSpreadsheetMetadataTesting.CURRENCY
-        );
-
         this.setSaveValueAndCheck(
             this.createHistoryToken(),
-            value,
+            OPTIONAL_CURRENCY,
             HistoryToken.cellCurrencySave(
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SELECTION,
-                value
+                OPTIONAL_CURRENCY
             )
         );
     }
