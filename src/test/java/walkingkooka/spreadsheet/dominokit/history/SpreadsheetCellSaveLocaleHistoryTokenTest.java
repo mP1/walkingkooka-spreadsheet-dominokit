@@ -258,9 +258,11 @@ public final class SpreadsheetCellSaveLocaleHistoryTokenTest extends Spreadsheet
 
     @Test
     public void testSetSaveValueWithDifferentLocale() {
-        final Map<SpreadsheetCellReference, Optional<Locale>> value = Maps.of(
-            CELL,
-            Optional.of(Locale.FRANCE)
+        final SpreadsheetCellReferenceToLocaleMap value = SpreadsheetCellReferenceToLocaleMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                Optional.of(Locale.FRANCE)
+            )
         );
 
         this.setSaveValueAndCheck(

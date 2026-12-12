@@ -197,9 +197,11 @@ public final class SpreadsheetCellSaveFormulaTextHistoryTokenTest extends Spread
 
     @Test
     public void testSetSaveValueWithDifferentFormula() {
-        final Map<SpreadsheetCellReference, SpreadsheetFormula> value = Maps.of(
-            CELL,
-            SpreadsheetFormula.EMPTY.setText("different")
+        final SpreadsheetCellReferenceToSpreadsheetFormulaMap value = SpreadsheetCellReferenceToSpreadsheetFormulaMap.EMPTY.setMap(
+            Maps.of(
+                CELL,
+                SpreadsheetFormula.EMPTY.setText("different")
+            )
         );
 
         this.setSaveValueAndCheck(

@@ -34,11 +34,12 @@ import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetLabelName;
 import walkingkooka.spreadsheet.reference.SpreadsheetLabelNameResolvers;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.SpreadsheetCellReferenceToMap;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.value.SpreadsheetValueType;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.text.cursor.TextCursor;
 import walkingkooka.text.cursor.TextCursorSavePoint;
-import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStylePropertyName;
 import walkingkooka.validation.ValueType;
 import walkingkooka.validation.form.FormName;
@@ -72,13 +73,143 @@ abstract public class SpreadsheetCellHistoryToken extends SpreadsheetAnchoredSel
     public HistoryToken setSaveValue(final Optional<?> value) {
         Objects.requireNonNull(value, "value");
 
+        final Object valueOrNull = value.orElse(null);
         HistoryToken historyToken = this;
 
         if (this instanceof SpreadsheetCellSelectHistoryToken || this instanceof SpreadsheetCellSaveHistoryToken) {
-            historyToken = this.setSaveValueSave(value);
+            if (valueOrNull instanceof Set) {
+                historyToken = HistoryToken.cellSaveCell(
+                    this.spreadsheetId,
+                    this.spreadsheetName,
+                    this.anchoredSelection,
+                    Cast.to(valueOrNull) // Set<SpreadsheetCell>
+                );
+            } else {
+                if (valueOrNull instanceof SpreadsheetCellReferenceToMap) {
+                    final SpreadsheetCellValueKind spreadsheetCellValueKind = ((SpreadsheetCellReferenceToMap<?>) valueOrNull).spreadsheetCellValueKind();
+                    switch (spreadsheetCellValueKind) {
+                        case CURRENCY:
+                            historyToken = HistoryToken.cellSaveCurrency(
+                                this.spreadsheetId,
+                                this.spreadsheetName,
+                                this.anchoredSelection,
+                                Cast.to(valueOrNull)
+                            );
+                            break;
+                        case CURRENCY_EXCHANGE_RATER:
+                            historyToken = HistoryToken.cellSaveCurrencyExchangeRater(
+                                this.spreadsheetId,
+                                this.spreadsheetName,
+                                this.anchoredSelection,
+                                Cast.to(valueOrNull)
+                            );
+                            break;
+                        case DATE_TIME_SYMBOLS:
+                            historyToken = HistoryToken.cellSaveDateTimeSymbols(
+                                this.spreadsheetId,
+                                this.spreadsheetName,
+                                this.anchoredSelection,
+                                Cast.to(valueOrNull)
+                            );
+                            break;
+                        case DECIMAL_NUMBER_SYMBOLS:
+                            historyToken = HistoryToken.cellSaveDecimalNumberSymbols(
+                                this.spreadsheetId,
+                                this.spreadsheetName,
+                                this.anchoredSelection,
+                                Cast.to(valueOrNull)
+                            );
+                            break;
+                        case FORMATTER:
+                            historyToken = HistoryToken.cellSaveFormatter(
+                                this.spreadsheetId,
+                                this.spreadsheetName,
+                                this.anchoredSelection,
+                                Cast.to(valueOrNull)
+                            );
+                            break;
+                        case FORMULA:
+                            historyToken = HistoryToken.cellSaveFormulaText(
+                                this.spreadsheetId,
+                                this.spreadsheetName,
+                                this.anchoredSelection,
+                                Cast.to(valueOrNull)
+                            );
+                            break;
+                        case LOCALE:
+                            historyToken = HistoryToken.cellSaveLocale(
+                                this.spreadsheetId,
+                                this.spreadsheetName,
+                                this.anchoredSelection,
+                                Cast.to(valueOrNull)
+                            );
+                            break;
+                        case PARSER:
+                            historyToken = HistoryToken.cellSaveParser(
+                                this.spreadsheetId,
+                                this.spreadsheetName,
+                                this.anchoredSelection,
+                                Cast.to(valueOrNull)
+                            );
+                            break;
+                        case STYLE:
+                            historyToken = HistoryToken.cellSaveStyle(
+                                this.spreadsheetId,
+                                this.spreadsheetName,
+                                this.anchoredSelection,
+                                Cast.to(valueOrNull)
+                            );
+                            break;
+                        case VALIDATOR:
+                            historyToken = HistoryToken.cellSaveValidator(
+                                this.spreadsheetId,
+                                this.spreadsheetName,
+                                this.anchoredSelection,
+                                Cast.to(valueOrNull)
+                            );
+                            break;
+                        case VALUE:
+                            historyToken = HistoryToken.cellValueSave(
+                                this.spreadsheetId,
+                                this.spreadsheetName,
+                                this.anchoredSelection,
+                                ValueType.fromClass(valueOrNull.getClass())
+                                    .orElse(SpreadsheetValueType.TEXT), //:
+                                value
+                            );
+                            break;
+                        case VALUE_TYPE:
+                            historyToken = HistoryToken.cellSaveValueType(
+                                this.spreadsheetId,
+                                this.spreadsheetName,
+                                this.anchoredSelection,
+                                Cast.to(valueOrNull)
+                            );
+                            break;
+                        default:
+                            throw new IllegalArgumentException("Invalid value: got " + valueOrNull.getClass().getSimpleName());
+                    }
+                } else {
+                    if (null == valueOrNull) {
+                        historyToken = this.clearAction();
+                    } else {
+                        if (valueOrNull instanceof Map) {
+                            throw new IllegalArgumentException("Invalid value, Map should be a " + SpreadsheetCellReferenceToMap.class.getSimpleName());
+                        }
+                        historyToken = HistoryToken.cellValueSave(
+                            this.spreadsheetId,
+                            this.spreadsheetName,
+                            this.anchoredSelection,
+                            null != valueOrNull ?
+                                ValueType.fromClass(valueOrNull.getClass())
+                                    .orElse(SpreadsheetValueType.TEXT) :
+                                SpreadsheetValueType.TEXT, // valueType
+                            value
+                        );
+                    }
+                }
+            }
         }
-
-        final Object valueOrNull = value.orElse(null);
 
         if (this instanceof SpreadsheetCellCurrencyHistoryToken) {
             if (null != valueOrNull && false == valueOrNull instanceof Currency) {
@@ -301,208 +432,6 @@ abstract public class SpreadsheetCellHistoryToken extends SpreadsheetAnchoredSel
     }
 
     // handles sub-classes of SpreadsheetCellSaveHistoryToken
-    private HistoryToken setSaveValueSave(final Optional<?> value) {
-        HistoryToken historyToken = null;
-
-        final Object valueOrNull = value.orElse(null);
-        if (valueOrNull instanceof Set) {
-            historyToken = HistoryToken.cellSaveCell(
-                this.spreadsheetId,
-                this.spreadsheetName,
-                this.anchoredSelection,
-                Cast.to(valueOrNull) // Set<SpreadsheetCell>
-            );
-        } else {
-            if (valueOrNull instanceof Map) {
-                final Map<?, ?> map = Cast.to(valueOrNull);
-                if (false == map.isEmpty()) {
-                    final int MODE_CURRENCY = 1;
-                    final int MODE_CURRENCY_EXCHANGE_RATER = 2;
-                    final int MODE_DATE_TIME_SYMBOLS = 4;
-                    final int MODE_DECIMAL_NUMBER_SYMBOLS = 8;
-                    final int MODE_FORMATTER = 16;
-                    final int MODE_FORMULA = 32;
-                    final int MODE_LOCALE = 64;
-                    final int MODE_PARSER = 128;
-                    final int MODE_STYLE = 256;
-                    final int MODE_VALIDATOR = 512;
-                    final int MODE_VALUE_TYPE = 1024;
-
-                    int mode = MODE_CURRENCY | MODE_CURRENCY_EXCHANGE_RATER | MODE_DATE_TIME_SYMBOLS | MODE_DECIMAL_NUMBER_SYMBOLS | MODE_FORMATTER | MODE_FORMULA | MODE_LOCALE | MODE_PARSER | MODE_STYLE | MODE_VALIDATOR | MODE_VALUE_TYPE;
-
-                    for (final Object mapValue : map.values()) {
-                        // ignore nulls
-                        if (mapValue instanceof Optional) {
-                            final Optional<?> mapValueOptional = (Optional<?>) mapValue;
-                            if (mapValueOptional.isPresent()) {
-                                Object mapValueOptionalValue = mapValueOptional.get();
-                                if (mapValueOptionalValue instanceof Currency) {
-                                    mode = MODE_CURRENCY & mode;
-                                } else {
-                                    if (mapValueOptionalValue instanceof CurrencyExchangeRaterSelector) {
-                                        mode = MODE_CURRENCY_EXCHANGE_RATER & mode;
-                                    } else {
-                                        if (mapValueOptionalValue instanceof DateTimeSymbols) {
-                                            mode = MODE_DATE_TIME_SYMBOLS & mode;
-                                        } else {
-                                            if (mapValueOptionalValue instanceof DecimalNumberSymbols) {
-                                                mode = MODE_DECIMAL_NUMBER_SYMBOLS & mode;
-                                            } else {
-                                                if (mapValueOptionalValue instanceof SpreadsheetFormatterSelector) {
-                                                    mode = MODE_FORMATTER & mode;
-                                                } else {
-                                                    if (mapValueOptionalValue instanceof Locale) {
-                                                        mode = MODE_LOCALE & mode;
-                                                    } else {
-                                                        if (mapValueOptionalValue instanceof SpreadsheetParserSelector) {
-                                                            mode = MODE_PARSER & mode;
-                                                        } else {
-                                                            if (mapValueOptionalValue instanceof ValidatorSelector) {
-                                                                mode = MODE_VALIDATOR & mode;
-                                                            } else {
-                                                                if (mapValueOptionalValue instanceof ValueType) {
-                                                                    mode = MODE_VALUE_TYPE & mode;
-                                                                } else {
-                                                                    mode = 0;
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        } else {
-                            if (mapValue instanceof SpreadsheetFormula) {
-                                mode = MODE_FORMULA & mode;
-                            } else {
-                                if (mapValue instanceof TextStyle) {
-                                    mode = MODE_STYLE & mode;
-                                } else {
-                                    mode = 0;
-                                    break;
-                                }
-                            }
-                        }
-
-                        if (0 == mode) {
-                            break;
-                        }
-                    }
-                    switch (mode) {
-                        case MODE_CURRENCY:
-                            historyToken = HistoryToken.cellSaveCurrency(
-                                this.spreadsheetId,
-                                this.spreadsheetName,
-                                this.anchoredSelection,
-                                Cast.to(valueOrNull)
-                            );
-                            break;
-                        case MODE_CURRENCY_EXCHANGE_RATER:
-                            historyToken = HistoryToken.cellSaveCurrencyExchangeRater(
-                                this.spreadsheetId,
-                                this.spreadsheetName,
-                                this.anchoredSelection,
-                                Cast.to(valueOrNull)
-                            );
-                            break;
-                        case MODE_DATE_TIME_SYMBOLS:
-                            historyToken = HistoryToken.cellSaveDateTimeSymbols(
-                                this.spreadsheetId,
-                                this.spreadsheetName,
-                                this.anchoredSelection,
-                                Cast.to(valueOrNull)
-                            );
-                            break;
-                        case MODE_DECIMAL_NUMBER_SYMBOLS:
-                            historyToken = HistoryToken.cellSaveDecimalNumberSymbols(
-                                this.spreadsheetId,
-                                this.spreadsheetName,
-                                this.anchoredSelection,
-                                Cast.to(valueOrNull)
-                            );
-                            break;
-                        case MODE_FORMATTER:
-                            historyToken = HistoryToken.cellSaveFormatter(
-                                this.spreadsheetId,
-                                this.spreadsheetName,
-                                this.anchoredSelection,
-                                Cast.to(valueOrNull)
-                            );
-                            break;
-                        case MODE_FORMULA:
-                            historyToken = HistoryToken.cellSaveFormulaText(
-                                this.spreadsheetId,
-                                this.spreadsheetName,
-                                this.anchoredSelection,
-                                Cast.to(valueOrNull)
-                            );
-                            break;
-                        case MODE_LOCALE:
-                            historyToken = HistoryToken.cellSaveLocale(
-                                this.spreadsheetId,
-                                this.spreadsheetName,
-                                this.anchoredSelection,
-                                Cast.to(valueOrNull)
-                            );
-                            break;
-                        case MODE_PARSER:
-                            historyToken = HistoryToken.cellSaveParser(
-                                this.spreadsheetId,
-                                this.spreadsheetName,
-                                this.anchoredSelection,
-                                Cast.to(valueOrNull)
-                            );
-                            break;
-                        case MODE_STYLE:
-                            historyToken = HistoryToken.cellSaveStyle(
-                                this.spreadsheetId,
-                                this.spreadsheetName,
-                                this.anchoredSelection,
-                                Cast.to(valueOrNull)
-                            );
-                            break;
-                        case MODE_VALIDATOR:
-                            historyToken = HistoryToken.cellSaveValidator(
-                                this.spreadsheetId,
-                                this.spreadsheetName,
-                                this.anchoredSelection,
-                                Cast.to(valueOrNull)
-                            );
-                            break;
-                        case MODE_VALUE_TYPE:
-                            historyToken = HistoryToken.cellSaveValueType(
-                                this.spreadsheetId,
-                                this.spreadsheetName,
-                                this.anchoredSelection,
-                                Cast.to(valueOrNull)
-                            );
-                            break;
-                        default:
-                            throw new IllegalArgumentException("Invalid value: got " + valueOrNull.getClass().getSimpleName());
-                    }
-                }
-            } else {
-                if (null == valueOrNull) {
-                    historyToken = this.clearAction();
-                } else {
-                    historyToken = HistoryToken.cellValueSave(
-                        this.spreadsheetId,
-                        this.spreadsheetName,
-                        this.anchoredSelection,
-                        null != valueOrNull ?
-                            ValueType.fromClass(valueOrNull.getClass())
-                                .orElse(SpreadsheetValueType.TEXT) :
-                            SpreadsheetValueType.TEXT, // valueType
-                        value
-                    );
-                }
-            }
-        }
-        return historyToken;
-    }
 
     // HasUrlFragment...................................................................................................
 
