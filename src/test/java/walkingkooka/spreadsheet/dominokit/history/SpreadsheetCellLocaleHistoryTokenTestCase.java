@@ -80,16 +80,14 @@ public abstract class SpreadsheetCellLocaleHistoryTokenTestCase<T extends Spread
 
     @Test
     public final void testSetSaveValueWithNonEmpty() {
-        final Optional<Locale> value = Optional.of(HasSpreadsheetMetadataTesting.LOCALE);
-
         this.setSaveValueAndCheck(
             this.createHistoryToken(),
-            value,
+            OPTIONAL_LOCALE,
             HistoryToken.cellLocaleSave(
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SELECTION,
-                value
+                OPTIONAL_LOCALE
             )
         );
     }
