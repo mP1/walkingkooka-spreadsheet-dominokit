@@ -64,18 +64,14 @@ public abstract class SpreadsheetCellParserHistoryTokenTestCase<T extends Spread
 
     @Test
     public final void testSetSaveValueWithNonEmpty() {
-        final Optional<SpreadsheetParserSelector> value = Optional.of(
-            SpreadsheetParserSelector.parse("different")
-        );
-
         this.setSaveValueAndCheck(
             this.createHistoryToken(),
-            value,
+            OPTIONAL_DIFFERENT_PARSER_SELECTOR,
             HistoryToken.cellParserSave(
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SELECTION,
-                value
+                OPTIONAL_DIFFERENT_PARSER_SELECTOR
             )
         );
     }
