@@ -78,16 +78,14 @@ public abstract class SpreadsheetCellDecimalNumberSymbolsHistoryTokenTestCase<T 
 
     @Test
     public final void testSetSaveValueWithNonEmpty() {
-        final Optional<DecimalNumberSymbols> value = Optional.of(HasSpreadsheetMetadataTesting.DECIMAL_NUMBER_SYMBOLS);
-
         this.setSaveValueAndCheck(
             this.createHistoryToken(),
-            value,
+            OPTIONAL_DECIMAL_NUMBER_SYMBOLS,
             HistoryToken.cellDecimalNumberSymbolsSave(
                 SPREADSHEET_ID,
                 SPREADSHEET_NAME,
                 SELECTION,
-                value
+                OPTIONAL_DECIMAL_NUMBER_SYMBOLS
             )
         );
     }
