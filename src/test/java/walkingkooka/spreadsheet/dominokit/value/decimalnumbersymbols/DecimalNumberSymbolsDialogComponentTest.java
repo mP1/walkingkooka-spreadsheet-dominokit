@@ -144,7 +144,7 @@ public final class DecimalNumberSymbolsDialogComponentTest implements DialogComp
                 "              TextBoxComponent\n" +
                 "                Date Time Symbols [] icons=mdi-close-circle REQUIRED\n" +
                 "                Errors\n" +
-                "                  Expected 12 tokens but got 0\n" +
+                "                  Invalid token count 0 != 12\n" +
                 "      LocaleComponent\n" +
                 "        SuggestBoxComponent\n" +
                 "          Load from Locale []\n" +
@@ -363,7 +363,7 @@ public final class DecimalNumberSymbolsDialogComponentTest implements DialogComp
                 "              TextBoxComponent\n" +
                 "                Date Time Symbols [invalid123] icons=mdi-close-circle REQUIRED\n" +
                 "                Errors\n" +
-                "                  Expected 12 tokens but got 1\n" +
+                "                  Invalid token count 1 != 12\n" +
                 "      LocaleComponent\n" +
                 "        SuggestBoxComponent\n" +
                 "          Load from Locale []\n" +
@@ -477,7 +477,7 @@ public final class DecimalNumberSymbolsDialogComponentTest implements DialogComp
                 "              TextBoxComponent\n" +
                 "                Date Time Symbols [] icons=mdi-close-circle REQUIRED\n" +
                 "                Errors\n" +
-                "                  Expected 12 tokens but got 0\n" +
+                "                  Invalid token count 0 != 12\n" +
                 "      LocaleComponent\n" +
                 "        SuggestBoxComponent\n" +
                 "          Load from Locale []\n" +
@@ -675,7 +675,7 @@ public final class DecimalNumberSymbolsDialogComponentTest implements DialogComp
                 "              TextBoxComponent\n" +
                 "                Date Time Symbols [] icons=mdi-close-circle REQUIRED\n" +
                 "                Errors\n" +
-                "                  Expected 12 tokens but got 0\n" +
+                "                  Invalid token count 0 != 12\n" +
                 "      LocaleComponent\n" +
                 "        SuggestBoxComponent\n" +
                 "          Load from Locale []\n" +

@@ -73,7 +73,7 @@ public final class DecimalNumberSymbolsComponentTest implements ValueTextBoxComp
                 "    TextBoxComponent\n" +
                 "      [hello, !] icons=mdi-close-circle REQUIRED\n" +
                 "      Errors\n" +
-                "        Expected 12 tokens but got 2\n"
+                "        Invalid token count 2 != 12\n"
         );
     }
 
