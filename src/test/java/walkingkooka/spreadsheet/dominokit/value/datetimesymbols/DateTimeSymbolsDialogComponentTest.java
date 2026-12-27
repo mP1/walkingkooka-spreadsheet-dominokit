@@ -153,7 +153,7 @@ public final class DateTimeSymbolsDialogComponentTest implements DialogComponent
                 "          CsvStringListComponent\n" +
                 "            ValueTextBoxComponent\n" +
                 "              TextBoxComponent\n" +
-                "                Month name abbreviations [Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.] icons=mdi-close-circle id=DateTimeSymbols-monthNameAbbreviations-TextBox REQUIRED\n" +
+                "                Month name abbreviations [Jan,Feb,Mar,Apr,May,June,July,Aug,Sept,Oct,Nov,Dec] icons=mdi-close-circle id=DateTimeSymbols-monthNameAbbreviations-TextBox REQUIRED\n" +
                 "          CsvStringListComponent\n" +
                 "            ValueTextBoxComponent\n" +
                 "              TextBoxComponent\n" +
@@ -161,11 +161,11 @@ public final class DateTimeSymbolsDialogComponentTest implements DialogComponent
                 "          CsvStringListComponent\n" +
                 "            ValueTextBoxComponent\n" +
                 "              TextBoxComponent\n" +
-                "                Week day names Abbreviations [Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.] icons=mdi-close-circle id=DateTimeSymbols-weekDayNameAbbreviations-TextBox REQUIRED\n" +
+                "                Week day names Abbreviations [Sun,Mon,Tue,Wed,Thu,Fri,Sat] icons=mdi-close-circle id=DateTimeSymbols-weekDayNameAbbreviations-TextBox REQUIRED\n" +
                 "          DateTimeSymbolsComponent\n" +
                 "            ValueTextBoxComponent\n" +
                 "              TextBoxComponent\n" +
-                "                Date Time Symbols [\"am,pm\",\"January,February,March,April,May,June,July,August,September,October,November,December\",\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\",\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\",\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"] icons=mdi-close-circle REQUIRED\n" +
+                "                Date Time Symbols [\"am,pm\",\"January,February,March,April,May,June,July,August,September,October,November,December\",\"Jan,Feb,Mar,Apr,May,June,July,Aug,Sept,Oct,Nov,Dec\",\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\",\"Sun,Mon,Tue,Wed,Thu,Fri,Sat\"] icons=mdi-close-circle REQUIRED\n" +
                 "      LocaleComponent\n" +
                 "        SuggestBoxComponent\n" +
                 "          Load from Locale []\n" +
@@ -173,7 +173,7 @@ public final class DateTimeSymbolsDialogComponentTest implements DialogComponent
                 "        AnchorListComponent\n" +
                 "          FlexLayoutComponent\n" +
                 "            ROW\n" +
-                "              \"Save\" [#/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/%22am,pm%22,%22January,February,March,April,May,June,July,August,September,October,November,December%22,%22Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.%22,%22Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday%22,%22Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.%22] id=DateTimeSymbols-save-Link\n" +
+                "              \"Save\" [#/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/%22am,pm%22,%22January,February,March,April,May,June,July,August,September,October,November,December%22,%22Jan,Feb,Mar,Apr,May,June,July,Aug,Sept,Oct,Nov,Dec%22,%22Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday%22,%22Sun,Mon,Tue,Wed,Thu,Fri,Sat%22] id=DateTimeSymbols-save-Link\n" +
                 "              \"Clear\" [#/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/] id=DateTimeSymbols-clear-Link\n" +
                 "              \"Undo\" [#/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/] id=DateTimeSymbols-undo-Link\n" +
                 "              \"Copy Defaults\" DISABLED id=DateTimeSymbols-copyDefaults-Link\n" +
@@ -335,7 +335,7 @@ public final class DateTimeSymbolsDialogComponentTest implements DialogComponent
                 "              \"Save\" DISABLED id=DateTimeSymbols-save-Link\n" +
                 "              \"Clear\" [#/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/] id=DateTimeSymbols-clear-Link\n" +
                 "              \"Undo\" [#/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/] id=DateTimeSymbols-undo-Link\n" +
-                "              \"Copy Defaults\" [#/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/%22am,pm%22,%22January,February,March,April,May,June,July,August,September,October,November,December%22,%22Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.%22,%22Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday%22,%22Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.%22] id=DateTimeSymbols-copyDefaults-Link\n" +
+                "              \"Copy Defaults\" [#/123/SpreadsheetName456/cell/A1/dateTimeSymbols/save/%22am,pm%22,%22January,February,March,April,May,June,July,August,September,October,November,December%22,%22Jan,Feb,Mar,Apr,May,June,July,Aug,Sept,Oct,Nov,Dec%22,%22Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday%22,%22Sun,Mon,Tue,Wed,Thu,Fri,Sat%22] id=DateTimeSymbols-copyDefaults-Link\n" +
                 "              \"Close\" [#/123/SpreadsheetName456/cell/A1] id=DateTimeSymbols-close-Link\n"
         );
     }
@@ -378,7 +378,7 @@ public final class DateTimeSymbolsDialogComponentTest implements DialogComponent
                 "          CsvStringListComponent\n" +
                 "            ValueTextBoxComponent\n" +
                 "              TextBoxComponent\n" +
-                "                Month name abbreviations [Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.] icons=mdi-close-circle id=DateTimeSymbols-monthNameAbbreviations-TextBox REQUIRED\n" +
+                "                Month name abbreviations [Jan,Feb,Mar,Apr,May,June,July,Aug,Sept,Oct,Nov,Dec] icons=mdi-close-circle id=DateTimeSymbols-monthNameAbbreviations-TextBox REQUIRED\n" +
                 "          CsvStringListComponent\n" +
                 "            ValueTextBoxComponent\n" +
                 "              TextBoxComponent\n" +
@@ -386,11 +386,11 @@ public final class DateTimeSymbolsDialogComponentTest implements DialogComponent
                 "          CsvStringListComponent\n" +
                 "            ValueTextBoxComponent\n" +
                 "              TextBoxComponent\n" +
-                "                Week day names Abbreviations [Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.] icons=mdi-close-circle id=DateTimeSymbols-weekDayNameAbbreviations-TextBox REQUIRED\n" +
+                "                Week day names Abbreviations [Sun,Mon,Tue,Wed,Thu,Fri,Sat] icons=mdi-close-circle id=DateTimeSymbols-weekDayNameAbbreviations-TextBox REQUIRED\n" +
                 "          DateTimeSymbolsComponent\n" +
                 "            ValueTextBoxComponent\n" +
                 "              TextBoxComponent\n" +
-                "                Date Time Symbols [\"am,pm\",\"January,February,March,April,May,June,July,August,September,October,November,December\",\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\",\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\",\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"] icons=mdi-close-circle REQUIRED\n" +
+                "                Date Time Symbols [\"am,pm\",\"January,February,March,April,May,June,July,August,September,October,November,December\",\"Jan,Feb,Mar,Apr,May,June,July,Aug,Sept,Oct,Nov,Dec\",\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\",\"Sun,Mon,Tue,Wed,Thu,Fri,Sat\"] icons=mdi-close-circle REQUIRED\n" +
                 "      LocaleComponent\n" +
                 "        SuggestBoxComponent\n" +
                 "          Load from Locale []\n" +
@@ -398,9 +398,9 @@ public final class DateTimeSymbolsDialogComponentTest implements DialogComponent
                 "        AnchorListComponent\n" +
                 "          FlexLayoutComponent\n" +
                 "            ROW\n" +
-                "              \"Save\" [#/123/SpreadsheetName456/spreadsheet/dateTimeSymbols/save/%22am,pm%22,%22January,February,March,April,May,June,July,August,September,October,November,December%22,%22Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.%22,%22Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday%22,%22Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.%22] id=DateTimeSymbols-save-Link\n" +
+                "              \"Save\" [#/123/SpreadsheetName456/spreadsheet/dateTimeSymbols/save/%22am,pm%22,%22January,February,March,April,May,June,July,August,September,October,November,December%22,%22Jan,Feb,Mar,Apr,May,June,July,Aug,Sept,Oct,Nov,Dec%22,%22Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday%22,%22Sun,Mon,Tue,Wed,Thu,Fri,Sat%22] id=DateTimeSymbols-save-Link\n" +
                 "              \"Clear\" [#/123/SpreadsheetName456/spreadsheet/dateTimeSymbols/save/] id=DateTimeSymbols-clear-Link\n" +
-                "              \"Undo\" [#/123/SpreadsheetName456/spreadsheet/dateTimeSymbols/save/%22am,pm%22,%22January,February,March,April,May,June,July,August,September,October,November,December%22,%22Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.%22,%22Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday%22,%22Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.%22] id=DateTimeSymbols-undo-Link\n" +
+                "              \"Undo\" [#/123/SpreadsheetName456/spreadsheet/dateTimeSymbols/save/%22am,pm%22,%22January,February,March,April,May,June,July,August,September,October,November,December%22,%22Jan,Feb,Mar,Apr,May,June,July,Aug,Sept,Oct,Nov,Dec%22,%22Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday%22,%22Sun,Mon,Tue,Wed,Thu,Fri,Sat%22] id=DateTimeSymbols-undo-Link\n" +
                 "              \"Copy Defaults\" DISABLED id=DateTimeSymbols-copyDefaults-Link\n" +
                 "              \"Close\" [#/123/SpreadsheetName456/spreadsheet] id=DateTimeSymbols-close-Link\n"
         );
