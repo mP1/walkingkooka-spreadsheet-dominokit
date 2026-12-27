@@ -18,25 +18,20 @@
 package walkingkooka.spreadsheet.dominokit.value.decimalnumbersymbols;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.math.DecimalNumberContextTesting;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.spreadsheet.dominokit.value.ValueTextBoxComponentLikeTesting;
 
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
 import java.util.Optional;
 
-public final class DecimalNumberSymbolsComponentTest implements ValueTextBoxComponentLikeTesting<DecimalNumberSymbolsComponent, DecimalNumberSymbols> {
+public final class DecimalNumberSymbolsComponentTest implements ValueTextBoxComponentLikeTesting<DecimalNumberSymbolsComponent, DecimalNumberSymbols>,
+    DecimalNumberContextTesting {
 
     @Test
     public void testParseAndText() {
-        final DecimalNumberSymbols symbols = DecimalNumberSymbols.fromDecimalFormatSymbols(
-            '+',
-            new DecimalFormatSymbols(Locale.ENGLISH)
-        );
-
         this.checkEquals(
-            symbols,
-            DecimalNumberSymbols.parse(symbols.text())
+            DECIMAL_NUMBER_SYMBOLS,
+            DecimalNumberSymbols.parse(DECIMAL_NUMBER_SYMBOLS.text())
         );
     }
 
@@ -46,16 +41,13 @@ public final class DecimalNumberSymbolsComponentTest implements ValueTextBoxComp
             DecimalNumberSymbolsComponent.empty()
                 .setStringValue(
                     Optional.of(
-                        DecimalNumberSymbols.fromDecimalFormatSymbols(
-                            '+',
-                            new DecimalFormatSymbols(Locale.ENGLISH)
-                        ).text()
+                        DECIMAL_NUMBER_SYMBOLS.text()
                     )
                 ),
             "DecimalNumberSymbolsComponent\n" +
                 "  ValueTextBoxComponent\n" +
                 "    TextBoxComponent\n" +
-                "      [-,+,0,¤,.,E,\",\",∞,.,NaN,%,‰] icons=mdi-close-circle REQUIRED\n"
+                "      [-,+,0,$,.,e,\",\",∞,.,NaN,%,‰] icons=mdi-close-circle REQUIRED\n"
         );
     }
 
