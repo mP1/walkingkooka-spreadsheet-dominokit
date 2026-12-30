@@ -133,7 +133,7 @@ public final class SpreadsheetFormatterSelectorDialogComponentTest implements Di
                 "                    Medium\n" +
                 "                  \"d mmm yyyy\" [#/123/Spreadsheet1/cell/A1/formatter/save/date%20d%20mmm%20yyyy] id=SpreadsheetFormatterSelector-Medium-Link\n" +
                 "                  TextNodeComponent\n" +
-                "                    31 Dec. 1999\n" +
+                "                    31 Dec 1999\n" +
                 "                ROW 2\n" +
                 "                  TextNodeComponent\n" +
                 "                    Long\n" +
@@ -238,7 +238,7 @@ public final class SpreadsheetFormatterSelectorDialogComponentTest implements Di
                 "                    Medium\n" +
                 "                  \"d mmm yyyy\" [#/123/Spreadsheet1/cell/A1/formatter/save/date%20d%20mmm%20yyyy] id=SpreadsheetFormatterSelector-Medium-Link\n" +
                 "                  TextNodeComponent\n" +
-                "                    31 Dec. 1999\n" +
+                "                    31 Dec 1999\n" +
                 "                ROW 2\n" +
                 "                  TextNodeComponent\n" +
                 "                    Long\n" +
@@ -375,7 +375,7 @@ public final class SpreadsheetFormatterSelectorDialogComponentTest implements Di
                 "                    Medium\n" +
                 "                  \"d mmm yyyy, h:mm:ss AM/PM\" [#/123/Spreadsheet1/cell/A1/formatter/save/date-time%20d%20mmm%20yyyy,%20h:mm:ss%20AM/PM] id=SpreadsheetFormatterSelector-Medium-Link\n" +
                 "                  TextNodeComponent\n" +
-                "                    31 Dec. 1999, 12:58:59 PM\n" +
+                "                    31 Dec 1999, 12:58:59 PM\n" +
                 "                ROW 2\n" +
                 "                  TextNodeComponent\n" +
                 "                    Long\n" +
@@ -943,7 +943,7 @@ public final class SpreadsheetFormatterSelectorDialogComponentTest implements Di
                 "                    Medium\n" +
                 "                  \"d mmm yyyy\" [#/123/Spreadsheet1/spreadsheet/dateFormatter/save/date%20d%20mmm%20yyyy] id=SpreadsheetFormatterSelector-Medium-Link\n" +
                 "                  TextNodeComponent\n" +
-                "                    31 Dec. 1999\n" +
+                "                    31 Dec 1999\n" +
                 "                ROW 2\n" +
                 "                  TextNodeComponent\n" +
                 "                    Long\n" +
@@ -1094,7 +1094,7 @@ public final class SpreadsheetFormatterSelectorDialogComponentTest implements Di
                 "                    Medium\n" +
                 "                  \"d mmm yyyy, h:mm:ss AM/PM\" [#/123/Spreadsheet1/spreadsheet/dateTimeFormatter/save/date-time%20d%20mmm%20yyyy,%20h:mm:ss%20AM/PM] id=SpreadsheetFormatterSelector-Medium-Link\n" +
                 "                  TextNodeComponent\n" +
-                "                    31 Dec. 1999, 12:58:59 PM\n" +
+                "                    31 Dec 1999, 12:58:59 PM\n" +
                 "                ROW 2\n" +
                 "                  TextNodeComponent\n" +
                 "                    Long\n" +
